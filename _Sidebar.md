@@ -1,3 +1,4 @@
+### Workshop tutorials
 
 **Monday 13.9.**
  - [[bash refresher]]
@@ -14,3 +15,6 @@
 **Thursday 16.9.**
  - [[Separate sub-genomes of an allopolyploid]]
  - [[Advanced use of k-mers for analyzing skimming data]]
+
+### others
+ - [[Other k-mer resources]]
