@@ -30,12 +30,50 @@ If we want to go back go our previous directory we can do so using relative file
 ```
 cd ../
 ```  
-Here the '../' represents moving 'back' or 'up' a directory in our file structure
-You can also give a full filepath to any directory
+Here the '../' represents moving 'back' or 'up' a directory in our file structure  
+You can also give a full filepath to any directory - complete filepaths from the root directory start with a '/'
+```
+cd /path/to/my/folder/ohknow
+```
 
-**Making and moving files**  
+**Making and moving files:**  
+First lets make a file - if we use 'touch' it will make an empty file
+```
+touch file1
+```
+  
+Then we can move this file between folders using 'mv'
+```
+mv file1 ../
+```
+Or back to our 'ohknow' folder
+```
+cd ../
+mv file1 ohknow/
+cd ohknow
+```
 
-**Loops**  
+**Loops:**  
+For many things in bioinformatics a loop might be helpful - in terms of making, moving or altering files  
+Let's add some files to the folder - files2-5
+
+```
+for i in {2..5}
+do
+	#here we will get the loop to 'echo' the variable i so we know what number we are on
+	echo ${i}
+	touch file${i}
+done
+```
+
+Now we can use mv to rename them in a loop - adding 'ohknow_' at the beginning of the filename - this time we could use i and the numbers 1-5 but we can also use the wildcard * to specify all files in the current directory './'
+```
+for file in ./*
+do
+	echo ${file}
+	mv ${file} ohknow_${file}
+done
+```
 
 **Pattern matching - sed**  
 
