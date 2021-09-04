@@ -1,6 +1,7 @@
 ### welcome to the bash refresher wiki
 Today we will be going through some bash bash basics split into 2 parts:
 ## 1. General bash  
+**The command line:**  
 
 After opening your terminal your command line should look something like this:  
 ```
@@ -8,7 +9,6 @@ After opening your terminal your command line should look something like this:
 ```  
 This is the prompt telling you who you are, what device/server you are on, followed by the '$' sign which lets us know that it is ready for our commands  
 
-**The command line:**  
 Just like navigating through folders on your computers finder/file manager on the terminal you can move up and down through your file structure  
 BUT just like Maya Angelou says "you cant really know where you're going until you know where you have been"  
   
@@ -16,6 +16,8 @@ We can check our current location with the following command:
 ```
 pwd
 ```  
+
+***
 
 **Navigating directories:**  
 Now we know where we are we can make a new directory (so that we can move around). The 'mkdir' command lets us make a directory  
@@ -36,10 +38,20 @@ You can also give a full filepath to any directory - complete filepaths from the
 cd /path/to/my/folder/ohknow
 ```
 
+***
+
 **Making and moving files:**  
 First lets make a file - if we use 'touch' it will make an empty file
 ```
 touch file1
+```
+check it is there with ls or list
+```
+ls
+```
+we can also see the size of files with
+```
+ls -lh
 ```
   
 Then we can move this file between folders using 'mv'
@@ -52,6 +64,19 @@ cd ../
 mv file1 ohknow/
 cd ohknow
 ```
+  
+for more complicated scripts I usually use Vim which is a bit less user-friendly but has lots of nice features
+to try vim type 'vim' followed by your filename
+
+```
+vim test_file
+```
+this will open this new file in the vim editor - to add text to the file you need to type 'i' to put vim in 'insert' mode
+```
+i
+```
+one of the most intimidating things about vim is getting stuck inside it - the most common way to exit the editor once you're done typing or pasting your code into vim is to press ESC and then ':wq'
+***
 
 **Loops:**  
 For many things in bioinformatics a loop might be helpful - in terms of making, moving or altering files  
@@ -72,12 +97,63 @@ for file in ./*
 do
 	echo ${file}
 	mv ${file} ohknow_${file}
+	echo '>fastaheader1'
+	echo 'acgggttttttaaaaa'
+	echo '>fastaheader2'
+	echo 'ttttctcacggtgaacgggttttttaaaaa'
 done
 ```
+kkkk
+```
+less
+```
+or cat
+```
+cat
+```
+
+cat can also be used to combine files
+```
+cat file4 file5 > file6
+```
+
+***
 
 **Pattern matching - sed**  
+sed can act like a find and replace  
+We can do find and replace to append a fasta header for example - we can pipe the output to a new file
+Here is the syntax for sed: sed 's/replace_this/with_this/g file > new_file
+```
+sed 's/>/>genome_2/g' file2 > file2_newheaders
+```
+If you're 100% sure you want to append the file directly without making a new one we can use the '-i' flag in sed
+```
+sed -i 's/>/>genome_3/g' file3
+```
 
-**Pattern matching - grep**  
+***
+
+**Pattern matching - grep:**  
+we can take a look at certain lines using grep - to search for a pattern/word/phrase
+to get our fasta headers lets search for '>'  
+```
+grep ">" file1
+```
+  
+count the lines
+```
+wc -l file1
+```
+we can count the sequences in our combined file by looking for lines with a ">" and piping the output to wc
+```
+grep ">" file6 | wc -l
+```
+what if we know we want to extract the sequence associated with the read/chromosome fastaheader1 - use '-A1' to extract one line trailing the line we searched for
+```
+grep -A "fastaheader1" file1
+```  
+
+***
 
 **Manipulating data frames - awk**  
 
