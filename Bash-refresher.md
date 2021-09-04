@@ -58,7 +58,10 @@ Then we can move this file between folders using 'mv'
 ```
 mv file1 ../
 ```
-Or back to our 'ohknow' folder
+Or back to our 'ohknow' folder which we are in using '.' meaning 'here'
+```
+mv ../file1 .
+```
 ```
 cd ../
 mv file1 ohknow/
