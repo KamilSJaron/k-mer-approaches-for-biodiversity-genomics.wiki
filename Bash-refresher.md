@@ -1,4 +1,4 @@
-### welcome to the bash refresher wiki
+### Welcome to the bash refresher wiki
 Today we will be going through some bash bash basics split into 2 parts:
 ## 1. General bash  
 **The command line:**  
