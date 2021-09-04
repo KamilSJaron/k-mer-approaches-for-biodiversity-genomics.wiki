@@ -1,8 +1,8 @@
 ### Workshop tutorials
 
 **Monday 13.9.**
- - [[bash refresher]]
- - [[Participant talks]]
+ - [[Bash refresher]]
+ - [[Flash talks]]
 
 **Tuesday 14.9.**
  - [[Introduction to K-mer spectra analysis ]]
