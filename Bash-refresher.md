@@ -106,16 +106,15 @@ do
 	echo 'ttttctcacggtgaacgggttttttaaaaa'
 done
 ```
-kkkk
+We can now take a look at one of the files we made with 'less'
 ```
-less
+less file1
 ```
-or cat
+Or we can look at the whole file by 'cat'ing the file to standard-output
 ```
-cat
+cat file1
 ```
-
-cat can also be used to combine files
+If we pipe the output to a new file cat can also be used to combine files 
 ```
 cat file4 file5 > file6
 ```
@@ -159,6 +158,30 @@ grep -A "fastaheader1" file1
 ***
 
 **Manipulating data frames - awk**  
+To take a look at a few examples of awk - a very powerful (if a bit beginner unfriendly) language we will make a new file  
+This file will have individuals we have sampled and some phenotypic measure
+```
+echo 'Individual Species Lake Head_length Body_lengh' > sample_info.txt
+echo '1 C_heglingus Zurich 40 100' >> sample_info.txt
+echo '4 C_heglingus Zurich 43 99' >> sample_info.txt
+echo '3 C_heglingus Zurich 38 102' >> sample_info.txt
+echo '8 C_duplex Zurich 50 110' >> sample_info.txt
+echo '9 C_duplex Zurich 47 105' >> sample_info.txt
+echo '10 C_duplex Zurich 35 90' >> sample_info.txt
+echo '28 C_profundus Thun 20 80' >> sample_info.txt
+```
+We can use awk to do a number of things - first we want to only keep samples form Lake Zurich
+```
+awk if*
+```
+Then we can add a new column with standard length - a combination of the last two lengths
+```
+kkk
+```
+Say every fish with a standard length below * is a juvenile we can make a new file with only those individauls
+```
+ldfkd
+```
 
 **Writing a basic script** 
 
