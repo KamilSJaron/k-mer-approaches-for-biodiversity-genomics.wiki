@@ -170,20 +170,41 @@ echo '9 C_duplex Zurich 47 105' >> sample_info.txt
 echo '10 C_duplex Zurich 35 90' >> sample_info.txt
 echo '28 C_profundus Thun 20 80' >> sample_info.txt
 ```
-We can use awk to do a number of things - first we want to only keep samples form Lake Zurich
+Now convert spaces to tabs so that we can use awk easily (you can specify the delimiter but to keep it simple here we will keep it at tabs)
 ```
-awk if*
+sed -i 's//\t/g' sample_info.txt
+```
+We can use awk to do a number of things - first we can extract a single column e.g. the individual ID number
+```
+awk '{print $1}' sample_info.txt
+```
+Now we want to only keep samples form Lake Zurich
+```
+awk '{print $1}' iris_data.tsv
 ```
 Then we can add a new column with standard length - a combination of the last two lengths
 ```
-kkk
+awk '{$6 = ($4+$5); print}' sample_info_zurich.txt > sample_info_zurich_SL.txt
 ```
 Say every fish with a standard length below * is a juvenile we can make a new file with only those individauls
 ```
-ldfkd
+awk '{if($6 < 140) {print $0}}' sample_info_zurich_SL.txt > sample_info_zurich_SL_adults.txt
 ```
 
 **Writing a basic script** 
+```
+#!/bin/sh
+
+# a simple bash script
+echo "Hello world"
+
+exit
+```
+now make it executable and run
+```
+chmod +x my_first_script.sh
+./my_first_script.sh
+```
 
 ## 2. Working on the cluster  
 **Logging on**  
