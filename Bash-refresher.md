@@ -8,6 +8,14 @@ After opening your terminal your command line should look something like this:
 [yourname@computer_name ~]$
 ```  
 This is the prompt telling you who you are, what device/server you are on, followed by the '$' sign which lets us know that it is ready for our commands  
+To get started let's log onto the cluster
+
+**Logging on:** 
+First we can log onto the cluster  
+this can be done using the following command, where $USER is the username you were issued
+``` 
+ssh $USER@saga.sigma2.no 
+```
 
 Just like navigating through folders on your computers finder/file manager on the terminal you can move up and down through your file structure  
 BUT just like Maya Angelou says "you cant really know where you're going until you know where you have been"  
@@ -16,6 +24,7 @@ We can check our current location with the following command:
 ```
 pwd
 ```  
+you should see something like '/cluster/home/rdekayne'
 
 ***
 
@@ -62,13 +71,8 @@ Or back to our 'ohknow' folder which we are in using '.' meaning 'here'
 ```
 mv ../file1 .
 ```
-```
-cd ../
-mv file1 ohknow/
-cd ohknow
-```
   
-for more complicated scripts I usually use Vim which is a bit less user-friendly but has lots of nice features
+For more complicated scripts I usually use Vim which is a bit less user-friendly but has lots of nice features
 to try vim type 'vim' followed by your filename
 
 ```
@@ -88,35 +92,35 @@ Let's add some files to the folder - files2-5
 ```
 for i in {2..5}
 do
-	#here we will get the loop to 'echo' the variable i so we know what number we are on
-	echo ${i}
-	touch file${i}
+#here we will get the loop to 'echo' the variable i so we know what number we are on
+echo ${i}
+touch file${i}
 done
 ```
 
 Now we can use mv to rename them in a loop - adding 'ohknow_' at the beginning of the filename - this time we could use i and the numbers 1-5 but we can also use the wildcard * to specify all files in the current directory './'
 ```
-for file in ./*
+for file in file*
 do
 	echo ${file}
 	mv ${file} ohknow_${file}
-	echo '>fastaheader1'
-	echo 'acgggttttttaaaaa'
-	echo '>fastaheader2'
-	echo 'ttttctcacggtgaacgggttttttaaaaa'
+	echo '>fastaheader1' >> ohknow_${file}
+	echo 'acgggttttttaaaaa' >> ohknow_${file}
+	echo '>fastaheader2' >> ohknow_${file}
+	echo 'ttttctcacggtgaacgggttttttaaaaa' >> ohknow_${file}
 done
 ```
 We can now take a look at one of the files we made with 'less'
 ```
-less file1
+less ohknow_file1
 ```
 Or we can look at the whole file by 'cat'ing the file to standard-output
 ```
-cat file1
+cat ohknow_file1
 ```
 If we pipe the output to a new file cat can also be used to combine files 
 ```
-cat file4 file5 > file6
+cat ohknow_file4 ohknow_file5 > ohknow_file6
 ```
 
 ***
@@ -126,11 +130,11 @@ sed can act like a find and replace
 We can do find and replace to append a fasta header for example - we can pipe the output to a new file
 Here is the syntax for sed: sed 's/replace_this/with_this/g file > new_file
 ```
-sed 's/>/>genome_2/g' file2 > file2_newheaders
+sed 's/>/>genome_2/g' ohknow_file2 > ohknow_file2_newheaders
 ```
 If you're 100% sure you want to append the file directly without making a new one we can use the '-i' flag in sed
 ```
-sed -i 's/>/>genome_3/g' file3
+sed -i 's/>/>genome_3/g' ohknow_file3
 ```
 
 ***
@@ -139,20 +143,20 @@ sed -i 's/>/>genome_3/g' file3
 we can take a look at certain lines using grep - to search for a pattern/word/phrase
 to get our fasta headers lets search for '>'  
 ```
-grep ">" file1
+grep ">" ohknow_file1
 ```
   
 count the lines
 ```
-wc -l file1
+wc -l ohknow_file1
 ```
 we can count the sequences in our combined file by looking for lines with a ">" and piping the output to wc
 ```
-grep ">" file6 | wc -l
+grep ">" ohknow_file6 | wc -l
 ```
 what if we know we want to extract the sequence associated with the read/chromosome fastaheader1 - use '-A1' to extract one line trailing the line we searched for
 ```
-grep -A "fastaheader1" file1
+grep -A "fastaheader1" ohknow_file1
 ```  
 
 ***
