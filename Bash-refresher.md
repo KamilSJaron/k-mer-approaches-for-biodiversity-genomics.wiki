@@ -252,10 +252,10 @@ dconda
 
 
 ## 3. Further reading:
-Different sequencing technologies:
+Different sequencing technologies:  
 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3841808/
 
-More Bash tips/tricks:
-https://data-skills.github.io/unix-and-bash/03-bash-scripts/index.html
+More Bash tips/tricks:  
+https://data-skills.github.io/unix-and-bash/03-bash-scripts/index.html  
 https://speciationgenomics.github.io/getting_used_to_unix/
 
