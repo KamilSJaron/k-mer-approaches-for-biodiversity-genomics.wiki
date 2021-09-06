@@ -227,15 +227,15 @@ Often we want to make use of other programs rather than just bash scripts
 One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available  
 You can make a new conda environment like this  
 ```
-make conda env
+make conda fastp
 ```
 To make changes to this environment we must load it - this can be done using 'sconda'
 ```
-sconda env
+sconda fastp
 ```
 Now we need to specify which programs and dependencies we need conda to install
 ```
-add programs
+conda install -c bioconda fastp
 ```
 now we can make sure our conda environment has worked by using the help flag 
 ```
