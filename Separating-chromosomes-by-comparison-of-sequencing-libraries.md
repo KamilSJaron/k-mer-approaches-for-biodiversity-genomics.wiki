@@ -1,3 +1,15 @@
+Many species show exciting karyotype variations - sex chromosomes differ between sexes, germ-line restricted chromosomes differ between somatic and the germ-line cells, accessory (B) chromosomes differ between different lineages or populations. 
+
+TODO: pointer for reading why it's exciting
+
+TODO: figure out how to explain the best what kind of seq can be compared to extract chromosome/segment specific DNA.
+
+This technique applied for any ploidy different...
+
+Thanks to the karyotype differences between 
+
+separate chromosomes by comparison of sequencing libraries. We will show how sequencing libraries can be compared, how we can identify k-mers belonging to individual chromosomes or subgenomes.
+
 ## 1. Building and plotting 2d k-mer spectra
 
 ```
