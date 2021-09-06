@@ -121,7 +121,7 @@ cat file4 file5 > file6
 
 ***
 
-**Pattern matching - sed**  
+**Pattern matching - sed:**  
 sed can act like a find and replace  
 We can do find and replace to append a fasta header for example - we can pipe the output to a new file
 Here is the syntax for sed: sed 's/replace_this/with_this/g file > new_file
@@ -157,7 +157,7 @@ grep -A "fastaheader1" file1
 
 ***
 
-**Manipulating data frames - awk**  
+**Manipulating data frames - awk:**  
 To take a look at a few examples of awk - a very powerful (if a bit beginner unfriendly) language we will make a new file  
 This file will have individuals we have sampled and some phenotypic measure
 ```
@@ -191,11 +191,11 @@ Say every fish with a standard length below * is a juvenile we can make a new fi
 awk '{if($6 < 140) {print $0}}' sample_info_zurich_SL.txt > sample_info_zurich_SL_adults.txt
 ```
 
-**Writing a basic script** 
+**Writing and running a basic script:** 
 ```
 #!/bin/sh
 
-# a simple bash script
+# here the script will return 'Hello world'
 echo "Hello world"
 
 exit
@@ -207,11 +207,44 @@ chmod +x my_first_script.sh
 ```
 
 ## 2. Working on the cluster  
-**Logging on**  
+**Logging on:** 
+First we can log onto the cluster  
+this can be done using the following command, where $USER is the username you were issued
+``` 
+ssh $USER@saga.sigma2.no 
+```
 
-**Submitting a basic script** 
+***
 
-**Running QC on reads** 
+**Submitting a basic script:** 
+
+**Loading environments:** 
+Often we want to make use of other programs rather than just bash scripts  
+One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available  
+You can make a new conda environment like this  
+```
+make conda env
+```
+To make changes to this environment we must load it - this can be done using 'sconda'
+```
+sconda env
+```
+Now we need to specify which programs and dependencies we need conda to install
+```
+add programs
+```
+now we can make sure our conda environment has worked by using the help flag 
+```
+some program -h
+```
+To detach the conda environment we can use 
+```
+dconda
+```
+
+***
+
+**Running QC on reads:** 
 
 
 ## 3. Further reading:
