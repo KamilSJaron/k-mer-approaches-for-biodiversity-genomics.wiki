@@ -110,7 +110,7 @@ do
 	echo 'ttttctcacggtgaacgggttttttaaaaa' >> ohknow_${file}
 done
 ```
-We can now take a look at one of the files we made with 'less'
+We can now take a look at one of the files we made with 'less' - to exit less just press 'q'
 ```
 less ohknow_file1
 ```
@@ -156,8 +156,13 @@ grep ">" ohknow_file6 | wc -l
 ```
 what if we know we want to extract the sequence associated with the read/chromosome fastaheader1 - use '-A1' to extract one line trailing the line we searched for
 ```
-grep -A "fastaheader1" ohknow_file1
+grep -A1 "fastaheader1" ohknow_file1
 ```  
+We can also use grep and pipe '|' commands together 
+If we want the above command but dont want to have the fasta header in the output we can use grep -v to include only lines **without** the phrase  
+```
+grep -A1 "fastaheader1" ohknow_file1 | grep -v ">"
+```
 
 ***
 
@@ -176,7 +181,7 @@ echo '28 C_profundus Thun 20 80' >> sample_info.txt
 ```
 Now convert spaces to tabs so that we can use awk easily (you can specify the delimiter but to keep it simple here we will keep it at tabs)
 ```
-sed -i 's//\t/g' sample_info.txt
+sed -i 's/ /\t/g' sample_info.txt
 ```
 We can use awk to do a number of things - first we can extract a single column e.g. the individual ID number
 ```
@@ -184,18 +189,19 @@ awk '{print $1}' sample_info.txt
 ```
 Now we want to only keep samples form Lake Zurich
 ```
-awk '{print $1}' iris_data.tsv
+awk '{if($3=="Zurich") print $0}' sample_info.txt > Zurich_samples.txt
 ```
 Then we can add a new column with standard length - a combination of the last two lengths
 ```
-awk '{$6 = ($4+$5); print}' sample_info_zurich.txt > sample_info_zurich_SL.txt
+awk '{$6 = ($4+$5); print}' Zurich_samples.txt > Zurich_samples_SL.txt
 ```
-Say every fish with a standard length below * is a juvenile we can make a new file with only those individauls
+Say every fish with a standard length below 140 is a juvenile we can make a new file with only those individauls
 ```
-awk '{if($6 < 140) {print $0}}' sample_info_zurich_SL.txt > sample_info_zurich_SL_adults.txt
+awk '{if($6 >= 140) {print $0}}' Zurich_samples_SL.txt > Zurich_samples_SL_adults.txt
 ```
 
 **Writing and running a basic script:** 
+To make a script use Vim to make the following script called first_script.sh
 ```
 #!/bin/sh
 
@@ -204,10 +210,19 @@ echo "Hello world"
 
 exit
 ```
-now make it executable and run
+Now make it executable with 'chmod' and run
 ```
 chmod +x my_first_script.sh
 ./my_first_script.sh
+```
+Now let's try a more complex script - this time the script will tell us how many lines are in each file in our directory  
+Again, open vim and same the following script as count_lines.sh
+```
+for file in ohknow_file*
+do
+echo ${file} '-line count is:'
+wc -l ${file}
+done
 ```
 
 ## 2. Working on the cluster  
