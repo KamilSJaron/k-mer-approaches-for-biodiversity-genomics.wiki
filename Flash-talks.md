@@ -1,7 +1,15 @@
 ## Here is a talk list for the flash presentations on 13/9
+- round table - everyone say hi/name/affiliation/broad interest
+
 * Surabhi Ranavat - New insights into the genetic basis of flexistyly in the ginger genus Alpinia
 * Gustavo Ramos - The Andira clade: case studies in the evolution of the legume flower and taxonomy of Amazon trees
 * Marilou Boddé - Mosquitoes with complex identities - exploring population structure in the Anopheles genus
 * Laura Marian Valencia Pesqueira - Evolution of anoxia tolerance in crucian carp and goldfish
 * Rowan Schley - Do taboo trysts between tropical trees drive diversification?
 
+Instructors:
+Lucia
+Rishi
+Kamil
+Jose
+Hannes
