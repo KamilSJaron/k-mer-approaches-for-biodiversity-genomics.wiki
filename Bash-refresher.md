@@ -245,6 +245,24 @@ You will then be prompted to enter your password
 ***
 
 **Submitting a basic script:** 
+Let's try running the same script as before, but this time on the cluster as a job:
+```
+#!/bin/sh
+
+# here the script will return 'Hello world'
+echo "Hello world...again"
+
+exit
+```
+Now make it executable with 'chmod' and run
+```
+chmod +x my_second_script.sh
+./my_second_script.sh
+```
+srun --ntasks=1 --mem-per-cpu=30G --time=02:00:00 --qos=devel --account=nn9408k --pty bash -i
+
+***
+
 
 **Loading environments:** 
 Often we want to make use of other programs rather than just bash scripts  
