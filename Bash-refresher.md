@@ -136,6 +136,7 @@ If you're 100% sure you want to append the file directly without making a new on
 ```
 sed -i 's/>/>genome_3/g' ohknow_file3
 ```
+Some more tips and tricks for sed can be found here: https://www.tecmint.com/linux-sed-command-tips-tricks/
 
 ***
 
@@ -163,6 +164,7 @@ If we want the above command but dont want to have the fasta header in the outpu
 ```
 grep -A1 "fastaheader1" ohknow_file1 | grep -v ">"
 ```
+Some more grep tips can be found here: https://ryanstutorials.net/linuxtutorial/cheatsheetgrep.php
 
 ***
 
@@ -199,6 +201,11 @@ Say every fish with a standard length below 140 is a juvenile we can make a new 
 ```
 awk '{if($6 >= 140) {print $0}}' Zurich_samples_SL.txt > Zurich_samples_SL_adults.txt
 ```
+An awk cheat sheets can be found here:  
+https://www.shortcutfoo.com/app/dojos/awk/cheatsheet
+https://bl831.als.lbl.gov/~gmeigs/scripting_help/awk_cheat_sheet.pdf
+
+***
 
 **Writing and running a basic script:** 
 To make a script use Vim to make the following script called first_script.sh
@@ -224,6 +231,7 @@ echo ${file} '-line count is:'
 wc -l ${file}
 done
 ```
+A very comprehensive bash cheat sheet can be found here: https://devhints.io/bash
 
 ## 2. Working on the cluster  
 **Logging on:** 
@@ -242,7 +250,7 @@ Often we want to make use of other programs rather than just bash scripts
 One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available  
 You can make a new conda environment like this  
 ```
-make conda fastp
+conda create -n fastp
 ```
 To make changes to this environment we must load it - this can be done using 'sconda'
 ```
@@ -264,7 +272,7 @@ dconda
 ***
 
 **Running QC on reads:** 
-
+/cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces
 
 ## 3. Further reading:
 Different sequencing technologies:  
