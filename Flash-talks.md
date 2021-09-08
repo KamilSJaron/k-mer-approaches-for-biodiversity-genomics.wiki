@@ -8,8 +8,8 @@
 * Rowan Schley - Do taboo trysts between tropical trees drive diversification?
 
 Instructors:
-Lucia
-Rishi
-Kamil
-Jose
-Hannes
+Lucia   
+Rishi  
+Kamil  
+Jose  
+Hannes  
