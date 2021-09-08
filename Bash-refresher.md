@@ -102,12 +102,12 @@ Now we can use mv to rename them in a loop - adding 'ohknow_' at the beginning o
 ```
 for file in file*
 do
-	echo ${file}
-	mv ${file} ohknow_${file}
-	echo '>fastaheader1' >> ohknow_${file}
-	echo 'acgggttttttaaaaa' >> ohknow_${file}
-	echo '>fastaheader2' >> ohknow_${file}
-	echo 'ttttctcacggtgaacgggttttttaaaaa' >> ohknow_${file}
+echo ${file}
+mv ${file} ohknow_${file}
+echo '>fastaheader1' >> ohknow_${file}
+echo 'acgggttttttaaaaa' >> ohknow_${file}
+echo '>fastaheader2' >> ohknow_${file}
+echo 'ttttctcacggtgaacgggttttttaaaaa' >> ohknow_${file}
 done
 ```
 We can now take a look at one of the files we made with 'less' - to exit less just press 'q'
@@ -240,6 +240,7 @@ this can be done using the following command, where $USER is the username you we
 ``` 
 ssh $USER@saga.sigma2.no 
 ```
+You will then be prompted to enter your password
 
 ***
 
