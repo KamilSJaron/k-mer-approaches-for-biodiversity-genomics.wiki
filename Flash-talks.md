@@ -9,6 +9,7 @@ Round table - everyone say hi/name/affiliation/broad interest
 * Laura Marian Valencia Pesqueira - Evolution of anoxia tolerance in crucian carp and goldfish
 * Rowan Schley - Do taboo trysts between tropical trees drive diversification?
 * Sabhrina Gita Aninta - Can we figure out inbreeding level of endemic ungulates with the help of their livestock relatives? 
+* Laura Villegas - Comparing the genomes of hybrid triploid parthenogens with those of their sexual diploid sister species
 
 ***
 
