@@ -7,7 +7,7 @@
 * Laura Marian Valencia Pesqueira - Evolution of anoxia tolerance in crucian carp and goldfish
 * Rowan Schley - Do taboo trysts between tropical trees drive diversification?
 
-Instructors:
+Instructors:  
 Lucia   
 Rishi  
 Kamil  
