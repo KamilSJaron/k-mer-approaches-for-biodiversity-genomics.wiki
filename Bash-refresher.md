@@ -305,31 +305,50 @@ You'll see that we have our output 'hello_world' as well as information about th
 
 ***
 
-
-**Loading environments:** 
+**Loading environments:**  
 Often we want to run scripts that make use of other programs rather than just simple bash scripts  
 One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available.  
-You can make a new conda environment like this  
+To set up our environment for conda packages:
 ```
-conda create -n fastp
+ml purge
+ml avail conda
+ml Miniconda3/4.9.2
 ```
-To make changes to this environment we must load it - this can be done using 'sconda'
+Then initialise our environment:
 ```
-sconda fastp
+conda init bash
 ```
-Now we need to specify which programs and dependencies we need conda to install
+Make sure our environment has everything conda needs to download and install new packages
 ```
-conda install -c bioconda fastp
+conda config --add channels defaults
+conda config --add channels conda-forge
+conda config --add channels bioconda
+```  
+  
+For this exercise we want to install fastp which allows us to run QC on our raw sequencing data: 
 ```
-now we can make sure our conda environment has worked by using the help flag 
-```
-some program -h
-```
-To detach the conda environment we can use 
-```
-dconda
+conda create --name fastp 
 ```
 
+To add packages to our newly made conda environment we must first activate it
+```
+conda activate fastp
+```
+
+#then we can install software, the -n lets us name the conda environment and the following fastp is the 'recipe' for the fastp conda environment - e.g. from https://anaconda.org/bioconda/fastp
+```
+conda install -n fastp fastp
+```
+
+Check that we can now use fastp
+```
+fastp -h
+```
+
+To exit from the current environment we can use
+```
+conda deactivate
+```
 ***
 
 **Running QC on reads:** 
