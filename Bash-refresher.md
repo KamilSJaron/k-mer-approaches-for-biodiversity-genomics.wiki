@@ -249,29 +249,66 @@ You will then be prompted to enter your password
 
 ***
 
+**Cluster basics:** 
+This cluster is run using slurm - information about this specific cluster can be found here: https://documentation.sigma2.no/hpc_machines/hardware_overview.html  
+If you get stuck trying to run jobs on a cluster it's always a good idea to check out the wiki - it specifies the types of nodes available and the best practices for using them as well as the quirks of the specific computer cluster. This is particularly important for understanding which parameters are needed for the job queueing/submission system.  
+
+We can see what jobs are already running:
+```
+squeue
+```
+
+You can add additional flags to see specifics:
+```
+-j jobids   show only the specified jobs
+-w nodes    show only jobs on the specified nodes
+-A projects show only jobs belonging to the specified projects
+-t states   show only jobs in the specified states (pending, running,
+            suspended, etc.)
+-u users    show only jobs belonging to the specified users
+```
+and they can be combined
+```
+squeue -j 14132,14133    # shows jobs 4132 and 4133
+squeue -w c23-11         # shows jobs running on c23-11
+squeue -u foo -t PD      # shows pending jobs belonging to user 'foo'
+squeue -A bar            # shows all jobs in the project 'bar'
+```
+
 **Submitting a basic script:** 
-Let's try running the same script as before, but this time on the cluster as a job:
+Let's try running a similar script as before, but this time on the cluster as a job: my_first_cluster_script.sh
 ```
-#!/bin/sh
+#!/bin/bash
 
-# here the script will return 'Hello world'
-echo "Hello world...again"
+# Job name:
+#SBATCH --job-name=test
+#
+# Project:
+#SBATCH --account=NN9458K
+#
+# Wall time limit:
+#SBATCH --time=00-00:10:00
+#
+#SBATCH --mem-per-cpu=4000M
 
-exit
+echo "hello_world"
 ```
-Now make it executable with 'chmod' and run
+and now we can submit the job to the cluster using sbatch - this will make sure that your job gets submitted with the right resources to the right nodes so it runs successfully
 ```
-chmod +x my_second_script.sh
-./my_second_script.sh
+sbatch my_first_cluster_script.sh
 ```
-srun --ntasks=1 --mem-per-cpu=30G --time=02:00:00 --qos=devel --account=nn9408k --pty bash -i
+This should run and you will see a *.out file in your directory (the job name is usually in the name which can be useful if you run into problems or need to keep track of a batch job - lets open it and see what information it returns
+```
+less *.out
+```
+You'll see that we have our output 'hello_world' as well as information about the resources we used - in reality we might want to use this information to optimise our computations or if the job failed we could see the reason why. It could be insufficient memory/time required or an error in our code.
 
 ***
 
 
 **Loading environments:** 
-Often we want to make use of other programs rather than just bash scripts  
-One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available  
+Often we want to run scripts that make use of other programs rather than just simple bash scripts  
+One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available.  
 You can make a new conda environment like this  
 ```
 conda create -n fastp
