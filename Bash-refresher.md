@@ -1,6 +1,6 @@
 ### Welcome to the bash refresher wiki
-Today we will be going through some bash bash basics split into 2 parts:
-Part 1: [General bash introduction](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#1-general-bash)
+Today we will be going through some bash bash basics split into 2 parts:  
+Part 1: [General bash introduction](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#1-general-bash)  
 Part 2: [Working on the cluster](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster)  
 
 ## 1. General bash  
