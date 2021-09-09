@@ -7,11 +7,17 @@ In this module we will first understand the logic behind decomposing reads into 
 
 ## 1. Generating k-mer spectra
 
-Various options of Jellyfish/KMC/KAT/kmergenie?
-Various k
+There are plenty of k-mer counters out there. You can pick your favourite to get your histograms: Jellyfish, KMC, KAT, kmergenie...
+For our example data, we are going to use KAT:
+### commands here
+
+##Plotting various k
+
+Use your favourite plotting method to look at how the spectrum changes with different K. 
 
 ## 2. Fitting the first k-mer model
 
+## Genomescope is your friend
 Basic understanding
 
 ## 3. Heterozygosity
