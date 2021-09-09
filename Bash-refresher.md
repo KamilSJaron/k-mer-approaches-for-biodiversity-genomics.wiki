@@ -33,6 +33,10 @@ you should see something like '/cluster/home/rdekayne'
 ***
 
 **Navigating directories:**  
+We can check whether anything is in our current directory with 'ls' - for now there probably isn't anything there
+```
+ls
+```
 Now we know where we are we can make a new directory (so that we can move around). The 'mkdir' command lets us make a directory  
 ```
 mkdir ohknow
@@ -46,7 +50,7 @@ If we want to go back go our previous directory we can do so using relative file
 cd ../
 ```  
 Here the '../' represents moving 'back' or 'up' a directory in our file structure  
-You can also give a full filepath to any directory - complete filepaths from the root directory start with a '/'
+You can also give an absolute filepath to any directory - complete filepaths from the root directory start with a '/'
 ```
 cd /path/to/my/folder/ohknow
 ```
@@ -58,7 +62,7 @@ First lets make a file - if we use 'touch' it will make an empty file
 ```
 touch file1
 ```
-check it is there with ls or list
+check it is there
 ```
 ls
 ```
@@ -108,6 +112,7 @@ for file in file*
 do
 echo ${file}
 mv ${file} ohknow_${file}
+#in the following line '>>' appends the information to the file on the right - note that '>' will make a new file that would be overwritten each time
 echo '>fastaheader1' >> ohknow_${file}
 echo 'acgggttttttaaaaa' >> ohknow_${file}
 echo '>fastaheader2' >> ohknow_${file}
