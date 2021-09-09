@@ -412,14 +412,14 @@ And now let's run the fastp filtering: run_fastp.sh
 eval "$(conda shell.bash hook)"
 
 conda activate /cluster/home/YOUR_USERNAME/.conda/envs/fastp
-fastp -i /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_1.fastq.gz -I /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_2.fastq.gz -o /cluster/home/rdekayne/out.R1.fq.gz -O /cluster/home/rdekayne/out.R2.fq.gz
+fastp -i /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_1.fastq.gz -I /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_2.fastq.gz -o /cluster/home/YOUR_USERNAME/out.R1.fq.gz -O /cluster/home/YOUR_USERNAME/out.R2.fq.gz
 ```
 ```
 run_fastp.sh
 ```
 You now have your output files and .html file to show the filtering and QC
 ```
-scp -r <username>@saga.sigma2.no:/path/to/your/*.html ./
+scp -r <username>@saga.sigma2.no:/cluster/home/YOUR_USERNAME/*.html ./
 ```
 
 ***
