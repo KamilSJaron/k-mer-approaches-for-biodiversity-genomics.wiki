@@ -4,6 +4,7 @@
 
 - [Jellyfish](https://github.com/gmarcais/Jellyfish): very easy to operate, but not the fastest k-mer counter
 - [KMC](https://github.com/refresh-bio/KMC): a lot faster and versatile k-mer counter
+- [khmer](https://khmer.readthedocs.io/en/latest/): probabilistic k-mer counting data structure, a compressible De Bruijn graph representation, De Bruijn graph partitioning, and digital normalization.
 
 ## Learning materials
 
