@@ -419,7 +419,7 @@ run_fastp.sh
 ```
 You now have your output files and .html file to show the filtering and QC
 ```
-scp -r <username>@saga.sigma2.no:/cluster/home/YOUR_USERNAME/*.html ./
+scp -r YOUR_USERNAME@saga.sigma2.no:/cluster/home/YOUR_USERNAME/*.html ./
 ```
 
 ***
