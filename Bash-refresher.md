@@ -351,8 +351,78 @@ conda deactivate
 ```
 ***
 
-**Running QC on reads:** 
+**Basic sequencing checks:**
+The data we will be using for this part of the refresher is kept here:
+```
 /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces
+```
+One thing we might want to do is see how many reads we have  
+Looking at the top of the file we will use with head
+```
+zcat /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/SRR3265401_1.fastq.gz | head
+```
+We see that each read starts with a header beginning with "@SRR" so we can count the reads with
+```
+zcat /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*.fastq.gz | grep "@SRR" | wc -l  
+```
+
+**Running QC on reads:** 
+Now we can check the quality of our reads using fastp  
+We will make a script to do this that we will submit to the queue - fastp_my_reads_test.sh
+```
+#!/bin/bash
+
+# Job name:
+#SBATCH --job-name=test
+#
+# Project:
+#SBATCH --account=NN9458K
+#
+# Wall time limit:
+#SBATCH --time=00-00:10:00
+#
+#SBATCH --mem-per-cpu=40000M
+
+eval "$(conda shell.bash hook)"
+
+conda activate /cluster/home/YOUR_USERNAME/.conda/envs/fastp
+
+# Execute the program
+fastp -h
+```
+Let's make sure that worked
+```
+sbatch fastp_my_reads_test.sh
+```
+And now let's run the fastp filtering: run_fastp.sh
+```
+#!/bin/bash
+
+# Job name:
+#SBATCH --job-name=test
+#
+# Project:
+#SBATCH --account=NN9458K
+#
+# Wall time limit:
+#SBATCH --time=00-00:10:00
+#
+#SBATCH --mem-per-cpu=40000M
+
+eval "$(conda shell.bash hook)"
+
+conda activate /cluster/home/YOUR_USERNAME/.conda/envs/fastp
+fastp -i /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_1.fastq.gz -I /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_2.fastq.gz -o /cluster/home/rdekayne/out.R1.fq.gz -O /cluster/home/rdekayne/out.R2.fq.gz
+```
+```
+run_fastp.sh
+```
+You now have your output files and .html file to show the filtering and QC
+```
+scp -r <username>@saga.sigma2.no:/path/to/your/*.html ./
+```
+
+***
 
 ## 3. Further reading:
 Different sequencing technologies:  
