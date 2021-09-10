@@ -8,7 +8,8 @@ In this module we will first understand the logic behind decomposing reads into 
 ## 1. Generating k-mer spectra
 
 There are plenty of k-mer counters out there. You can pick your favourite to get your histograms: Jellyfish, KMC, KAT, kmergenie...
-For our example data, we are going to use KAT:
+For our example data, we are going to use two different ones: KMC and Jellyfish.
+
 ### commands here
 
 ##Plotting various k
