@@ -16,7 +16,7 @@ To get started let's log onto the cluster
 
 **Logging on:** 
 First we can log onto the cluster  
-this can be done using the following command, where $USER is the username you were issued
+this can be done using the following command, where `$USER` is the username you were issued
 ``` 
 ssh $USER@saga.sigma2.no 
 ```
@@ -28,20 +28,20 @@ We can check our current location with the following command:
 ```
 pwd
 ```  
-you should see something like '/cluster/home/rdekayne'
+you should see something like `/cluster/home/rdekayne`
 
 ***
 
 **Navigating directories:**  
-We can check whether anything is in our current directory with 'ls' - for now there probably isn't anything there
+We can check whether anything is in our current directory with `ls` - for now there probably isn't anything there
 ```
 ls
 ```
-Now we know where we are we can make a new directory (so that we can move around). The 'mkdir' command lets us make a directory  
+Now we know where we are we can make a new directory (so that we can move around). The `mkdir` command lets us make a directory  
 ```
 mkdir ohknow
 ```  
-And we can move into this new folder using 'cd' to change directory. 
+And we can move into this new folder using `cd` to change directory. 
 ```
 cd ohknow
 ```
@@ -49,8 +49,8 @@ If we want to go back go our previous directory we can do so using relative file
 ```
 cd ../
 ```  
-Here the '../' represents moving 'back' or 'up' a directory in our file structure  
-You can also give an absolute filepath to any directory - complete filepaths from the root directory start with a '/'
+Here the `../` represents moving 'back' or 'up' a directory in our file structure  
+You can also give an absolute filepath to any directory - complete filepaths from the root directory start with a `/`
 ```
 cd /path/to/my/folder/ohknow
 ```
@@ -58,7 +58,7 @@ cd /path/to/my/folder/ohknow
 ***
 
 **Making and moving files:**  
-First lets make a file - if we use 'touch' it will make an empty file
+First lets make a file - if we use `touch` it will make an empty file
 ```
 touch file1
 ```
@@ -71,26 +71,26 @@ we can also see the size of files with
 ls -lh
 ```
   
-Then we can move this file between folders using 'mv'
+Then we can move this file between folders using `mv`
 ```
 mv file1 ../
 ```
-Or back to our 'ohknow' folder which we are in using '.' meaning 'here'
+Or back to our `ohknow` folder which we are in using `.` meaning 'here'
 ```
 mv ../file1 .
 ```
   
 For more complicated scripts I usually use Vim which is a bit less user-friendly but has lots of nice features
-to try vim type 'vim' followed by your filename
+to try vim type `vim` followed by your filename
 
 ```
 vim test_file
 ```
-this will open this new file in the vim editor - to add text to the file you need to type 'i' to put vim in 'insert' mode
+this will open this new file in the vim editor - to add text to the file you need to type `i` to put vim in 'insert' mode
 ```
 i
 ```
-one of the most intimidating things about vim is getting stuck inside it - the most common way to exit the editor once you're done typing or pasting your code into vim is to press ESC and then ':wq'
+one of the most intimidating things about vim is getting stuck inside it - the most common way to exit the editor once you're done typing or pasting your code into vim is to press `ESC` on your keyboard and then type `:wq` and press enter
 ***
 
 **Loops:**  
@@ -106,7 +106,7 @@ touch file${i}
 done
 ```
 
-Now we can use mv to rename them in a loop - adding 'ohknow_' at the beginning of the filename - this time we could use i and the numbers 1-5 but we can also use the wildcard * to specify all files in the current directory './'
+Now we can use mv to rename them in a loop - adding `ohknow_` at the beginning of the filename - this time we could use i and the numbers 1-5 but we can also use the wildcard `*` to specify all files in the current directory `./`
 ```
 for file in file*
 do
@@ -119,7 +119,7 @@ echo '>fastaheader2' >> ohknow_${file}
 echo 'ttttctcacggtgaacgggttttttaaaaa' >> ohknow_${file}
 done
 ```
-We can now take a look at one of the files we made with 'less' - to exit less just press 'q'
+We can now take a look at one of the files we made with `less` - to exit less just press `q` on your keyboard
 ```
 less ohknow_file1
 ```
@@ -141,7 +141,7 @@ Here is the syntax for sed: sed 's/replace_this/with_this/g file > new_file
 ```
 sed 's/>/>genome_2/g' ohknow_file2 > ohknow_file2_newheaders
 ```
-If you're 100% sure you want to append the file directly without making a new one we can use the '-i' flag in sed
+If you're 100% sure you want to append the file directly without making a new one we can use the `-i` flag in sed
 ```
 sed -i 's/>/>genome_3/g' ohknow_file3
 ```
@@ -151,7 +151,7 @@ Some more tips and tricks for sed can be found here: https://www.tecmint.com/lin
 
 **Pattern matching - grep:**  
 we can take a look at certain lines using grep - to search for a pattern/word/phrase
-to get our fasta headers lets search for '>'  
+to get our fasta headers lets search for `>`  
 ```
 grep ">" ohknow_file1
 ```
@@ -160,16 +160,16 @@ count the lines
 ```
 wc -l ohknow_file1
 ```
-we can count the sequences in our combined file by looking for lines with a ">" and piping the output to wc
+we can count the sequences in our combined file by looking for lines with a `>` and piping the output to wc
 ```
 grep ">" ohknow_file6 | wc -l
 ```
-what if we know we want to extract the sequence associated with the read/chromosome fastaheader1 - use '-A1' to extract one line trailing the line we searched for
+what if we know we want to extract the sequence associated with the read/chromosome fastaheader1 - use `-A1` to extract one line trailing the line we searched for
 ```
 grep -A1 "fastaheader1" ohknow_file1
 ```  
 We can also use grep and pipe '|' commands together 
-If we want the above command but dont want to have the fasta header in the output we can use grep -v to include only lines **without** the phrase  
+If we want the above command but dont want to have the fasta header in the output we can use `grep -v` to include only lines **without** the phrase  
 ```
 grep -A1 "fastaheader1" ohknow_file1 | grep -v ">"
 ```
@@ -206,7 +206,7 @@ Then we can add a new column with standard length - a combination of the last tw
 ```
 awk '{$6 = ($4+$5); print}' Zurich_samples.txt > Zurich_samples_SL.txt
 ```
-Say every fish with a standard length below 140 is a juvenile we can make a new file with only those individauls
+Say every fish with a standard length below 140 is a juvenile we can make a new file with only those individuals
 ```
 awk '{if($6 >= 140) {print $0}}' Zurich_samples_SL.txt > Zurich_samples_SL_adults.txt
 ```
@@ -217,7 +217,7 @@ https://bl831.als.lbl.gov/~gmeigs/scripting_help/awk_cheat_sheet.pdf
 ***
 
 **Writing and running a basic script:** 
-To make a script use Vim to make the following script called first_script.sh
+To make a script use Vim to make the following script called `first_script.sh`
 ```
 #!/bin/sh
 
@@ -226,13 +226,13 @@ echo "Hello world"
 
 exit
 ```
-Now make it executable with 'chmod' and run
+Now make it executable with `chmod` and run
 ```
 chmod +x my_first_script.sh
 ./my_first_script.sh
 ```
 Now let's try a more complex script - this time the script will tell us how many lines are in each file in our directory  
-Again, open vim and same the following script as count_lines.sh
+Again, open vim and same the following script as `count_lines.sh`
 ```
 for file in ohknow_file*
 do
@@ -240,13 +240,14 @@ echo ${file} '-line count is:'
 wc -l ${file}
 done
 ```
+Now make it executable and run as before  
 A very comprehensive bash cheat sheet can be found here: https://devhints.io/bash
   
   
 ## 2. Working on the cluster  
 **Logging on:** 
 First we can log onto the cluster  
-this can be done using the following command, where $USER is the username you were issued
+this can be done using the following command, where `$USER` is the username you were issued
 ``` 
 ssh $USER@saga.sigma2.no 
 ```
@@ -281,7 +282,7 @@ squeue -A bar            # shows all jobs in the project 'bar'
 ```
 
 **Submitting a basic script:** 
-Let's try running a similar script as before, but this time on the cluster as a job: my_first_cluster_script.sh
+Let's try running a similar script as before, but this time on the cluster as a job: `my_first_cluster_script.sh`
 ```
 #!/bin/bash
 
@@ -298,21 +299,21 @@ Let's try running a similar script as before, but this time on the cluster as a 
 
 echo "hello_world"
 ```
-and now we can submit the job to the cluster using sbatch - this will make sure that your job gets submitted with the right resources to the right nodes so it runs successfully
+and now we can submit the job to the cluster using `sbatch` - this will make sure that your job gets submitted with the right resources to the right nodes so it runs successfully
 ```
 sbatch my_first_cluster_script.sh
 ```
-This should run and you will see a *.out file in your directory (the job name is usually in the name which can be useful if you run into problems or need to keep track of a batch job - lets open it and see what information it returns
+This should run and you will see a `*.out` file in your directory (the job name is usually in the name which can be useful if you run into problems or need to keep track of a batch job - lets open it and see what information it returns
 ```
 less *.out
 ```
-You'll see that we have our output 'hello_world' as well as information about the resources we used - in reality we might want to use this information to optimise our computations or if the job failed we could see the reason why. It could be insufficient memory/time required or an error in our code.
+You'll see that we have our output `hello_world` as well as information about the resources we used - in reality we might want to use this information to optimise our computations or if the job failed we could see the reason why. It could be insufficient memory/time required or an error in our code.
 
 ***
 
 **Loading environments:**  
 Often we want to run scripts that make use of other programs rather than just simple bash scripts  
-One of the easiest ways to do this is to use Conda - conda should produce an enviornment in which everything we need to run a specific program is available.  
+One of the easiest ways to do this is to use Conda - conda should produce an environment in which everything we need to run a specific program is available.  
 To set up our environment for conda packages:
 ```
 ml purge
@@ -366,14 +367,14 @@ Looking at the top of the file we will use with head
 ```
 zcat /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/SRR3265401_1.fastq.gz | head
 ```
-We see that each read starts with a header beginning with "@SRR" so we can count the reads with
+We see that each read starts with a header beginning with `@SRR` so we can count the reads with
 ```
 zcat /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*.fastq.gz | grep "@SRR" | wc -l  
 ```
 
 **Running QC on reads:** 
 Now we can check the quality of our reads using fastp  
-We will make a script to do this that we will submit to the queue - fastp_my_reads_test.sh
+We will make a script to do this that we will submit to the queue - `fastp_my_reads_test.sh`
 ```
 #!/bin/bash
 
@@ -392,14 +393,14 @@ eval "$(conda shell.bash hook)"
 
 conda activate /cluster/home/YOUR_USERNAME/.conda/envs/fastp
 
-# Execute the program
+# Execute the program in some way
 fastp -h
 ```
 Let's make sure that worked
 ```
 sbatch fastp_my_reads_test.sh
 ```
-And now let's run the fastp filtering: run_fastp.sh
+And now let's run the fastp filtering with a script where we add the fastp command: `run_fastp.sh`
 ```
 #!/bin/bash
 
@@ -422,7 +423,8 @@ fastp -i /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_1.
 ```
 run_fastp.sh
 ```
-You now have your output files and .html file to show the filtering and QC
+You now have your output files and `.html` file to show the filtering and QC
+You can now download the html file to your personal computer so that you can open the html file
 ```
 scp -r YOUR_USERNAME@saga.sigma2.no:/cluster/home/YOUR_USERNAME/*.html ./
 ```
