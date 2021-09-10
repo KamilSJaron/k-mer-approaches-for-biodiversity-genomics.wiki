@@ -421,7 +421,7 @@ conda activate /cluster/home/YOUR_USERNAME/.conda/envs/fastp
 fastp -i /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_1.fastq.gz -I /cluster/projects/nn9458k/oh_know/teachers/kamil/data/sacharomyces/*_2.fastq.gz -o /cluster/home/YOUR_USERNAME/out.R1.fq.gz -O /cluster/home/YOUR_USERNAME/out.R2.fq.gz
 ```
 ```
-run_fastp.sh
+sbatch run_fastp.sh
 ```
 You now have your output files and `.html` file to show the filtering and QC
 You can now download the html file to your personal computer so that you can open the html file
