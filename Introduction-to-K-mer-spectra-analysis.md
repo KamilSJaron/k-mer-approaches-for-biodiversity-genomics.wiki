@@ -12,7 +12,7 @@ For our example data, we are going to use two different ones: KMC and Jellyfish.
 
 ### commands here
 
-##Plotting various k
+## Plotting various k
 
 Use your favourite plotting method to look at how the spectrum changes with different K. 
 
