@@ -12,6 +12,7 @@
 
 - [Rob Edwards' video introduction to concept of k-mers](https://www.youtube.com/watch?v=DyZvATM9Hr8)
   - it's mostly in the context of genome assembly 
+- [Bernardo Clavijo's introduction to k-mer counting](https://bioinfologics.github.io/post/2018/09/17/k-mer-counting-part-i-introduction/)
 
 **Taxonomy**
 - [A post about k-mers - this time for taxonomy!](http://ivory.idyll.org/blog/2017-something-about-kmers.html)
