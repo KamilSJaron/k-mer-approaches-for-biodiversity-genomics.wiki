@@ -428,6 +428,7 @@ You can now download the html file to your personal computer so that you can ope
 ```
 scp -r YOUR_USERNAME@saga.sigma2.no:/cluster/home/YOUR_USERNAME/*.html ./
 ```
+If you want to try writing your own script then you can write another submission script to analyse this tse-tse fly data `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse`  
 
 **Arguments in bash**  
 Sometimes it can be useful to be able to define arguments when you submit a script that are then used in the script  
