@@ -460,7 +460,7 @@ echo ${STUDYSPP} >> ${SCRATCH}/me.txt
 ```
 This time we can run and specify the variables - in my case:
 ```
-sbatch participent_info.sh Rishi whitefish
+sbatch participent_info.sh Rishi Danaus
 ```
 Once it is done we can move into our new `me/` directory and check the output
 ```
