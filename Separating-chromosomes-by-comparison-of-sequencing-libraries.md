@@ -9,3 +9,18 @@ Here, we will show how sequencing libraries can be compared, how we can identify
 Input: two sequencing libraries to be compared
 Output: 2d k-mer spectra plot
 
+This is in principle the same thing as k-mer spectra. But instead of counting the k-mer coverage of a k-mer in one reads set, we calculate it in both sets of sequencing reads. Then the plot won't be a histogram, but a 2d density plot, where two axis are coverages in respective libraries and the intensity of colour indicate the frequency of k-mers for every combination of coverages.
+
+This plot can be made using [KAT](https://github.com/TGAC/KAT), which is a very handy tool for manipulating k-mers and we will use it several times over this workshop. Comparing of two libraries done by `comp` module.
+
+```
+kat comp -n -t 16 -o <output_prefix> '<sample_1_reads_F.fastq.gz> <sample_1_reads_R.fastq.gz>' '<sample_2_reads_F.fastq.gz> <sample_2_reads_R.fastq.gz>'
+```
+
+this command generates a `.mx` file (a 2d equvalent of `.hist`), but also a `.png` plot with the visualized histogram. If you would like to replot the 2d histogram you can use following function (without a need to recalculate the `.mx` file)
+
+```
+kat plot density <matrix_file>
+```
+
+
