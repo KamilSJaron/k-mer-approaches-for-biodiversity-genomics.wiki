@@ -11,7 +11,7 @@ After opening your terminal your command line should look something like this:
 ```
 [yourname@computer_name ~]$
 ```  
-This is the prompt telling you who you are, what device/server you are on, followed by the '$' sign which lets us know that it is ready for our commands  
+This is the prompt telling you who you are, what device/server you are on, followed by the `$` sign which lets us know that it is ready for our commands  
 To get started let's log onto the cluster
 
 **Logging on:** 
