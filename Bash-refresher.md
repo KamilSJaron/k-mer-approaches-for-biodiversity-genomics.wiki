@@ -441,7 +441,7 @@ This script is a bit more complex than before but more realistic for more comple
 #SBATCH --mem-per-cpu=1000M
 
 # Submit as follows:
-# sbatch participent_info.sh <your first name> <your study organism> 
+# sbatch participent_info.sh <your first name> <your study genus> 
 
 # make a working directory in /scratch for this job
 #this command will make the working directory for the script and the -p flag means it will only make it if it doesnt exist already
@@ -455,7 +455,7 @@ STUDYSPP=$2
 #and here is the bit our script does - piping the info and the arguments to a new file - me.txt
 echo "My name is:" >> ${SCRATCH}/me.txt
 echo ${NAME} >> ${SCRATCH}/me.txt
-echo "I study:" >> ${SCRATCH}/me.txt
+echo "I study the genus:" >> ${SCRATCH}/me.txt
 echo ${STUDYSPP} >> ${SCRATCH}/me.txt
 ```
 This time we can run and specify the variables - in my case:
