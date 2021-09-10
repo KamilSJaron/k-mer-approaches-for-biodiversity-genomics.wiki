@@ -429,6 +429,34 @@ You can now download the html file to your personal computer so that you can ope
 scp -r YOUR_USERNAME@saga.sigma2.no:/cluster/home/YOUR_USERNAME/*.html ./
 ```
 
+**Arguments in bash**  
+Sometimes it can be useful to be able to define arguments when you submit a script that are then used in the script  
+In this example we will make a short script that will return information about yourself `participent_info.sh`  
+This script is a bit more complex than before but more realistic for more complex analyses
+```
+#!/bin/bash
+#SBATCH --job-name=oh_know_participent
+#SBATCH --account=NN9458K
+#SBATCH --time=00-01:00:00
+#SBATCH --mem-per-cpu=5000M
+
+# Submit as follows:
+# sbatch participent_info.sh <your first name> <your study organism> 
+
+# make a working directory in /scratch for this job
+SCRATCH=/scratch/$USER/me
+mkdir -p $SCRATCH
+
+
+NAME=$1
+STUDYSPP=$2
+
+echo "My name is:" >> ${SCRATCH}/me.txt
+echo $1 >> ${SCRATCH}/me.txt
+echo "I study:" >> ${SCRATCH}/me.txt
+echo $2 >> ${SCRATCH}/me.txt
+```
+
 ***
 
 ## 3. Further reading:
