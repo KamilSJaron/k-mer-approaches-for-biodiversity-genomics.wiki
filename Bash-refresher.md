@@ -437,24 +437,34 @@ This script is a bit more complex than before but more realistic for more comple
 #!/bin/bash
 #SBATCH --job-name=oh_know_participent
 #SBATCH --account=NN9458K
-#SBATCH --time=00-01:00:00
-#SBATCH --mem-per-cpu=5000M
+#SBATCH --time=00-00:10:00
+#SBATCH --mem-per-cpu=1000M
 
 # Submit as follows:
 # sbatch participent_info.sh <your first name> <your study organism> 
 
 # make a working directory in /scratch for this job
-SCRATCH=/scratch/$USER/me
+#this command will make the working directory for the script and the -p flag means it will only make it if it doesnt exist already
+SCRATCH=/cluster/home/$USER/me
 mkdir -p $SCRATCH
 
-
+#here we specify our arguments based on the user inputted arguments from the command - $1 will be first, $2 second and so on.
 NAME=$1
 STUDYSPP=$2
 
+#and here is the bit our script does - piping the info and the arguments to a new file - me.txt
 echo "My name is:" >> ${SCRATCH}/me.txt
-echo $1 >> ${SCRATCH}/me.txt
+echo ${NAME} >> ${SCRATCH}/me.txt
 echo "I study:" >> ${SCRATCH}/me.txt
-echo $2 >> ${SCRATCH}/me.txt
+echo ${STUDYSPP} >> ${SCRATCH}/me.txt
+```
+This time we can run and specify the variables - in my case:
+```
+sbatch participent_info.sh Rishi whitefish
+```
+Once it is done we can move into our new `me/` directory and check the output
+```
+less me/me.txt
 ```
 
 ***
