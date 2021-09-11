@@ -10,6 +10,17 @@ In this module we will first understand the logic behind decomposing reads into 
 There are plenty of k-mer counters out there. You can pick your favourite to get your histograms: Jellyfish, KMC, KAT, kmergenie...
 For our example data, we are going to use two different ones: KMC and Jellyfish.
 
+**KMC**
+
+```
+mkdir tmp
+ls *.fastq.gz > FILES
+# kmer 21, 16 threads, 64G of memory, counting kmer coverages between 1 and 100000x
+kmc -k21 -t16 -m64 -ci1 -cs100000 @FILES <data_base_name> <directory_to_write_temporary_files>
+kmc_tools transform <data_base_name> histogram <name_of_my_histogram_k21.hist> -cx100000
+```
+
+
 ### commands here
 
 ## Plotting various k
