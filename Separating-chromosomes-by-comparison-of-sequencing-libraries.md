@@ -30,13 +30,15 @@ Note that the genome size and heterozygsity estimates are erased in the male mod
 
 **plotting 1d k-mer spectra**
 
-For `sample1` assigned to your group create k-mer spectra and a k-mer dump (will be needed later). You [already know how to build a KMC database and extract the histogram](https://github.com/KamilSJaron/oh-know/wiki/Introduction-to-K-mer-spectra-analysis#1-generating-k-mer-spectra), you can extract the k-mer dump from the same database. You also need to specify `-ci` and `-cm` parameters that denote are minimal and maximal coverages of k-mers extracted in the dump.
+For `sample1` assigned to your group create k-mer spectra and a k-mer dump (will be needed later). You [already know how to build a KMC database and extract the histogram](https://github.com/KamilSJaron/oh-know/wiki/Introduction-to-K-mer-spectra-analysis#1-generating-k-mer-spectra), you can extract the alphabetically sorted k-mer dump from the same database. You need to specify the coverage range by speficuing `-ci` and `-cm` parameters that denote are minimal and maximal coverages of k-mers extracted in the dump. Without seing the data, I would suggest to use `-ci5` (mostly error k-mers) and `-cm300` (we care mostly about monoploid or diploid k-mers anyway). Finally, to get alphabetically sorted dump, you need to specify parameter `-s`.
 
 ```
 kmc_tools transform <kmcdb> -ci<min_cov> -cx<max_cov> dump -s <output_name.dump>
 ```
 
 What do you think by looking at the kmer spectra, do you have a male or female? One of your group should post the k-mer spectra to #session-2-separating-chromosomes on slack.
+
+Save the coreesponding dump to `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/dumps/Glossina_<sample>.dump`, where `<sample>` will be the corresponding sample number.
 
 **2d k-mer spectra**
 
@@ -77,3 +79,77 @@ sbatch TODO <part_to_sample_1> <part_to_sample_2> <output_pattern>
 ```
 
 which will generate both 1d k-mer spectra and 2d k-mer spectra as well as the dump.
+
+## 2. Extracting k-mers matching certain criteria
+
+Now, that we know how to make the 2d k-mer plot, let's find chromosome specific k-mers. As no one have actually seen the tse-tse data, we can't write here what threshold we should use, that's something we will need to discuss together dependent on the results of the previous section.
+
+**determining thresholds**
+
+To show you how the thresholds can be terminted, here we show an example of _Bradysia tilicola_ from [Hodson et al. 2021](https://www.biorxiv.org/content/10.1101/2021.02.08.430288v1.full). In this preprint, germ-line restricted chromosomes were isolated by comparing a library made of testes and heads of flies. The karyotypes in the two types of tissues as well as 2d k-mer spectra are on the figure 1 from the manuscript
+
+![bradysia_kmers](https://www.biorxiv.org/content/biorxiv/early/2021/02/09/2021.02.08.430288/F2.large.jpg)
+
+Hence for the isolation of 27-mers corresponding to X, GRC or autosomes respectively we chose following thresholds (boxed on the image)
+
+```
+A
+ - 125 < head   < 175
+ - 80  < testes < 140
+X
+ - 50  < head   < 100
+ - 60  < testes < 100
+GRC
+ - head < 5
+ - 15 < testes # this might be too stringent
+```
+
+So, let's determine the thresholds for each library in the tse-tse data (DISCUSSION).
+
+**extracting k-mers**
+
+As far as I can tell, there is no native tool that would fish out the k-mers for us (though I would not be surprised if there was one, or if there will one implemented soon). However, we can work around it by merging k-mer dumps. Those can be made any nearly any tool
+
+Hopefully, we already have extracted dumps of kmers using [kmc](https://github.com/refresh-bio/KMC). We have [a python script](TODO) that reads the any files simultaneously and merges the coverage information in format as
+
+```
+kmer	testes	head
+ATTCAT	54	72
+AGCGGC  24	1
+...
+```
+
+with this then it will be quite straightforward to sub-select sets described above.
+
+
+Merge the two kmer dumps into one. Using a python script.
+
+```
+merge_dumps.py <path/to/1.dump> <path/to/2.dump> ... > merged_dumps.tsv'
+```
+
+This will take approximatelly an hour and half. If that works out I can use simply the threshold up there to create fasta files with A/X kmers. Using the treshold above we generate kmer fasta files using another python sript
+
+```
+dump2fasta.py <merged.dump> <cutting_criteria.tsv> <output_pattern>'
+```
+
+## 3. Matching k-mers to a genome
+
+
+map kmers to the assembly (using this approach) and using `scripts/kmer-assigment-of-L-X-A/bams2kmer_tab.py` script she got the table of number of L/X/A kmers assigned to each scaffold
+
+```
+data/L-X-A-kmers/mapping/table_of_mapped_kmers_spades.tsv  # Illumina assembly
+```
+
+## 4. Matching k-mers to sequencing reads
+
+- cookie cutter?
+- matching kmers directly
+
+## 5. Comparing mapping based and k-mer approaches
+
+not sure about this section yet
+
+TODO: mixed tissue libraries?? Springtails
