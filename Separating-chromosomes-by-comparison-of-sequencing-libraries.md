@@ -22,16 +22,15 @@ group sample1        sample2
 
 First, every library should be subjected to k-mer spectra analysis - it's a very efficient way how to keep sane (more in TODO LINK). In this case we would also like to find out what are sexes of the samples sequenced, which is often apparent from the k-mer spectra as seen on the following example.
 
-
-TODO
+![springtail_kmer_spectra](https://user-images.githubusercontent.com/8181573/132956804-1bd3dabe-2c0c-4511-b164-18d86a117ad6.png)
 
 Here we are looking at the k-mer spectra of male and female globular springtail. In this species males have two chromosomes haploid (X) and 4 chromosomes diploid (autosomes), which is the reason why the 1n peak is so large. Females have all the chromosomes diploid and the small 1n lump is really the heterozygsity.
 
-Note that that the genome size and heterozygsity estimates in males are completelly out of reality as the basic assumpation of the same ploidy of all chromosomes is violated.
+Note that the genome size and heterozygsity estimates are erased in the male model because they are completelly meanlinless as the basic assumpation of the same ploidy of all chromosomes is violated.
 
 **plotting 1d k-mer spectra**
 
-For `sample1` assigned to your group create k-mer spectra and a k-mer dump (will be needed later). You [already know how to build a KMC k-mer database and extract the histogram]((https://github.com/KamilSJaron/oh-know/wiki/Introduction-to-K-mer-spectra-analysis#1-generating-k-mer-spectra), you can extract the k-mer dump from the same database. You also need to specify `-ci` and `-cm` parameters that denote are minimal and maximal coverages of k-mers extracted in the dump.
+For `sample1` assigned to your group create k-mer spectra and a k-mer dump (will be needed later). You [already know how to build a KMC database and extract the histogram](https://github.com/KamilSJaron/oh-know/wiki/Introduction-to-K-mer-spectra-analysis#1-generating-k-mer-spectra), you can extract the k-mer dump from the same database. You also need to specify `-ci` and `-cm` parameters that denote are minimal and maximal coverages of k-mers extracted in the dump.
 
 ```
 kmc_tools transform <kmcdb> -ci<min_cov> -cx<max_cov> dump -s <output_name.dump>
@@ -57,7 +56,7 @@ kat plot density <matrix_file>
 
 Here is an example of two globular springtails shown above
 
-TODO
+![2d_kmer_histogram_spring](https://user-images.githubusercontent.com/8181573/132956940-74deeafb-53ab-4744-8bb0-9e6280f06ac7.png)
 
 We can clearly see
   - k-mers that are 1n in males and 2n in females (X-linked)
