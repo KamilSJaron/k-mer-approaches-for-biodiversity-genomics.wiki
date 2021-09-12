@@ -30,8 +30,6 @@ kmc_tools transform <data_base_name> histogram <name_of_my_histogram_k21.hist> -
 Now, let's try to generate the histogram for a range of `k` values for a `Sacharomyces` dataset we already have.
 
 
-### commands here
-
 **Plotting various k**
 
 Use your favourite plotting method to look at how the spectrum changes with different K.
