@@ -70,6 +70,8 @@ Now, gene generate 2d k-mer spectra for `sample1` and `sample2` of assigned to y
 
 Can you tell which k-mer are which? What do you think, do tse-tse flies have Y chromosomes?
 
+_pause for the disucssion_: Let's together fill sex of the samples in the following table: `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv`.
+
 **rescue**
 
 If you get lost, you can run the script
@@ -104,35 +106,36 @@ GRC
  - 15 < testes # this might be too stringent
 ```
 
-So, let's determine the thresholds for each library in the tse-tse data (DISCUSSION).
+So, let's decide the thresholds for each library in the tse-tse data. I had no way to know the answer when I was writing this tutorial, hence we really have to figure it out together.
+
+_pause for the disucssion_: And let's write together  thresholds `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv`
+
 
 **extracting k-mers**
 
 As far as I can tell, there is no native tool that would fish out the k-mers for us (though I would not be surprised if there was one, or if there will one implemented soon). However, we can work around it by merging k-mer dumps. Those can be made any nearly any tool
 
-Hopefully, we already have extracted dumps of kmers using [kmc](https://github.com/refresh-bio/KMC). We have [a python script](TODO) that reads the any files simultaneously and merges the coverage information in format as
+Hopefully, we already have extracted dumps of kmers using [kmc](https://github.com/refresh-bio/KMC). We have [a bash script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/merge_dumps.sh) that reads the 8 dump files simultaneously and merges the coverage information in format as
 
 ```
-kmer	testes	head
-ATTCAT	54	72
-AGCGGC  24	1
+kmer	sample1	sample2	sample3	...	sample8
+ATTCAT	54	72	3	..	43
+AGCGGC  24	1	15	..	23
 ...
 ```
 
-with this then it will be quite straightforward to sub-select sets described above. Merge the eight kmer dumps into one. Using a bash script [merge_dumps.sh](https://github.com/KamilSJaron/oh-know/blob/main/scripts/merge_dumps.sh). The syntax is as follows
+The syntax of the script is as follows
 
 ```
 merge_dumps.sh <path/to/1.dump> <path/to/2.dump> ... > tse-tse_merged_dumps.tsv'
 ```
 
-The script is using bash utility `join` for merging the files by the first row. It's nothing very sophisticated and therefore I will run it for all of us and generate a file `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-
-tse/tse-tse_merged_dumps.tsv`.
+The script is using bash utility `join` for merging the files by the first row. It's nothing very sophisticated and therefore I will run it for all of us and generate a file `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_merged_dumps.tsv`.
 
-And now, using the thresholds we have decided on above, we generate kmer fasta files using [another python script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/dump2kmers.py
-). This one is a bit tricky, normally I would write the coverage thresholds and sexes of samples right away in the script, but in this case, I knew nothing of it. Hence, I write a script `dump2fasta.py` takes the dump as one argument, but also the ploidy thresholds and sexes of individuals as another. It is expected to be read from the table `<sample_table.tsv>`, which is just a tsv file, with `sample sex  monoploid_min  monoploid_max  diploid_min  diploid_max` columns and rows with the corresponding sample names as they appear in the dump files.
+And now, using the thresholds we have decided on above, we generate kmer fasta files using [another python script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/dump2kmers.py). This one is a bit tricky, normally I would write the coverage thresholds and sexes of samples right away in the script, but in this case, I knew nothing of it. Hence, I write a script `dump2fasta.py` takes the dump as one argument, but also the sample table `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv` with all the per-sample sexes and coverage thresholds. It is expected to be read from the table `<sample_table.tsv>`, which is just a tsv file, with `sample sex  monoploid_min  monoploid_max  diploid_min  diploid_max` columns and rows with the corresponding sample names as they appear in the dump files.
 
 ```
-python3 dump2fasta.py <merged.dump> <sample_table.tsv> <output_pattern>'
+python3 dump2fasta.py <merged.dump> <sample_table.tsv> <output_pattern>
 ```
 
 I would like to disclaim that I am not sure how long it will take, as I was testing the script using only dummy files (and I don't think it is particularly efficiently written). I would also like to encourage you to play with the script - you can change the thresholds, or the selection criteria (I decided to pick a k-mer as assigned to a chromosome if it had the expected ploidy in at least 3 males and 3 females).
