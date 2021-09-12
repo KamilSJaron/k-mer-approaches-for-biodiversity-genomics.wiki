@@ -467,6 +467,20 @@ Once it is done we can move into our new `me/` directory and check the output
 ```
 less me/me.txt
 ```
+**The interactive node:**  
+As well as running jobs locally or submitting them to be run as jobs we can start an interactive node and run them there  
+This is particularly useful for more memory/CPU intensive tasks which 'head' or 'login' nodes are not able to handle  
+To start a login node try using the following - this time note that we use `srun` rather than `sbatch`
+```
+srun --ntasks=1 --mem-per-cpu=5G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+```
+You should see that your prompt has now changed and instead of showing `login` it will show a number - the node which you are now computing from  
+Now you can try loading a conda module from here - - in this example we use Kamil's conda environment which you will be using later in the workshop 
+```
+module purge
+module load Miniconda3/4.9.2
+/cluster/projects/nn9458k/oh_know/.conda/kmer_tools
+```
 
 ***
 
