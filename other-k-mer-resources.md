@@ -1,6 +1,6 @@
 ## Software
 
-###K-mer counters
+### K-mer counters
 
 - [KMC](https://github.com/refresh-bio/KMC): a faster and versatile k-mer counter
 - [KAT](https://github.com/TGAC/KAT):
@@ -8,7 +8,7 @@
 - [Jellyfish](https://github.com/gmarcais/Jellyfish): very easy to operate, but certainly not the fastest k-mer counter out there
 - [FASTK](https://github.com/thegenemyers/FASTK): Presumably the fastest counter, but it is unable to count repetitive kmers; using a workaround and modified version of genomescope called [Genomescope.FK](https://github.com/thegenemyers/GENESCOPE.FK) the genome size estimates are still in the right ballpark.
 
-###Kmer spectra analysis tools
+### Kmer spectra analysis tools
 
 - [GenomeScope](https://github.com/tbenavi1/genomescope2.0) - a kmer spectra analysis tool suited for polyploids as well
 - [tetramer](https://github.com/hannesbecher/shiny-k-mers) - fitting pamaters to k-mer spectra of allotetraploids
@@ -16,12 +16,12 @@
 
 ## Learning materials
 
-###General
+### General
 
 - [Rob Edwards' video introduction to concept of k-mers](https://www.youtube.com/watch?v=DyZvATM9Hr8)
   - it's mostly in the context of genome assembly
 - [Bernardo Clavijo's introduction to k-mer counting](https://bioinfologics.github.io/post/2018/09/17/k-mer-counting-part-i-introduction/)
 
-###Taxonomy
+### Taxonomy
 - [A post about k-mers - this time for taxonomy!](http://ivory.idyll.org/blog/2017-something-about-kmers.html)
   - partially based on [k-mers and sourmash](https://github.com/ngs-docs/angus/blob/2017/kmers-and-sourmash.md)
