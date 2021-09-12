@@ -132,7 +132,7 @@ And now, using the thresholds we have decided on above, we generate kmer fasta f
 ). This one is a bit tricky, normally I would write the coverage thresholds and sexes of samples right away in the script, but in this case, I knew nothing of it. Hence, I write a script `dump2fasta.py` takes the dump as one argument, but also the ploidy thresholds and sexes of individuals as another. It is expected to be read from the table `<sample_table.tsv>`, which is just a tsv file, with `sample sex  monoploid_min  monoploid_max  diploid_min  diploid_max` columns and rows with the corresponding sample names as they appear in the dump files.
 
 ```
-dump2fasta.py <merged.dump> <sample_table.tsv> <output_pattern>'
+python3 dump2fasta.py <merged.dump> <sample_table.tsv> <output_pattern>'
 ```
 
 I would like to disclaim that I am not sure how long it will take, as I was testing the script using only dummy files (and I don't think it is particularly efficiently written). I would also like to encourage you to play with the script - you can change the thresholds, or the selection criteria (I decided to pick a k-mer as assigned to a chromosome if it had the expected ploidy in at least 3 males and 3 females).
