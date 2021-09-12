@@ -7,7 +7,7 @@ In this module we will first understand the logic behind decomposing reads into 
 
 ## 1. Generating k-mer spectra
 
-There are plenty of k-mer counters out there. You can pick your favourite to get your histograms (check the list of k-mer counters in [other k-mer resources](other k-mer resources#K-mer counters) wikipage)... Here we will use [KMC](https://github.com/refresh-bio/KMC), a very well established k-mer counter that is both very fast and quite versatile.
+There are plenty of k-mer counters out there. You can pick your favourite to get your histograms (check the list of k-mer counters in [other k-mer resources](other-k-mer-resources#k-mer-counters) wikipage)... Here we will use [KMC](https://github.com/refresh-bio/KMC), a very well established k-mer counter that is both very fast and quite versatile.
 
 **KMC**
 
