@@ -4,6 +4,12 @@ In theory it is enough to look at the heterogametic sex for isolating the chromo
 
 Here, we will show how sequencing libraries can be compared, how we can identify k-mers belonging to individual chromosomes or subgenomes, and finally how to find these k-mer in a genome assembly.
 
+## 0. getting on thr cluster
+
+These practicals will be on the cluster. Which means you need to log there, and all the submit all the computationally intense tasks via slurm scheduler. Look at our [Sage cluster tutorial](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster).
+
+## 1. Plotting 1d and 2d k-mer spectra
+
 As practics we will analyse an exciting dataset - sex chromosomes in tse-tse fly. We have sequencing reads for 8 tse-tse fly samples located at `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_*_R[1,2].fastq.gz`. Each sample (12 - 19) has two files - with forward (R1) and reverse (R2) reads. We have 8 samples in total, so let's form 8 groups, and each group will analyse two of the samples. Your group number is the number of breakout group you got rolled into. Remember this number, it will be your group for the rest of your practicals.
 
 ```
@@ -17,8 +23,6 @@ group sample1        sample2
 7.    Glossina_18   Glossina_17
 6.    Glossina_19   Glossina_16
 ```
-
-## 1. Plotting 1d and 2d k-mer spectra
 
 First, every library should be subjected to k-mer spectra analysis - it's a very efficient way how to keep sane (more in TODO LINK). In this case we would also like to find out what are sexes of the samples sequenced, which is often apparent from the k-mer spectra as seen on the following example.
 
@@ -113,7 +117,7 @@ _pause for the disucssion_: And let's write together  thresholds `/cluster/proje
 
 **extracting k-mers**
 
-As far as I can tell, there is no native tool that would fish out the k-mers for us (though I would not be surprised if there was one, or if there will one implemented soon). However, we can work around it by merging k-mer dumps. Those can be made any nearly any tool
+As far as I can tell, there is no native tool that would fish out the k-mers for us (though I would not be surprised if there was one, or if there will one implemented soon). However, we can work around it by merging k-mer dumps.
 
 Hopefully, we already have extracted dumps of kmers using [kmc](https://github.com/refresh-bio/KMC). We have [a bash script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/merge_dumps.sh) that reads the 8 dump files simultaneously and merges the coverage information in format as
 
@@ -144,20 +148,48 @@ Finally, for your own project, I heavily recommend exploring the data first befo
 
 ## 3. Matching k-mers to a genome
 
-
-map kmers to the assembly (using this approach) and using `scripts/kmer-assigment-of-L-X-A/bams2kmer_tab.py` script she got the table of number of L/X/A kmers assigned to each scaffold
+Here we want to find exact matches of k-mers in the genome assembly. We can tweak a fast popular mapper `bwa mem` to do so (thanks to [Daniel Standage](https://bioinformatics.stackexchange.com/a/7299/57) for the tip) by setting up minimum seed length `-k` (the initial match requred to consider mapping) as well as the minimum score to output `-T` to the value `k` we used. We also specify `-a` as we want all the matches (although we don't expected to see many of those). `-c` just skips all seeds (kmers) with more than hits than the value specified (5000 in the example)
 
 ```
-data/L-X-A-kmers/mapping/table_of_mapped_kmers_spades.tsv  # Illumina assembly
+bwa mem -k <k> -T <k> -a -c 5000 <assembly.fasta> <kmers.fasta>
 ```
+
+ and using [bams2table.py](https://github.com/KamilSJaron/oh-know/blob/main/scripts/bams2table.py) script we can create a table of scaffolds with number of k-mers from each category.
+
+```
+python3 bams2table.py <A_kmers_mapped.bam> <X_kmers_mapped.bam> <Y_kmers_mapped.bam> <output_per_scf_table.tsv>
+```
+
+Finally, now `<output_per_scf_table.tsv>` contains names of all scaffolds and number of chromosome specific k-mers. Just looking at the table... Q: did the assembly contain Y? Q: What is the longest clearly X-linked scaffold? The signal is usually clear, but hardly ever perfect. What causes that kmers assigned to all three chromosomes map to so many scaffolds? Can we find any probably chimeric scaffold?
+
+If there will be enough time, we can plot the properties of mapped kmers and decide on scaffolds that can be clearly assigned to chromosomes and actually generate a table of assignments. Do you have an idea to get the Y chromosome too?
 
 ## 4. Matching k-mers to sequencing reads
 
-- cookie cutter?
-- matching kmers directly
+The other options to utilise the chromosome-specific k-mers is to extract them from reads. Of course, at this point you probably know enough about kmers to find some sort of way to match k-mers to reads too, but fortunately, for this there is an excisting tool - [Cookiecutter](https://github.com/ad3002/Cookiecutter) (Thanks Rob Baird for this pointer).
+
+Cookiecutter is a command line tool, that allows to subset reads to those that do or don't specified k-mers.
+
+```
+python2.7 cookiecutter make_library -i <Y-kmers.fasta> -o <Y-kmers.lib.txt> -l <k>
+python2.7 cookiecutter extract -1 <reads_R1.fq> -2 <reads_R2.fq> -f <Y-kmers.lib.txt> -o <Y_reads>
+```
+
+The extracted reads are those that contain at least one of the specified k-mers. The utility also allows to exculde reads that contain a specified k-mers, therefore one can subsequently subset the extracted reads to those that are contain Y-linked k-mer only
+
+```
+python2.7 cookiecutter make_library -i <A-kmers.fasta> <X-kmers.fasta> -o <AX-kmers.lib.txt> -l <k>
+python2.7 cookiecutter remove -1 <Y_reads.fq> -2 <Y_reads.fq> -f <AX-kmers.lib.txt> -o <Y_reads>
+```
+
+The reads can be then assembled, or mapped back to an assembly.
 
 ## 5. Comparing mapping based and k-mer approaches
 
-not sure about this section yet
+The other, by far more common, approach to identify individual chromosomes is via read mapping. The chromosomal assignet of reads is usually generated via log normalized male to female coverage ratio. In the already linked preprint about fungus gnats, panel B shows coverage ratios of head and testes libraries mapped on a genome assembly. With manually selected thresholds, the different peaks are associated with different chromosmoes
 
-TODO: mixed tissue libraries?? Springtails
+![bradysia_kmers](https://www.biorxiv.org/content/biorxiv/early/2021/02/09/2021.02.08.430288/F2.large.jpg)
+
+In the manuscript the GRC reliable assignments were made by agreement of the mapping and k-mer approach. However, one can imagine a other ways how to combine the approaches, for example by comparison of mapped reads that were subset by k-mers as explained in the last section.
+
+For chromosomes that are largely similar, these approaches are not so useful, there there are nearly no single copy chromosome specific k-mers. That happens to be the case in songbird germ-line restricted chromosmoes (see [Kinsella and Ruiz-Ruano et al.; 2019](https://www.nature.com/articles/s41467-019-13427-4) or ask Paco :-)). Look also at the paper for the chromosome assignments for these cases of extremly high sequence similarity. it's been also proposed by [Asalone et al. 2021](https://doi.org/10.1093/gbe/evab088) to used modified RNA-seq pipeline to detect the sequences that are shared between the studied chromosomes (GRCs in their case) and core genomes.
