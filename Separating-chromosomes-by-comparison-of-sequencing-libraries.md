@@ -154,7 +154,7 @@ Here we want to find exact matches of k-mers in the genome assembly. We can twea
 bwa mem -k <k> -T <k> -a -c 5000 <assembly.fasta> <kmers.fasta>
 ```
 
- and using [bams2table.py](https://github.com/KamilSJaron/oh-know/blob/main/scripts/bams2table.py) script we can create a table of scaffolds with number of k-mers from each category.
+The lates _Glossina_ assembly is downloaded from NCBI here: `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ncbi-genomes-2021-09-12`. The mapped bams can be summarised into a table of scaffolds with number of k-mers from each category. To do that we will use another home-made script, [bams2table.py](https://github.com/KamilSJaron/oh-know/blob/main/scripts/bams2table.py):
 
 ```
 python3 bams2table.py <A_kmers_mapped.bam> <X_kmers_mapped.bam> <Y_kmers_mapped.bam> <output_per_scf_table.tsv>

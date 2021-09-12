@@ -8,6 +8,12 @@
 - [Jellyfish](https://github.com/gmarcais/Jellyfish): very easy to operate, but certainly not the fastest k-mer counter out there
 - [FASTK](https://github.com/thegenemyers/FASTK): Presumably the fastest counter, but it is unable to count repetitive kmers; using a workaround and modified version of genomescope called [Genomescope.FK](https://github.com/thegenemyers/GENESCOPE.FK) the genome size estimates are still in the right ballpark.
 
+###Kmer spectra analysis tools
+
+- [GenomeScope](https://github.com/tbenavi1/genomescope2.0) - a kmer spectra analysis tool suited for polyploids as well
+- [tetramer](https://github.com/hannesbecher/shiny-k-mers) - fitting pamaters to k-mer spectra of allotetraploids
+- [findGSE](https://academic.oup.com/bioinformatics/article/34/4/550/4386918?login=true) - an alternative model for fitting genome sizes
+
 ## Learning materials
 
 ###General
