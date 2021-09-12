@@ -119,20 +119,25 @@ AGCGGC  24	1
 ...
 ```
 
-with this then it will be quite straightforward to sub-select sets described above.
-
-
-Merge the two kmer dumps into one. Using a python script.
+with this then it will be quite straightforward to sub-select sets described above. Merge the eight kmer dumps into one. Using a bash script [merge_dumps.sh](https://github.com/KamilSJaron/oh-know/blob/main/scripts/merge_dumps.sh). The syntax is as follows
 
 ```
-merge_dumps.py <path/to/1.dump> <path/to/2.dump> ... > merged_dumps.tsv'
+merge_dumps.sh <path/to/1.dump> <path/to/2.dump> ... > tse-tse_merged_dumps.tsv'
 ```
 
-This will take approximatelly an hour and half. If that works out I can use simply the threshold up there to create fasta files with A/X kmers. Using the treshold above we generate kmer fasta files using another python sript
+The script is using bash utility `join` for merging the files by the first row. It's nothing very sophisticated and therefore I will run it for all of us and generate a file `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-
+tse/tse-tse_merged_dumps.tsv`.
+
+And now, using the thresholds we have decided on above, we generate kmer fasta files using [another python script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/dump2kmers.py
+). This one is a bit tricky, normally I would write the coverage thresholds and sexes of samples right away in the script, but in this case, I knew nothing of it. Hence, I write a script `dump2fasta.py` takes the dump as one argument, but also the ploidy thresholds and sexes of individuals as another. It is expected to be read from the table `<sample_table.tsv>`, which is just a tsv file, with `sample sex  monoploid_min  monoploid_max  diploid_min  diploid_max` columns and rows with the corresponding sample names as they appear in the dump files.
 
 ```
-dump2fasta.py <merged.dump> <cutting_criteria.tsv> <output_pattern>'
+dump2fasta.py <merged.dump> <sample_table.tsv> <output_pattern>'
 ```
+
+I would like to disclaim that I am not sure how long it will take, as I was testing the script using only dummy files (and I don't think it is particularly efficiently written). I would also like to encourage you to play with the script - you can change the thresholds, or the selection criteria (I decided to pick a k-mer as assigned to a chromosome if it had the expected ploidy in at least 3 males and 3 females).
+
+Finally, for your own project, I heavily recommend exploring the data first before deciding on the selection criteria. Check how consistent are "Y-looking" or "X-looking" kmers in different male samples. You might discover a crucial piece of puzzle that will help you in figuring out what's going on.
 
 ## 3. Matching k-mers to a genome
 
