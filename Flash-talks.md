@@ -15,9 +15,3 @@
 
 ***
 
-Instructors:  
-Lucia   
-Rishi  
-Kamil  
-Jose  
-Hannes  
