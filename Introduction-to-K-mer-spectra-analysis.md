@@ -66,12 +66,7 @@ genomescope.R -p <ploidy> -i <hist> -o <output_directory> -n <name_prefix>
 
 try to run the model on the ecoli / lambda phage histograms you generated. What do you think about the error rates of indivudal libraries? Do the estimated genome sizes make sense? If no, why you think it might be the case?
 
-## 3. Heterozygosity
+## 3. Plot your own data!
 
-- Sensitivity to error rates (assumptions of )
-- hybrids
+We are happy to discuss your own k-mer profiles.
 
-## 4. Genome Size
-
-- How is the estimate made
-- Genome size estimates for superrepetitive genomes, Firebelly toad
