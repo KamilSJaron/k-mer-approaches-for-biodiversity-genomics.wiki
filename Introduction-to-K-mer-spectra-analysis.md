@@ -87,7 +87,7 @@ Alright, now that you got log of it. Try to fit a few more models. In `/cluster/
 7. stick_insects
 8. strawberry
 
-## 4. Plot your own data!
+## 4. Plot your own data
 
 We are happy to discuss your own k-mer profiles.
 
