@@ -6,7 +6,24 @@ Here, we will show how sequencing libraries can be compared, how we can identify
 
 ## 0. getting on thr cluster
 
-These practicals will be on the cluster. Which means you need to log there, and all the submit all the computationally intense tasks via slurm scheduler. Look at our [Sage cluster tutorial](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster).
+These practicals will be on the cluster. Which means you need to log there, and all the submit all the computationally intense tasks via slurm scheduler. Look at our [Sage cluster tutorial](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster).  
+
+If you have not done so yet (i.e. you did not join the bash refresher yet) you will need to set up your conda profile on the cluster  
+```
+ml purge
+ml avail conda
+ml Miniconda3/4.9.2
+conda init bash
+conda config --add channels defaults
+conda config --add channels conda-forge
+conda config --add channels bioconda
+source ~/.bashrc
+```
+
+To check this works please try running  
+```
+conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
+```
 
 ## 1. Plotting 1d and 2d k-mer spectra
 
