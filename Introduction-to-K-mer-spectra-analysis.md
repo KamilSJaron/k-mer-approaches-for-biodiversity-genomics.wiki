@@ -19,7 +19,7 @@ ls *.fastq.gz > FILES
 kmc -k21 -t16 -m64 -ci1 -cs100000 @FILES <data_base_name> <directory_to_write_temporary_files>
 ```
 
-The important parts are that the `k` is already specified (`-k`), as well as the range of k-mer coverages that are calculated (`-ci` and `-cs`). If the input file name starts with `@` (like `@FILES` in the example), it means that KMC will read a text file `FILES` where it expect to find a list of read files that will be used for the construction of the database. Finally, KMC generates quite a few temporary files, therefore on clusters we recommend to specity `<directory_to_write_temporary_files>` directory on a local disk (in our cluster environment you can specify `$SCRATCH`, which is a directory that is created for each job).
+The important parts are that the `k` is already specified (`-k`), as well as the range of k-mer coverages that are calculated (`-ci` and `-cs`). If the input file name starts with `@` (like `@FILES` in the example), it means that KMC will read a text file `FILES` where it expect to find a list of read files that will be used for the construction of the database. Finally, KMC generates quite a few temporary files, therefore on clusters we recommend to specity `<directory_to_write_temporary_files>` directory on a local disk (in our cluster environment you can specify `$SCRATCH`, which is a directory that is created for each job). A working example of a slurm script for building the database is located at `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/build_KMC_db.sh`.
 
 Then we can query the database for various things, such as a k-mer histogram. That would be
 
@@ -27,31 +27,51 @@ Then we can query the database for various things, such as a k-mer histogram. Th
 kmc_tools transform <data_base_name> histogram <name_of_my_histogram_k21.hist> -cx100000
 ```
 
-Now, let's try to generate the histogram for a range of `k` values for a `Sacharomyces` dataset we already have.
+A working example of a slurm script for for extracting the histogram is located at `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/get_histogram.sh`.
 
-
-**Plotting various k**
-
-Use your favourite plotting method to look at how the spectrum changes with different K.
-
-## 2. Fitting the first k-mer model
-
-There are a bunch of programs to fit [Genomescope 2.0](https://github.com/tbenavi1/genomescope2.0)  [paper](https://www.nature.com/articles/s41467-020-14998-3)
+Now, let's try to generate the histogram for a range of `k` values for one of two ecoli datasets (`SRR1770413`, `SRR857279`) we downlaoded for you `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/ecoli`. Both `kmc` and `GenomeScope` are installed in a conda environment `/cluster/projects/nn9458k/oh_know/.conda/kmer_tools`, to access the environment you can execute
 
 ```
+module purge
+module load Miniconda3/4.9.2
+
 conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
 ```
 
-## Genomescope is your friend
-Basic understanding
+remember to write this in scripts for the cluster too.
+
+**Plotting various k**
+
+You can a different k-mer counter than KMC if you feel confortable with figuring it out on your own. You can check if it is available on the cluster by `module spiter <name_of_a_counter>`.
+
+Now, generate a k-mer histogram for a range of _k_ values! Then use your favourite plotting method to look at how the spectrum changes with different _k_.
+
+How did the sequencing go? What is the sequencing coverage? Was the _E. coli_ population sequenced genetically uniform?
+
+If you are done exploring _E. coli_, you can also check lambda phage datasets `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/lambda` - fair warning, the sequencing is a lot messier.
+
+## 2. Fitting the first k-mer model
+
+There are a bunch of programs to fit gemome paramters from k-mer spectra. Within this workshop you will also hear about [tetramer](https://github.com/hannesbecher/shiny-k-mers) in Hannes' talk, but the main tool for fitting model will be [Genomescope 2.0](https://github.com/tbenavi1/genomescope2.0), which is first introducted by (Vurture et al. 2017)[https://doi.org/10.1093/bioinformatics/btx153] and late improved and extended for polyploid in a paper by [Ranallo-Benavidez et al. 2020](https://www.nature.com/articles/s41467-020-14998-3), which is the version used in this tutorial.
+
+GenomeScope fits a bunch of negative binomials with fixed distance the to k-mer spectra. Then assuming whole genome has the same ploidy and the heterozygsity is distributed uniformally across the genome. There is an error term, but it's covering the sequencing errors, it can't recognise contamincations. The easiest way to learn about GenomeScope is to fit a few dozent of spectra and get a feeling for it.
+
+Before doing that, I recommend starting an interactive bash session on the cluster, so you don't have to submit each model as a separted job (something like `srun --ntasks=1 --mem-per-cpu=5G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i`, see [bash tutorial for details](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster)).
+
+The basic excution of the command line interfact of genomescope is
+
+```
+genomescope.R -p <ploidy> -i <hist> -o <output_directory> -n <name_prefix>
+```
+
+try to run the model on the ecoli / lambda phage histograms you generated. What do you think about the error rates of indivudal libraries? Do the estimated genome sizes make sense? If no, why you think it might be the case?
 
 ## 3. Heterozygosity
 
-Sensitivity to error rates (assumptions of )
-hybrids
+- Sensitivity to error rates (assumptions of )
+- hybrids
 
 ## 4. Genome Size
 
-How is the estimate made
-Genome size estimates for superrepetitive genomes
-Firebelly toad
+- How is the estimate made
+- Genome size estimates for superrepetitive genomes, Firebelly toad
