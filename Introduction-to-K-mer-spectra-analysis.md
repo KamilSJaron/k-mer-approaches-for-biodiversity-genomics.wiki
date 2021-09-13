@@ -44,7 +44,15 @@ remember to write this in scripts for the cluster too.
 
 You can a different k-mer counter than KMC if you feel confortable with figuring it out on your own. You can check if it is available on the cluster by `module spiter <name_of_a_counter>`.
 
-Now, generate a k-mer histogram for a range of _k_ values! Then use your favourite plotting method to look at how the spectrum changes with different _k_.
+Now, generate a k-mer histogram for a range of _k_ values! Then use your favourite plotting method to look at how the spectrum changes with different _k_. Here is an example how it can be plotted in R, but don't let us restrain your creativity
+
+```R
+cov <- read.table('SRR1770413_k21.hist')[, 2]
+ylim <- c(0, max(cov[20:length(cov)]))
+xlim <- c(0, quantile(cov, 0.998))
+
+barplot(cov, ylim = ylim, xlim = xlim)
+```
 
 How did the sequencing go? What is the sequencing coverage? Was the _E. coli_ population sequenced genetically uniform?
 
