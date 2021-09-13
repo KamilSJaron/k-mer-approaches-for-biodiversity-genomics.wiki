@@ -11,7 +11,6 @@ These practicals will be on the cluster. Which means you need to log there, and 
 If you have not done so yet (i.e. you did not join the bash refresher yet) you will need to set up your conda profile on the cluster  
 ```
 ml purge
-ml avail conda
 ml Miniconda3/4.9.2
 conda init bash
 conda config --add channels defaults
