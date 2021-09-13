@@ -87,6 +87,12 @@ Alright, now that you got log of it. Try to fit a few more models. In `/cluster/
 7. stick_insects
 8. strawberry
 
+Hints:
+ - not every species is diploid, the ploidy is specified by parameter `-p`
+ - some of the models won't converge to the correct monoploid coverage on their own, you can give GenomeScope prior on monoploid coverage by specifying parameter `-l`
+ - not all the samples have the same ploidy of all the chromosomes
+ - check the high coverage tails of histograms directly in the `.hist` files. What is the most covered k-mer and why?
+
 ## 4. Plot your own data
 
 We are happy to discuss your own k-mer profiles.
