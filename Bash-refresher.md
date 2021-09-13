@@ -338,6 +338,7 @@ conda create --name fastp
 
 To add packages to our newly made conda environment we must first activate it
 ```
+source .bashrc
 conda activate fastp
 ```
 Here you may get an error about not initialising your environment - this should only happen once and if so you should log off and back on - then running `conda activate fastp` should work  
