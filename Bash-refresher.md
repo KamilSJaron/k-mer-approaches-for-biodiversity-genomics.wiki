@@ -340,8 +340,8 @@ To add packages to our newly made conda environment we must first activate it
 ```
 conda activate fastp
 ```
-
-#then we can install software, the -n lets us name the conda environment and the following fastp is the 'recipe' for the fastp conda environment - e.g. from https://anaconda.org/bioconda/fastp
+Here you may get an error about not initialising your environment - this should only happen once and if so you should log off and back on - then running `conda activate fastp` should work  
+Then we can install software, the -n lets us name the conda environment and the following fastp is the 'recipe' for the fastp conda environment - e.g. from https://anaconda.org/bioconda/fastp
 ```
 conda install -n fastp fastp
 ```
