@@ -3,7 +3,7 @@ Most of the genomes sequenced are pandora boxes - completely undescribed genomes
 
 K-mer spectra analysis is an alternative way to infer basic genomic properties directly from sequencing data. It provides us with an elegant way to estimate heterozygosity, genome size and repetitive fractions prior genome assembly. Furthermore, kmer spectra analysis can be also used as a reliable QC of sequencing libraries.
 
-In this module we will first understand the logic behind decomposing reads into kmers and explore the basic properties of the kmer spectra on a variety of genomes.
+In this module we will first understand the logic behind decomposing reads into kmers and explore the basic properties of the kmer spectra on a variety of genomes.  
 
 ## 1. Generating k-mer spectra
 
