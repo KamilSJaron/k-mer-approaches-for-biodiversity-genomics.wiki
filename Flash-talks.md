@@ -1,5 +1,4 @@
 ## Here is a talk list for the flash presentations on 13/9
-Round table - everyone say hi/name/affiliation/broad interest
 
 ***
 
