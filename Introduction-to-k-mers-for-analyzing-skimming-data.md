@@ -60,6 +60,8 @@ export PATH=$PATH:/cluster/projects/nn9458k/oh_know/teachers//bin
 # Guppy:
 ### is available here:/cluster/projects/nn9458k/oh_know/teachers//bin/guppy
 
+ls /cluster/projects/nn9458k/oh_know/teachers/bin/tsv_to_phymat.sh
+
 # (Optional) ART
 ### is available here:
 ### /cluster/projects/nn9458k/oh_know/teachers//bin/art_bin_MountRainier/art_illumina
@@ -124,12 +126,17 @@ mv guppy-64 guppy
 chmod +x guppy
 ./guppy --version
 
+### Other scripts:
+wget https://raw.githubusercontent.com/balabanmetin/LSEdiag/master/tsv_to_phymat.sh
+chmod +x tsv_to_phymat.sh
+
 ### (Optional) If you want to simulate skimming, Install ART
 # The link below is for MAC. For other platforms, see https://www.niehs.nih.gov/research/resources/software/biostatistics/art/
     # For MAC, it's https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05macos64.tgz
 wget https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05linux64.tgz 
 tar xvfz artbinmountrainier2016.06.05macos64.tgz
 art_bin_MountRainier/art_illumina -h
+
 ~~~
 
 # Obtain large datasets
@@ -200,6 +207,42 @@ grep genome_length */*dat
 
 ### How big are sketches?
 du -sm */*msh
+
+cd ..
+
+### Look at distances:
+cat ref-dist-mat.txt
+~~~
+
+
+## Infer backbone tree with branch lengths using FastME
+
+We will now estimate a FastME tree using our distance. 
+
+~~~bash
+
+tsv_to_phymat.sh ref-dist-mat.txt ref-dist-mat.phy
+# If this doesn't work, try:
+# bash /cluster/projects/nn9458k/oh_know/teachers/bin/tsv_to_phymat.sh ref-dist-mat.txt ref-dist-mat.phy
+
+### Look at results:
+cat ref-dist-mat.phy
+
+# Infer backbone from scratch
+fastme  -i ref-dist-mat.phy  -o backbone-fastme.tre
+
+ls
+cat backbone-fastme.tre
+~~~
+
+**Note:** Here, we inferred a new tree. If you already have a backbone tree, you need to (re)compute branch lengths on it with the right unit. Here is an example. 
+
+~~~bash 
+# Make a tree
+echo "((((Saccharomyces_paradoxus,(Saccharomyces_jurei,Saccharomyces_mikatae)),Saccharomyces_kudriavzevii),Saccharomyces_arboricola),(Saccharomyces_eubayanus,Saccharomyces_uvarum));" > backbone.tre
+
+# Recompute branch lengths:
+fastme  -i ref-dist-mat.phy  -o backbone-fastme-2.tre -u backbone-fastme.tre
 ~~~
 
 
