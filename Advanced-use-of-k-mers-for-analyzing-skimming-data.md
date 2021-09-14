@@ -89,15 +89,15 @@ There are two ways to remove contamination:
 * exclusion filters when you do not know what to exactly look for but you know what you do not want (e.g., bacteria)
     * We typically use one of two tools: 
         * [CONSULT](https://github.com/noraracht/CONSULT)
-        *[Kraken-II](https://github.com/DerrickWood/kraken2/wiki/Manual)
+        * [Kraken-II](https://github.com/DerrickWood/kraken2/wiki/Manual)
     * Both are computationally intensive; so we will skip demo. 
 
 ## Exclusion filters
 We have bacterial/archaeal libraries available for both CONSULT and Kraken. 
-    * GTDB is the most comprehensive library. 
-        * Consult DB is [here](https://tera-trees.com/data/consult/v1.0.0/all_nbrhood_kmers_k32_p3l2clmn7_K15-map2-171_gtdb.tar.gz) 
-        * Kraken-II DB is [here](https://drive.google.com/file/d/1PEIq70XKL8BSVc3WasL1mxCRmnHzUXPP/view?usp=sharing). 
-    * All links to all of our reference libraries are available on our raw [data github for CONSULT](https://github.com/noraracht/lsh_raw_data). 
+  * GTDB is the most comprehensive library. 
+    * Consult DB is [here](https://tera-trees.com/data/consult/v1.0.0/all_nbrhood_kmers_k32_p3l2clmn7_K15-map2-171_gtdb.tar.gz) 
+    * Kraken-II DB is [here](https://drive.google.com/file/d/1PEIq70XKL8BSVc3WasL1mxCRmnHzUXPP/view?usp=sharing). 
+  * All links to all of our reference libraries are available on our raw [data github for CONSULT](https://github.com/noraracht/lsh_raw_data). 
 
 
 ### Instruction for kraken:
@@ -115,16 +115,23 @@ kraken2 --use-names --threads 24 --report REPORT_FILE_NAME --db DATABASE_NAME --
 Instruction for CONSULT (you can go straight to query):
 
 #### Installation
-To compile search command:
+
+CONSULT is available under `/cluster/projects/nn9458k/oh_know/teachers/bin/consult_search`.
+To install and compile search command on your machine:
 ~~~bash
-        g++ main_search.cpp -std=c++11 -fopenmp -O3 -o main_search
+git clone https://github.com/noraracht/CONSULT.git
+cd CONSULT/
+g++ main_search.cpp -std=c++11 -fopenmp -O3 -o main_search
 ~~~
 
+#### Query
 To query sequence reads against reference database we ran
+
 ~~~bash
-        ./main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
+./main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
 ~~~
-where arguments are:
+
+Here,  arguments are:
 
   * `-i` - name of the reference database
   * `-c` - the lowest number of k-mers that is required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
