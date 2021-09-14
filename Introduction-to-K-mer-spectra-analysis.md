@@ -21,7 +21,7 @@ kmc -k21 -t16 -m64 -ci1 -cs100000 @FILES <data_base_name> <directory_to_write_te
 
 The important parts are that the `k` is already specified (`-k`), as well as the range of k-mer coverages that are calculated (`-ci` and `-cs`). If the input file name starts with `@` (like `@FILES` in the example), it means that KMC will read a text file `FILES` where it expects to find a list of read files that will be used for the construction of the database. Finally, KMC generates quite a few temporary files, therefore on clusters, we recommend to specify `<directory_to_write_temporary_files>` directory on a local disk (in our cluster environment you can specify `$SCRATCH`, which is a directory that is created for each job). A working example of a slurm script for building the database is located at `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/build_KMC_db.sh`.
 
-Then we can query the database for various things, such as a k-mer histogram. That would be
+Then we can query the database for various things, such as getting a k-mer histogram. That would be
 
 ```
 kmc_tools transform <data_base_name> histogram <name_of_my_histogram_k21.hist> -cx100000
