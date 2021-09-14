@@ -57,7 +57,12 @@ mkdir kmer_dbs
 sbatch ./build_KMC_db.sh files kmer_dbs/ecoli_SRR1770413
 ```
 
-this will generate `kmer_dbs/ecoli_SRR1770413.kmc_pre` and `kmer_dbs/ecoli_SRR1770413.kmc_suf` files that are together a KMC database.
+this will generate `kmer_dbs/ecoli_SRR1770413.kmc_pre` and `kmer_dbs/ecoli_SRR1770413.kmc_suf` files that are together a KMC database. And assuming you chose the solution above, here is how you can use the newly generated database to extract a kmer histogram
+
+```
+cat get_histogram.sh
+sbatch ./get_histogram.sh kmer_dbs/ecoli_SRR1770413 ecoli_SRR1770413_k21.hist
+```
 
 ***
 
