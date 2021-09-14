@@ -366,3 +366,79 @@ nw_display ../cerevisiae.tog.tre
 
 cd ..
 ~~~
+
+# Some other points. 
+
+## Read cleanup
+
+* For preprocessing we use BBtools tool (https://jgi.doe.gov/data-and-tools/bbtools/). 
+
+* We stick to 5 steps:
+
+1. To decontaminate .fastq files we used
+    ~~~ bash
+    bbduk.sh in1=FASTQ_READ1 in2=FASTQ_READ2 out1=FASTQ_READ1
+    out2=FASTQ_READ2 ref=adapters,phix ktrim=r k=23 mink=11 hdist=1 tpe tbo
+    ~~~
+
+2. To deduplicate reads we used
+
+    ~~~bash
+    dedupe.sh in1=FASTQ_READ1 in2=FASTQ_READ2 out=DEDUP_OUTPUT_FASTQ_FILE
+    ~~~
+
+3. To reformat deduplicated output files we used
+
+    ~~~bash
+    reformat.sh in=DEDUP_OUTPUT_FASTQ_FILE out1=FASTQ_READ1 out2=FASTQ_READ2
+    ~~~
+
+4. To merge paired-end reads .fastq we used
+    ~~~bash
+    bbmerge.sh in1=FASTQ_READ1 in2=FASTQ_READ2 out=merged.fastq  outu1=read1_unmerged.fastq outu2=read2_unmerged.fastq
+    ~~~
+
+5. Subsequently we concatenate merged and unmerged outputs
+    ~~~bash
+    cat merged.fastq read1_unmerged.fastq read2_unmerged.fastq > OUTPUT_FILE
+    ~~~
+
+The output of deduplication is interleaved fastq so it needs to be reformatted into two separate Read1 and Read2 fastqs. Next, we usually merge Read1 and Read2 outputs. We would suggest preserving outu files (unmerged part of fastqs) and cat them with the merged fastq. Otherwise, coverage might be too low for Skmer to handle.
+
+
+## Using APPLES on aligned sequences
+
+APPLES can also be used with aligned sequences. Below is an example.
+
+On some simulated data.
+
+~~~bash
+# Get example input data
+wget https://raw.githubusercontent.com/balabanmetin/apples/master/data/ref.fa
+wget https://raw.githubusercontent.com/balabanmetin/apples/master/data/query.fa
+wget https://raw.githubusercontent.com/balabanmetin/apples/master/data/backbone.nwk
+sed -i -e "s/>L/>QU/g"  query.fa # Change query names to become easy to distinguish
+
+# Recompute branch lengths on the backbone tree 
+FastTree  -nosupport -nt -nome -noml -log tree.log -intree backbone.nwk < ref.fa > minimum_evo_backbone.nwk
+
+run_apples.py -s ref.fa -q query.fa -t minimum_evo_backbone.nwk -o aligned.jplace
+
+# Turn output to newick
+guppy tog aligned.jplace
+guppy tog --xml aligned.jplace
+~~~
+
+More advanced options on [real data](https://github.com/balabanmetin/hslU)
+~~~bash
+wget https://raw.githubusercontent.com/balabanmetin/hslU/master/backbone_ml.nwk
+wget https://raw.githubusercontent.com/balabanmetin/hslU/master/query_nothird.fa
+wget https://raw.githubusercontent.com/balabanmetin/hslU/master/ref_nothird.fa
+
+# Reestimate branch lengths!
+FastTree -nt -nosupport -nome -noml -log true_me.fasttree.log -intree backbone_ml.nwk < ref_nothird.fa > true_me.fasttree
+
+# Run APPLES
+run_apples.py -t true_me.fasttree -s ref_nothird.fa -q query_nothird.fa -m FM -c MLSE -f 0.2 -b 25 -o apples.jplace
+guppy tog  --xml  apples.jplace
+~~~
