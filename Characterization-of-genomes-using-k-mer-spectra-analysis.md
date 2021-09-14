@@ -50,15 +50,15 @@ Now, get all the models to your computer. What's the difference between the mono
 
 ## 5. K-mer spectra as QC
 
+**KAT for genome assembly QC**
+
+For this bit we will be using the tse-tse genome assemby and reads in ` /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ `
 
 ```
 cd $USERWORK
 
 cp -r /cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/
 ```
-
-Detecting major cocups (like the bee dataset)
-KAT interpretation of the genome assembly
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
 
