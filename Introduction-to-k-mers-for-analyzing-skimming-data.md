@@ -32,7 +32,7 @@ Other tools we will use:
 # Installations
 
 The following steps show how to install the tools.
-* If you are unable to follow some of the steps, a lot of the outputs (all the smaller files) are provided here as a zip file you can download: [Skmer+APPLES+tutorial-smallfiles.zip](Skmer%2BAPPLES%2Btutorial-smallfiles.zip)
+* If you are unable to follow some of the steps, a lot of the outputs (all the smaller files) are provided here as a zip file you can download: [Skmer+APPLES+tutorial-smallfiles.zip](https://github.com/KamilSJaron/oh-know/blob/main/data/Skmer%2BAPPLES%2Btutorial-smallfiles.zip)
 
 
 ## On the cluster (pre-installed)
