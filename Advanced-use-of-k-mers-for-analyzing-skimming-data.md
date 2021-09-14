@@ -55,11 +55,23 @@ Prepare input
 ~~~bash 
 mkdir respect 
 mkdir inputs
-ln -s ../../genomes/Saccharomyces_*/*.fna ../../skims/nonhybrids/Saccharomyces_*fq .
+## link to both skims and genomes here
+ln -s ../../skims/nonhybrids/Saccharomyces_*fq ../../skmer-tutorial/nonhybrids/*fna .
 cd ..
 ~~~
 
 Now run the method:
+
 ~~~bash
 respect -d inputs/ -N 100
+~~~
+
+Look at the summary of results and note the high level of accuracy comparing to genomes
+
+~~~bash
+### Examine genome length estimates
+column -t estimated-parameters.txt|sort -k1
+
+### And examine repeat spectra
+cat estimated-spectra.txt |sort -k1|column -t
 ~~~
