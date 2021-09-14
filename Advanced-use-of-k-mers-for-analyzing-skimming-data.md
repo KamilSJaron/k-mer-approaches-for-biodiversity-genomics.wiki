@@ -1,10 +1,11 @@
 
 
-# Using MISA for mixed genome skim analyses 
+# 1. Using MISA for mixed genome skim analyses 
 
 We will now place a mixed individual (a known hybrid called *Saccharomyces pastorianus*) onto the tree using a double-placement tool called MISA. 
 
 ~~~bash
+cd skmer-tutorial
 mkdir mix-query
 cp genomes/Saccharomyces_pastorianus/GCA_001515485.2_Saccharomyces_pastorianus_Weihenstephan_34_70_chromosomes_assembly_1.0_genomic.fna mix-query/Saccharomyces_pastorianus.fna
 
@@ -21,6 +22,8 @@ run_misa.py -d dist-saccharomyces_pastorianus.tsv -t backbone-fastme.tre -o mixe
 guppy tog mixed-output.jplace
 cat genomes/Saccharomyces_pastorianus/things.txt
 nw_display mixed-output.tog.tre
+cd ..
+cd ..
 ~~~
 
 You will see the following beautiful result. 
@@ -28,3 +31,35 @@ You will see the following beautiful result.
 ![](https://github.com/smirarab/tutorials/raw/master/pastorianus.png)
 * Top: the full reference tree before removing Saccharomyces cerevisiae. The Two blue branches are known constituents of *Saccharomyces pastorianus*. 
 * Bottom: Results of placement of *Saccharomyces pastorianus* on the tree after removing Saccharomyces cerevisiae. 
+
+# 2. Repeat Spectra and better coverage estimates
+
+## Installation
+~~~bash
+module load Jellyfish/2.3.0-GCC-9.3.0
+# Note, you may need to swap GCC. Go down the rabbit hole
+
+module load seqtk/1.3-GCC-9.3.0
+
+python3.9 -m pip install gurobipy
+# after you install gurobipy package using pip as described above, you need to set up the license; they have free academic license; see https://www.gurobi.com/documentation/9.1/quickstart_mac/creating_a_new_academic_li.html#subsection:createacademiclicense
+
+git clone https://github.com/shahab-sarmashghi/RESPECT.git
+cd RESPECT
+python3.9 setup.py install
+~~~
+
+## Running RESPECT
+
+Prepare input
+~~~bash 
+mkdir respect 
+mkdir inputs
+ln -s ../../genomes/Saccharomyces_*/*.fna ../../skims/nonhybrids/Saccharomyces_*fq .
+cd ..
+~~~
+
+Now run the method:
+~~~bash
+respect -d inputs/ -N 100
+~~~
