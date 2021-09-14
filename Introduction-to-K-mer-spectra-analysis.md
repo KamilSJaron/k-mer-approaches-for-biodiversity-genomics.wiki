@@ -39,6 +39,22 @@ conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
 
 remember to write this in scripts for the cluster too.
 
+Here is an example using `build_KMC_db.sh` script we prepared for you.
+
+```
+cd $USERWORK
+
+cp /cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/*sh .
+cat ./build_KMC_db.sh
+
+ls /cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/ecoli/SRR1770413_* > files
+mkdir kmer_dbs
+
+sbatch ./build_KMC_db.sh files kmer_dbs/ecoli_SRR1770413
+```
+
+this will generate `kmer_dbs/ecoli_SRR1770413.kmc_pre` and `kmer_dbs/ecoli_SRR1770413.kmc_suf` files that are together a KMC database.
+
 **Plotting various k**
 
 You can a different k-mer counter than KMC if you feel comfortable with figuring it out on your own. You can check if it is available on the cluster by `module spider <name_of_a_counter>`.
