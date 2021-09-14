@@ -1,6 +1,8 @@
-# A tutorial on alignment-free phylogenetic placement using Skmer+APPLES and Skmer+MISA
+This tutorial walks you through the use of Skmer for computing distances between genome skims, APPLES for phylogenetic placement, and MISA for the phylogenetic placement of mixed samples (of two species).
 
-This toturial walks you through the use of Skmer for computing distances between genome skims, APPLES for phylgoenetic placement, and MISA for phylgoenetic placement of mixed samples (of two species).
+** Recording**: A live recording of this tutorial from a different offering at  *Bioinformatics Boot Camp for Ecology and Evolution* is available below
+
+https://www.youtube.com/watch?v=gy0HlCjl50w
 
 ## Tools:
 
@@ -18,11 +20,7 @@ Other tools we will use:
 * [FastTree-II](http://www.microbesonline.org/fasttree)
 * [guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html)
 
-## Recording
 
-A live recording of this tutorial from a different offering at  *Bioinformatics Boot Camp for Ecology and Evolution* is availab le below
-
-https://www.youtube.com/watch?v=gy0HlCjl50w
 
 ## Papers:
 * S. Sarmashghi, K. Bohmann, M. T. P Gilbert, V. Bafna, and S. Mirarab. “Skmer: Assembly-Free and Alignment-Free Sample Identification Using Genome Skims.” Genome Biology Vol. 20, no. 1 (2019): pp. 34. doi:10.1186/s13059-019-1632-4.
@@ -35,7 +33,6 @@ https://www.youtube.com/watch?v=gy0HlCjl50w
 
 The following steps show how to install the tools.
 * If you are unable to follow some of the steps, a lot of the outputs (all the smaller files) are provided here as a zip file you can download: [Skmer+APPLES+tutorial-smallfiles.zip](Skmer%2BAPPLES%2Btutorial-smallfiles.zip)
-
 
 
 ## On the cluster (pre-installed)
