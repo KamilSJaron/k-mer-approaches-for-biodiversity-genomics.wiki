@@ -126,8 +126,7 @@ To query sequence reads against reference database we ran
 ~~~
 where arguments are:
 
-    * `-i` - name of the reference database
-    * `-c` - the lowest number of k-mers that is required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
-    * `-t` - number of threads
-    * `-q` - name of the folder where queries are located
-
+  * `-i` - name of the reference database
+  * `-c` - the lowest number of k-mers that is required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
+  * `-t` - number of threads
+  * `-q` - name of the folder where queries are located
