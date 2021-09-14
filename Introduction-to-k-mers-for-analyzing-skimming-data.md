@@ -17,7 +17,7 @@ Other tools we will use:
 * [FastME](http://www.atgc-montpellier.fr/fastme/binaries.php)
 * [FastTree-II](http://www.microbesonline.org/fasttree)
 * [guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html)
-
+* [Newick utilities]()
 
 
 ## Papers:
@@ -128,7 +128,9 @@ chmod +x guppy
 
 ### Other scripts:
 wget https://raw.githubusercontent.com/balabanmetin/LSEdiag/master/tsv_to_phymat.sh
+wget https://raw.githubusercontent.com/balabanmetin/misa/master/scripts/convert_to_tsv.sh
 chmod +x tsv_to_phymat.sh
+chmod +x convert_to_tsv.sh
 
 ### (Optional) If you want to simulate skimming, Install ART
 # The link below is for MAC. For other platforms, see https://www.niehs.nih.gov/research/resources/software/biostatistics/art/
@@ -137,6 +139,9 @@ wget https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier
 tar xvfz artbinmountrainier2016.06.05macos64.tgz
 art_bin_MountRainier/art_illumina -h
 
+### newick utilities
+conda install -c bioconda newick_utils
+conda install -c bioconda/label/cf201901 newick_utils
 ~~~
 
 # Obtain large datasets
@@ -233,6 +238,7 @@ fastme  -i ref-dist-mat.phy  -o backbone-fastme.tre
 
 ls
 cat backbone-fastme.tre
+nw_display backbone-fastme.tre
 ~~~
 
 **Note:** Here, we inferred a new tree. If you already have a backbone tree, you need to (re)compute branch lengths on it with the right unit. Here is an example. 
@@ -243,7 +249,54 @@ echo "((((Saccharomyces_paradoxus,(Saccharomyces_jurei,Saccharomyces_mikatae)),S
 
 # Recompute branch lengths:
 fastme  -i ref-dist-mat.phy  -o backbone-fastme-2.tre -u backbone-fastme.tre
+nw_display backbone-fastme-2.tre
 ~~~
 
+
+## Place new sample on the backbone tree
+
+We now place a query (*Saccharomyces cerevisiae*) onto the backbone tree
+
+First, compute distances from query to the references. 
+
+~~~bash
+# Ask skmer to compute distances from query to references
+skmer query -t nonhybrids-query/Saccharomyces_cerevisiae.fna library/ 
+
+# Convert to right format using script above
+convert_to_tsv.sh dist-saccharomyces_cerevisiae.txt > dist-saccharomyces_cerevisiae.tsv
+# If this doesn't work, try:
+# bash /cluster/projects/nn9458k/oh_know/teachers/bin/convert_to_tsv.sh dist-saccharomyces_cerevisiae.txt > dist-saccharomyces_cerevisiae.tsv
+
+cat dist-saccharomyces_cerevisiae.tsv
+~~~
+
+Note that the query is not added to the reference set. 
+Use `-a` if you want the query to be added back to the library 
+~~~bash
+ls library/
+skmer query -t nonhybrids-query/Saccharomyces_cerevisiae.fna -a library/
+ls library
+~~~
+
+Now that we have distances, let's add the query to the tree using APPLES. 
+~~~bash
+run_apples.py -t backbone-fastme.tre -d dist-saccharomyces_cerevisiae.tsv -o cerevisiae.jplace
+
+cat cerevisiae.jplace
+~~~
+
+The output is in the [.jplace](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0031009) format. 
+Examine it a bit. 
+
+You can always convert the .jplace to newick. We will use guppy, but there are more recent tools.
+
+~~~bash
+# Turn output to newick
+guppy tog cerevisiae.jplace
+
+cat cerevisiae.tog.tre
+nw_display cerevisiae.tog.tre
+~~~
 
 
