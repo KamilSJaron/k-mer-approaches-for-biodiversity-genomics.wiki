@@ -39,6 +39,10 @@ conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
 
 remember to write this in scripts for the cluster too.
 
+
+***
+SOLUTION:  
+
 Here is an example using `build_KMC_db.sh` script we prepared for you.
 
 ```
@@ -72,6 +76,8 @@ barplot(cov, ylim = ylim, xlim = xlim)
 How did the sequencing go? What is the sequencing coverage? Was the _E. coli_ population sequenced genetically uniform?
 
 If you are done exploring _E. coli_, you can also check lambda phage datasets `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/lambda` - fair warning, the sequencing is a lot messier.
+
+***
 
 ## 2. Fitting the first k-mer model
 
