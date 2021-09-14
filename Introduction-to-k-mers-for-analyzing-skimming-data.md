@@ -155,3 +155,52 @@ du -sm genomes/*/*
 
 head genomes/Saccharomyces_kudriavzevii/GCA_900682665.1_SKCA111_genomic.fna
 ~~~
+
+# Alignment-free analyses: full genomes
+
+We will start by computing pairwise distances between genomes 
+
+## Run Skmer on example genome data 
+
+~~~bash
+# First, prepare a directory with all the input files
+mkdir nonhybrids
+for x in `cat genomes/nonhybrids.txt`; do  
+	cp genomes/$x/*fna  nonhybrids/$x.fna; 
+done # We only choose non-hybrid species
+# Then, set aside the genome S. cerevisiae as query
+mkdir nonhybrids-query 
+mv nonhybrids/Saccharomyces_cerevisiae.fna nonhybrids-query/
+
+# Look at the directories
+ls nonhybrids*
+
+# Now, run Skmer on this input directory.
+skmer reference -t nonhybrids/
+# This command will sketch each input file and will also compare all pairs to compute their distance
+# On my machine it takes 4-5 minutes
+# `-t` Tells is to transform distances using JC69 transformation
+~~~
+
+Let us examine results:
+
+~~~
+ls library/
+CONFIG  Saccharomyces_arboricola  Saccharomyces_eubayanus  Saccharomyces_jurei  Saccharomyces_kudriavzevii  Saccharomyces_mikatae  Saccharomyces_paradoxus  Saccharomyces_uvarum
+
+cd library
+cat CONFIG
+ls *
+
+### See a .dat file
+cat Saccharomyces_paradoxus/Saccharomyces_paradoxus.dat
+
+### Get all genome lengths
+grep genome_length */*dat
+
+### How big are sketches?
+du -sm */*msh
+~~~
+
+
+
