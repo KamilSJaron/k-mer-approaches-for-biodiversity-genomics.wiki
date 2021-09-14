@@ -59,6 +59,8 @@ sbatch ./build_KMC_db.sh files kmer_dbs/ecoli_SRR1770413
 
 this will generate `kmer_dbs/ecoli_SRR1770413.kmc_pre` and `kmer_dbs/ecoli_SRR1770413.kmc_suf` files that are together a KMC database.
 
+***
+
 **Plotting various k**
 
 You can a different k-mer counter than KMC if you feel comfortable with figuring it out on your own. You can check if it is available on the cluster by `module spider <name_of_a_counter>`.
