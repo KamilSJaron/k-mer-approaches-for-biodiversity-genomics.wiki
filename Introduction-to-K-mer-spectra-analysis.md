@@ -43,7 +43,7 @@ remember to write this in scripts for the cluster too.
 ***
 SOLUTION:  
 
-Here is an example using `build_KMC_db.sh` script we prepared for you.
+Here is an example using `build_KMC_db.sh` script we prepared for you:
 
 ```
 cd $USERWORK
@@ -58,7 +58,7 @@ sbatch ./build_KMC_db.sh files kmer_dbs/ecoli_SRR1770413
 ```
 
 this will generate `kmer_dbs/ecoli_SRR1770413.kmc_pre` and `kmer_dbs/ecoli_SRR1770413.kmc_suf` files that are together a KMC database.  
-And assuming you chose the solution above, here is how you can use the newly generated database to extract a kmer histogram
+And assuming you chose the solution above, here is how you can use the newly generated database to extract a kmer histogram as follows:
 
 ```
 cat get_histogram.sh
