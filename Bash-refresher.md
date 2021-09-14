@@ -217,7 +217,7 @@ https://bl831.als.lbl.gov/~gmeigs/scripting_help/awk_cheat_sheet.pdf
 ***
 
 **Writing and running a basic script:** 
-To make a script use Vim to make the following script called `first_script.sh`
+To make a script use Vim to make the following script called `my_first_script.sh`
 ```
 #!/bin/sh
 
