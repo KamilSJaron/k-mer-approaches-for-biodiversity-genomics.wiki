@@ -54,11 +54,14 @@ Now, get all the models to your computer. What's the difference between the mono
 
 For this bit we will be using the tse-tse genome assemby and reads in ` /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ `
 
-```
-cd $USERWORK
+KAT is pre-installed on saga, so to load it we only have to type ` module add KAT/2.4.2-foss-2019a-Python-3.7.2 `. To make sure it has worked, now you can just call KAT by typing `kat` or `kat comp`, which is the tool we will be using within KAT.
 
-cp -r /cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/
+The whole command is something like this:
+
 ```
+kat comp 
+```
+
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
 
