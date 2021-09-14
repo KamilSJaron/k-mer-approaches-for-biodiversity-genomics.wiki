@@ -1,0 +1,158 @@
+# A tutorial on alignment-free phylogenetic placement using Skmer+APPLES and Skmer+MISA
+
+This toturial walks you through the use of Skmer for computing distances between genome skims, APPLES for phylgoenetic placement, and MISA for phylgoenetic placement of mixed samples (of two species).
+
+## Tools:
+
+Main tools:
+
+* [Skmer](https://github.com/shahab-sarmashghi/Skmer)
+* [APPLES](https://github.com/balabanmetin/apples)
+* [MISA](https://github.com/balabanmetin/misa)
+
+
+Other tools we will use:
+
+* [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
+* [FastME](http://www.atgc-montpellier.fr/fastme/binaries.php)
+* [FastTree-II](http://www.microbesonline.org/fasttree)
+* [guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html)
+
+## Recording
+
+A live recording of this tutorial from a different offering at  *Bioinformatics Boot Camp for Ecology and Evolution* is availab le below
+
+https://www.youtube.com/watch?v=gy0HlCjl50w
+
+## Papers:
+* S. Sarmashghi, K. Bohmann, M. T. P Gilbert, V. Bafna, and S. Mirarab. “Skmer: Assembly-Free and Alignment-Free Sample Identification Using Genome Skims.” Genome Biology Vol. 20, no. 1 (2019): pp. 34. doi:10.1186/s13059-019-1632-4.
+* M. Balaban, S. Sarmashghi, and S. Mirarab. “APPLES: Scalable Distance-Based Phylogenetic Placement with or without Alignments.” Edited by David Posada. Systematic Biology Vol. 69, no. 3 (2020): pp. 566–78. doi:10.1093/sysbio/syz063.
+* M. Balaban, and S. Mirarab. “Phylogenetic Double Placement of Mixed Samples.” Bioinformatics Vol. 36, no. Supplement_1 (2020): pp. i335–43. doi:10.1093/bioinformatics/btaa489.
+* K. Bohmann, S. Mirarab, V. Bafna, and M. T. P. Gilbert. “Beyond DNA Barcoding: The Unrealized Potential of Genome Skim Data in Sample Identification.” Molecular Ecology, (2020), pp. mec.15507. doi:10.1111/mec.15507.
+* E. Rachtman, M. Balaban, V. Bafna, and S. Mirarab. “The Impact of Contaminants on the Accuracy of Genome Skimming and the Effectiveness of Exclusion Read Filters.” Molecular Ecology Resources Vol. 20, no. 3 (2020): pp. 1755-0998.13135. doi:10.1111/1755-0998.13135.
+
+# Installations
+
+The following steps show how to install the tools.
+* If you are unable to follow some of the steps, a lot of the outputs (all the smaller files) are provided here as a zip file you can download: [Skmer+APPLES+tutorial-smallfiles.zip](Skmer%2BAPPLES%2Btutorial-smallfiles.zip)
+
+
+
+## On the cluster (pre-installed)
+
+On the cluster, the tools are already installed.
+
+Start with:
+
+~~~bash
+## Activate Conda
+conda activate /cluster/projects/nn9458k/oh_know/.conda/skmer
+
+## Load modules
+
+### Load FastME
+module load FastME/2.1.6.2-GCC-10.2.
+
+### Load FastTree
+module swap GCCcore/10.2.0 GCCcore/8.3.0
+module load FastTree/2.1.11-GCCcore-8.3.0
+
+### Best if /cluster/projects/nn9458k/oh_know/teachers//bin is in your path;
+export PATH=$PATH:/cluster/projects/nn9458k/oh_know/teachers//bin
+
+# Guppy:
+### is available here:/cluster/projects/nn9458k/oh_know/teachers//bin/guppy
+
+# (Optional) ART
+### is available here:
+### /cluster/projects/nn9458k/oh_know/teachers//bin/art_bin_MountRainier/art_illumina
+
+## Test to make sure everything is installed
+skmer -h
+run_apples.py -h
+run_misa.py -h
+fastme -h
+FastTree -h
+
+/cluster/projects/nn9458k/oh_know/teachers//bin/guppy -h
+# or even better:
+guppy -h
+
+/cluster/projects/nn9458k/oh_know/teachers//bin/art_bin_MountRainier/art_illumina -h
+
+~~~
+
+## Install on a new machine or locally
+* Instructions shown below work on Linux, and in particular, login-1.saga.sigma2.no. Some changes are needed for MAC and Windows. See comments.
+
+~~~bash
+conda create --name skmer
+conda activate skmer
+
+conda config --add channels bioconda
+
+### Instal Skmer
+conda install skmer
+skmer -h
+
+### Instal APPLES
+python -m pip install -U apples
+run_apples.py -h
+python -m pip  list |grep apples
+### If you have versions older than 1.3.0, you may need to updating using:
+python -m pip install --upgrade apples
+
+### Install MISA
+python -m pip install misa
+run_misa.py -h
+
+
+### Install FastME (to get backbone trees)
+wget http://www.atgc-montpellier.fr/download/sources/fastme/fastme-2.1.5.tar.gz
+tar xvfz fastme-2.1.5.tar.gz
+chmod +x fastme-2.1.5/binaries/fastme-2.1.5-osx ## Change "osx" at the end if using other platforms (inux or windows).
+./fastme-2.1.5/binaries/fastme-2.1.5-osx -h
+
+### install fasttree
+wget http://www.microbesonline.org/fasttree/FastTree.c
+gcc -O3 -finline-functions -funroll-loops -Wall -o FastTree FastTree.c -lm
+### Note: for linux, you can find binary files on the FastTree website
+./FastTree -h
+
+### Guppy for working with .jplace files
+wget https://github.com/smirarab/sepp/raw/master/tools/bundled/Darwin/guppy
+# wget https://github.com/smirarab/sepp/raw/master/tools/bundled/Linux/guppy-64 for linux
+chmod +x guppy
+./guppy --version
+
+### (Optional) If you want to simulate skimming, Install ART
+# The link below is for MAC. For other platforms, see https://www.niehs.nih.gov/research/resources/software/biostatistics/art/
+    # For Linux, it's https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05linux64.tgz
+wget https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05macos64.tgz
+tar xvfz artbinmountrainier2016.06.05macos64.tgz
+art_bin_MountRainier/art_illumina -h
+~~~
+
+# Obtain large datasets
+
+* We have pre-downloaded the datasets on the cluster. Just make a link:
+
+~~~ bash
+### make a directory
+mkdir skmer-tutorial
+cd skmer-tutorial
+### Link the data
+ln -s /cluster/projects/nn9458k/oh_know/teachers/smirarab/genomes .
+~~~
+
+* If you are on another machine, here is how you would get the data:
+
+~~~bash
+### Obtain yeast genomes as test case
+wget https://github.com/balabanmetin/yeast-genomes/raw/master/yeast-genomes.tar.bz2
+tar xvfj yeast-genomes.tar.bz2
+
+du -sm genomes/*/*
+
+head genomes/Saccharomyces_kudriavzevii/GCA_900682665.1_SKCA111_genomic.fna
+~~~
