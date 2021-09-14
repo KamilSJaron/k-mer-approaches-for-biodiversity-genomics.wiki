@@ -34,7 +34,6 @@ Now, let's try to generate the histogram for a range of `k` values for one of tw
 ```
 module purge
 module load Miniconda3/4.9.2
-
 conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
 ```
 
