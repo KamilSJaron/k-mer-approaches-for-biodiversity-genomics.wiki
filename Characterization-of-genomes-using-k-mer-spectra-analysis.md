@@ -1,5 +1,58 @@
+## 4. Supererepetitive genomes
+
+Before we start
+
+```
+# log to the cluster
+# ssh <your_name>@saga.sigma2.no
+
+# Go to your directory
+cd $USERWORK
+
+# copy all the kmer histograms
+cp -r /cluster/projects/nn9458k/oh_know/teachers/kamil/data/data_for_genomescope .
+
+# start interactive job we will use to fit several models
+srun --ntasks=1 --mem-per-cpu=5G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+
+# activate conda environment with genomescope (it will probably drop some warnings / errors, but should at the end load the conda env anyway)
+module --force purge
+module load Miniconda3/4.9.2
+conda init bash
+conda config --add channels defaults
+conda config --add channels conda-forge
+conda config --add channels bioconda
+source ~/.bashrc
+
+conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
+```
+
+Now that we are on the cluster with activated env, we will fit several genomescope models
+
+### Crayfish
+
+We have 2 species, diploid _Procambarus fallax_, and it's asexual triploid sister species, _P. virginalis_. The monoploid size is known to be somewhere between 3 - 3.5 Gbp.
+
+```
+mkdir -p 01_crayfish
+genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -o 01_crayfish/ -n P_fallax
+# the model says the haploid size is 1.75Gbp, which is about half what we expected, let's also fit a model with smaller prior on coverage 
+
+genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -l 20 -o 01_crayfish/ -n P_fallax_l20
+
+```
+
+
+
 ## 5. K-mer spectra as QC
-Consequences of various types of sequencing libraries to kmer spectra
+
+
+```
+cd $USERWORK
+
+cp -r /cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/
+```
+
 Detecting major cocups (like the bee dataset)
 KAT interpretation of the genome assembly
 
