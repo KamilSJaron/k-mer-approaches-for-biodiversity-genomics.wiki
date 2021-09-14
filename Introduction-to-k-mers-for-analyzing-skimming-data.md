@@ -1,8 +1,6 @@
 This tutorial walks you through the use of Skmer for computing distances between genome skims, APPLES for phylogenetic placement, and MISA for the phylogenetic placement of mixed samples (of two species).
 
-** Recording**: A live recording of this tutorial from a different offering at  *Bioinformatics Boot Camp for Ecology and Evolution* is available below
-
-https://www.youtube.com/watch?v=gy0HlCjl50w
+**Recording** : A live recording of this tutorial from a different offering at  *Bioinformatics Boot Camp for Ecology and Evolution* is available here: https://www.youtube.com/watch?v=gy0HlCjl50w
 
 ## Tools:
 
@@ -23,11 +21,13 @@ Other tools we will use:
 
 
 ## Papers:
-* S. Sarmashghi, K. Bohmann, M. T. P Gilbert, V. Bafna, and S. Mirarab. “Skmer: Assembly-Free and Alignment-Free Sample Identification Using Genome Skims.” Genome Biology Vol. 20, no. 1 (2019): pp. 34. doi:10.1186/s13059-019-1632-4.
-* M. Balaban, S. Sarmashghi, and S. Mirarab. “APPLES: Scalable Distance-Based Phylogenetic Placement with or without Alignments.” Edited by David Posada. Systematic Biology Vol. 69, no. 3 (2020): pp. 566–78. doi:10.1093/sysbio/syz063.
+* S. Sarmashghi, K. Bohmann, M. T. P Gilbert, V. Bafna, and S. Mirarab. “**Skmer**: Assembly-Free and Alignment-Free Sample Identification Using Genome Skims.” Genome Biology Vol. 20, no. 1 (2019): pp. 34. doi:10.1186/s13059-019-1632-4.
+* M. Balaban, S. Sarmashghi, and S. Mirarab. “**APPLES**: Scalable Distance-Based Phylogenetic Placement with or without Alignments.” Edited by David Posada. Systematic Biology Vol. 69, no. 3 (2020): pp. 566–78. doi:10.1093/sysbio/syz063.
 * M. Balaban, and S. Mirarab. “Phylogenetic Double Placement of Mixed Samples.” Bioinformatics Vol. 36, no. Supplement_1 (2020): pp. i335–43. doi:10.1093/bioinformatics/btaa489.
 * K. Bohmann, S. Mirarab, V. Bafna, and M. T. P. Gilbert. “Beyond DNA Barcoding: The Unrealized Potential of Genome Skim Data in Sample Identification.” Molecular Ecology, (2020), pp. mec.15507. doi:10.1111/mec.15507.
 * E. Rachtman, M. Balaban, V. Bafna, and S. Mirarab. “The Impact of Contaminants on the Accuracy of Genome Skimming and the Effectiveness of Exclusion Read Filters.” Molecular Ecology Resources Vol. 20, no. 3 (2020): pp. 1755-0998.13135. doi:10.1111/1755-0998.13135.
+* Rachtman, E., Bafna, V., & Mirarab, S. (2021). **CONSULT**: accurate contamination removal using locality-sensitive hashing. NAR Genomics and Bioinformatics, 3(3), 10.1101/2021.03.18.436035. doi:10.1093/nargab/lqab071
+
 
 # Installations
 
@@ -37,9 +37,9 @@ The following steps show how to install the tools.
 
 ## On the cluster (pre-installed)
 
-On the cluster, the tools are already installed.
+On the saga.sigma2.no cluster, the tools are already installed.
 
-Start with:
+To activate, run:
 
 ~~~bash
 ## Activate Conda
@@ -80,7 +80,7 @@ guppy -h
 ~~~
 
 ## Install on a new machine or locally
-* Instructions shown below work on Linux, and in particular, login-1.saga.sigma2.no. Some changes are needed for MAC and Windows. See comments.
+* Instructions shown below work on Linux. Some changes are needed for MAC and Windows. See comments.
 
 ~~~bash
 conda create --name skmer
@@ -107,7 +107,7 @@ run_misa.py -h
 ### Install FastME (to get backbone trees)
 wget http://www.atgc-montpellier.fr/download/sources/fastme/fastme-2.1.5.tar.gz
 tar xvfz fastme-2.1.5.tar.gz
-chmod +x fastme-2.1.5/binaries/fastme-2.1.5-osx ## Change "osx" at the end if using other platforms (inux or windows).
+chmod +x fastme-2.1.5/binaries/fastme-2.1.5-inux ## Change "inux" at the end if using other platforms (osx or windows).
 ./fastme-2.1.5/binaries/fastme-2.1.5-osx -h
 
 ### install fasttree
@@ -117,15 +117,17 @@ gcc -O3 -finline-functions -funroll-loops -Wall -o FastTree FastTree.c -lm
 ./FastTree -h
 
 ### Guppy for working with .jplace files
-wget https://github.com/smirarab/sepp/raw/master/tools/bundled/Darwin/guppy
-# wget https://github.com/smirarab/sepp/raw/master/tools/bundled/Linux/guppy-64 for linux
+wget https://github.com/smirarab/sepp/raw/master/tools/bundled/Linux/guppy-64
+mv guppy-64 guppy
+# wget https://github.com/smirarab/sepp/raw/master/tools/bundled/Darwin/guppy
+
 chmod +x guppy
 ./guppy --version
 
 ### (Optional) If you want to simulate skimming, Install ART
 # The link below is for MAC. For other platforms, see https://www.niehs.nih.gov/research/resources/software/biostatistics/art/
-    # For Linux, it's https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05linux64.tgz
-wget https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05macos64.tgz
+    # For MAC, it's https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05macos64.tgz
+wget https://www.niehs.nih.gov/research/resources/assets/docs/artbinmountrainier2016.06.05linux64.tgz 
 tar xvfz artbinmountrainier2016.06.05macos64.tgz
 art_bin_MountRainier/art_illumina -h
 ~~~
