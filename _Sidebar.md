@@ -6,14 +6,14 @@
 
 **Tuesday 14.9.**
  - [[Introduction to K-mer spectra analysis ]]
- - [[Separating chromosomes by comparison of sequencing libraries]]
+ - [[Separate sub-genomes of an allopolyploid]]
 
 **Wednesday 15.9.**
  - [[Characterization of genomes using k-mer spectra analysis]]
  - [[Introduction to k-mers for analyzing skimming data]]
 
 **Thursday 16.9.**
- - [[Separate sub-genomes of an allopolyploid]]
+ - [[Separating chromosomes by comparison of sequencing libraries]]
  - [[Advanced use of k-mers for analyzing skimming data]]
 
 ### others
