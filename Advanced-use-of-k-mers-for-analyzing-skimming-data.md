@@ -1,6 +1,7 @@
 
-
 # 1. Using MISA for mixed genome skim analyses 
+
+**Installation:** We installed MISA in day one. Please refer back to those instructions. 
 
 We will now place a mixed individual (a known hybrid called *Saccharomyces pastorianus*) onto the tree using a double-placement tool called MISA. 
 
@@ -47,6 +48,7 @@ python3.9 -m pip install gurobipy
 git clone https://github.com/shahab-sarmashghi/RESPECT.git
 cd RESPECT
 python3.9 setup.py install
+cd ..
 ~~~
 
 ## Running RESPECT
@@ -74,4 +76,58 @@ column -t estimated-parameters.txt|sort -k1
 
 ### And examine repeat spectra
 cat estimated-spectra.txt |sort -k1|column -t
+cd ..
 ~~~
+
+
+# 4. Contamination filtering
+
+There are two ways to remove contamination: 
+
+* inclusion filters when you know what you are looking for and you have a reference genome. 
+    * Here, you can use any tool, like blast, bowtie, etc. 
+* exclusion filters when you do not know what to exactly look for but you know what you do not want (e.g., bacteria)
+    * We typically use one of two tools: 
+        * [CONSULT](https://github.com/noraracht/CONSULT)
+        *[Kraken-II](https://github.com/DerrickWood/kraken2/wiki/Manual)
+    * Both are computationally intensive; so we will skip demo. 
+
+## Exclusion filters
+We have bacterial/archaeal libraries available for both CONSULT and Kraken. 
+    * GTDB is the most comprehensive library. 
+        * Consult DB is [here](https://tera-trees.com/data/consult/v1.0.0/all_nbrhood_kmers_k32_p3l2clmn7_K15-map2-171_gtdb.tar.gz) 
+        * Kraken-II DB is [here](https://drive.google.com/file/d/1PEIq70XKL8BSVc3WasL1mxCRmnHzUXPP/view?usp=sharing). 
+    * All links to all of our reference libraries are available on our raw [data github for CONSULT](https://github.com/noraracht/lsh_raw_data). 
+
+
+### Instruction for kraken:
+
+We suggest using the default value for `alpha` option which is 0. This recommendation is based on our empirical findings from [a previous paper](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13135). 
+
+To query kraken DB we use:
+
+~~~bash
+kraken2 --use-names --threads 24 --report REPORT_FILE_NAME --db DATABASE_NAME --confidence alpha --classified-out CLASSIFIED_FASTQ_FILE --unclassified-out UNCLASSIFIED_FASTQ_FILE QUERY_FASTQ_FILE > KRAKEN_OUTPUT_FILE
+~~~
+
+
+### Instruction for CONSULT
+Instruction for CONSULT (you can go straight to query):
+
+#### Installation
+To compile search command:
+~~~bash
+        g++ main_search.cpp -std=c++11 -fopenmp -O3 -o main_search
+~~~
+
+To query sequence reads against reference database we ran
+~~~bash
+        ./main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
+~~~
+where arguments are:
+
+    * `-i` - name of the reference database
+    * `-c` - the lowest number of k-mers that is required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
+    * `-t` - number of threads
+    * `-q` - name of the folder where queries are located
+
