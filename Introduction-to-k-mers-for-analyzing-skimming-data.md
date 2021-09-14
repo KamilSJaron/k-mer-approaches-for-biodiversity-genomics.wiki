@@ -300,3 +300,44 @@ nw_display cerevisiae.tog.tre
 ~~~
 
 
+# Alignment-free analyses: genome skims
+
+Now, let's move on to working with genome skims instead of assembled genomes. 
+
+## Run ART to simulate genome skims
+
+We start with simulating some genome skimming. In real life, you would have these. 
+If you want, you can skip this step and use the data available at `/cluster/projects/nn9458k/oh_know/teachers/smirarab/skims/`. 
+
+
+~~~bash
+# To copy existing files, 
+cp -r /cluster/projects/nn9458k/oh_know/teachers/smirarab/skims/ .
+
+# To use ART to create genome skims from your genomes at 2X coverage
+mkdir skims skims/nonhybrids skims/nonhybrids-query/
+ls nonhybrids*/*fna|xargs -n1 -I@ /cluster/projects/nn9458k/oh_know/teachers/bin/art_bin_MountRainier/art_illumina  -i @  -l 100 -f 2 -o skims/@
+cd skims
+~~~
+
+## Repeat analyses using genome skims
+~~~bash
+# Build library of skims
+skmer reference -t nonhybrids/
+
+# Compute distance of query to backbone sequence
+skmer query -t nonhybrids-query/Saccharomyces_cerevisiae.fna.fq library/ 
+sed -i -e "s/.fna//g" dist-saccharomyces_cerevisiae.fna.txt # Remove extra .fna from species names.
+# Convert file format
+convert_to_tsv.sh dist-saccharomyces_cerevisiae.fna.txt > dist-saccharomyces_cerevisiae.tsv
+
+# Run APPLES
+run_apples.py -t ../backbone-fastme.tre -d dist-saccharomyces_cerevisiae.tsv -o cerevisiae.jplace
+
+# Turn output to newick
+guppy tog cerevisiae.jplace
+
+# Compare to the genome-based run
+
+cd ..
+~~~
