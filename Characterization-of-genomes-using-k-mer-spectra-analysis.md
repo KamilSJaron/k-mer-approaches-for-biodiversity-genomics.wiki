@@ -31,18 +31,22 @@ Now that we are on the cluster with activated env, we will fit several genomesco
 
 ### Crayfish
 
-We have 2 species, diploid _Procambarus fallax_, and it's asexual triploid sister species, _P. virginalis_. The monoploid size is known to be somewhere between 3 - 3.5 Gbp.
+We have 2 species, diploid _Procambarus fallax_, and it's asexual triploid sister species, _P. virginalis_. The monoploid size is known to be somewhere between 3 - 3.5 Gbp. For we have both k-mer histogram from raw sequencing reads and from a trimmed dataset, what is the difference between the two? 
 
 ```
 mkdir -p 01_crayfish
 genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -o 01_crayfish/ -n P_fallax
 # the model says the haploid size is 1.75Gbp, which is about half what we expected, let's also fit a model with smaller prior on coverage 
 
-genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -l 20 -o 01_crayfish/ -n P_fallax_l20
+genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -l 15 -o 01_crayfish/ -n P_fallax_l15
 
+# let's also fit it's sister species
+genomescope.R -i data_for_genomescope/crayfish/P_virginalis_raw_SRR5115143,SRR5115144,SRR5115145,SRR5115146,SRR5115147,SRR5115148_k17.hist -p 3 -k 17 -o 01_crayfish/ -n P_virginalis_raw
+
+genomescope.R -i data_for_genomescope/crayfish/P_virginalis_trimmed_SRR5115143,SRR5115144,SRR5115145,SRR5115146,SRR5115147,SRR5115148_k17.hist -p 3 -k 17 -o 01_crayfish/ -n P_virginalis_trimmed
 ```
 
-
+Now, get all the models to your computer. What's the difference between the monoploid genome size of the two species? Heterozygosity? It has been suggested the clonal marbled crayfish turned asexual due to autopolyploidization. Do you think it's plausible/parsimonious given the values of heterozygosities you see?
 
 ## 5. K-mer spectra as QC
 
