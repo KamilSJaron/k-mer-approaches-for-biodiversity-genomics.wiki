@@ -79,15 +79,23 @@ There are a bunch of programs to fit genome parameters from k-mer spectra. Withi
 
 GenomeScope fits a bunch of negative binomials with a fixed distance to the k-mer spectra. Then assuming the whole genome has the same ploidy and the heterozygosity is distributed uniformally across the genome. There is an error term, but it's covering the sequencing errors, it can't recognize contaminations. The easiest way to learn about GenomeScope is to fit a few dozens of spectra and get a feeling for it.
 
-Before doing that, I recommend starting an interactive bash session on the cluster, so you don't have to submit each model as a separted job (something like `srun --ntasks=1 --mem-per-cpu=5G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i`, see [bash tutorial for details](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster)).
-
-The basic excution of the command line interfact of genomescope is
-
+Before doing that, you should start an interactive bash session on the cluster
+```
+srun --ntasks=1 --mem-per-cpu=5G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+```  
+See [bash tutorial for more details](https://github.com/KamilSJaron/oh-know/wiki/Bash-refresher#2-working-on-the-cluster)).  
+Then load the conda environment:
+```
+module purge
+module load Miniconda3/4.9.2
+conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
+```
+The basic execution of the command line using genomescope is
 ```
 genomescope.R -p <ploidy> -i <hist> -o <output_directory> -n <name_prefix>
 ```
 
-try to run the model on the ecoli / lambda phage histograms you generated. What do you think about the error rates of indivudal libraries? Do the estimated genome sizes make sense? If no, why you think it might be the case?
+Try to run the model on the ecoli / lambda phage histograms you generated. What do you think about the error rates of indivudal libraries? Do the estimated genome sizes make sense? If no, why you think it might be the case?
 
 ## 3. Fitting more GenomeScope models
 
