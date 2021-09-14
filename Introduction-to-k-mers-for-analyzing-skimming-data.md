@@ -318,26 +318,51 @@ cp -r /cluster/projects/nn9458k/oh_know/teachers/smirarab/skims/ .
 mkdir skims skims/nonhybrids skims/nonhybrids-query/
 ls nonhybrids*/*fna|xargs -n1 -I@ /cluster/projects/nn9458k/oh_know/teachers/bin/art_bin_MountRainier/art_illumina  -i @  -l 100 -f 2 -o skims/@
 cd skims
+ls */
 ~~~
 
 ## Repeat analyses using genome skims
+Reference set
 ~~~bash
 # Build library of skims
 skmer reference -t nonhybrids/
 
+ls library
+cat library/Saccharomyces_paradoxus.fna/Saccharomyces_paradoxus.fna.dat
+
+grep "" library/*/*.fna.dat
+~~~
+
+Compare with query:
+~~~bash
 # Compute distance of query to backbone sequence
-skmer query -t nonhybrids-query/Saccharomyces_cerevisiae.fna.fq library/ 
+skmer query -t nonhybrids-query/Saccharomyces_cerevisiae.fna.fq -a library/ 
 sed -i -e "s/.fna//g" dist-saccharomyces_cerevisiae.fna.txt # Remove extra .fna from species names.
 # Convert file format
 convert_to_tsv.sh dist-saccharomyces_cerevisiae.fna.txt > dist-saccharomyces_cerevisiae.tsv
+cat dist-saccharomyces_cerevisiae.tsv
+~~~
 
+Let us compare assembly-based and assembly-free results
+~~~bash
+### Start with genome lengths
+paste <(grep genome_length library/*/*.dat ) <(grep genome_length ../library/*/*dat)
+
+### And move on to distances
+paste dist-saccharomyces_cerevisiae.fna.txt ../dist-saccharomyces_cerevisiae.txt
+~~~
+
+OK, we can now move on to phylogenetic placement 
+~~~
 # Run APPLES
 run_apples.py -t ../backbone-fastme.tre -d dist-saccharomyces_cerevisiae.tsv -o cerevisiae.jplace
 
 # Turn output to newick
 guppy tog cerevisiae.jplace
+nw_display cerevisiae.tog.tre
 
 # Compare to the genome-based run
+nw_display ../cerevisiae.tog.tre
 
 cd ..
 ~~~
