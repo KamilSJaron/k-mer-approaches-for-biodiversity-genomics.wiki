@@ -92,16 +92,6 @@ Can you tell which k-mers are which? What do you think, do tse-tse flies have Y 
 
 _pause for the disucssion_: Let's together fill sex of the samples in the following table: `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv`.
 
-**rescue**
-
-If you get lost, you can run the script
-
-```
-sbatch TODO <part_to_sample_1> <part_to_sample_2> <output_pattern>
-```
-
-which will generate both 1d k-mer spectra and 2d k-mer spectra as well as the dump.
-
 ## 2. Extracting k-mers matching certain criteria
 
 Now, that we know how to make the 2d k-mer plot, let's find chromosome-specific k-mers. As no one has actually seen the tse-tse data, we can't write here what threshold we should use, that's something we will need to discuss together dependent on the results of the previous section.
