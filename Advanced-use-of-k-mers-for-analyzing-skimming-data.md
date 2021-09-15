@@ -66,6 +66,12 @@ mkdir mix-query
 cp genomes/Saccharomyces_pastorianus/GCA_001515485.2_Saccharomyces_pastorianus_Weihenstephan_34_70_chromosomes_assembly_1.0_genomic.fna mix-query/Saccharomyces_pastorianus.fna
 ~~~
 
+These are the real constituents of *Saccharomyces pastorianus*.
+
+~~~bash
+cat genomes/Saccharomyces_pastorianus/things.txt
+~~~
+
 Start by computing distances from the mixed query to the references. 
 
 ~~~bash
@@ -110,7 +116,6 @@ run_misa.py -d dist-saccharomyces_pastorianus.tsv -t full.tre -o mixed-output-pr
 
 # Check the output versus correct mixture:
 guppy tog mixed-output-present.jplace
-cat genomes/Saccharomyces_pastorianus/things.txt
 nw_display full.tre
 nw_display mixed-output-present.tog.tre
 ~~~
@@ -138,6 +143,15 @@ You will see the following beautiful result. As you can see, MISA correctly iden
 ![](https://github.com/smirarab/tutorials/raw/master/pastorianus.png)
 * Top: the full reference tree before removing Saccharomyces cerevisiae. The Two blue branches are known constituents of *Saccharomyces pastorianus*. 
 * Bottom: Results of placement of *Saccharomyces pastorianus* on the tree after removing Saccharomyces cerevisiae. 
+
+## Placement of mixed samples with both constituents missing
+
+~~~bash
+nw_prune backbone-fastme.tre Saccharomyces_eubayanus > backbone-noconst.tre
+run_misa.py -d dist-saccharomyces_pastorianus.tsv -t backbone-noconst.tre -o mixed-output-noconst.jplace
+guppy tog mixed-output-noconst.jplace
+nw_display mixed-output-noconst.tog.tre
+~~~
 
 # 2. Repeat Spectra and better coverage estimates
 
