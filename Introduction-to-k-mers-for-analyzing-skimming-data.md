@@ -1,4 +1,4 @@
-This tutorial walks you through the use of Skmer for computing distances between genome skims, APPLES for phylogenetic placement, and MISA for the phylogenetic placement of mixed samples (of two species).
+This tutorial walks you through the use of Skmer for computing distances between genome skims, FastME for phylogeny reconstruction using Skmer distances, and APPLES for phylogenetic placement.
 
 **Recording** : A live recording of this tutorial from a different offering at  *Bioinformatics Boot Camp for Ecology and Evolution* is available here: https://www.youtube.com/watch?v=gy0HlCjl50w
 
@@ -8,8 +8,6 @@ Main tools:
 
 * [Skmer](https://github.com/shahab-sarmashghi/Skmer)
 * [APPLES](https://github.com/balabanmetin/apples)
-* [MISA](https://github.com/balabanmetin/misa)
-
 
 Other tools we will use:
 
@@ -23,10 +21,7 @@ Other tools we will use:
 ## Papers:
 * S. Sarmashghi, K. Bohmann, M. T. P Gilbert, V. Bafna, and S. Mirarab. “**Skmer**: Assembly-Free and Alignment-Free Sample Identification Using Genome Skims.” Genome Biology Vol. 20, no. 1 (2019): pp. 34. doi:10.1186/s13059-019-1632-4.
 * M. Balaban, S. Sarmashghi, and S. Mirarab. “**APPLES**: Scalable Distance-Based Phylogenetic Placement with or without Alignments.” Edited by David Posada. Systematic Biology Vol. 69, no. 3 (2020): pp. 566–78. doi:10.1093/sysbio/syz063.
-* M. Balaban, and S. Mirarab. “Phylogenetic Double Placement of Mixed Samples.” Bioinformatics Vol. 36, no. Supplement_1 (2020): pp. i335–43. doi:10.1093/bioinformatics/btaa489.
 * K. Bohmann, S. Mirarab, V. Bafna, and M. T. P. Gilbert. “Beyond DNA Barcoding: The Unrealized Potential of Genome Skim Data in Sample Identification.” Molecular Ecology, (2020), pp. mec.15507. doi:10.1111/mec.15507.
-* E. Rachtman, M. Balaban, V. Bafna, and S. Mirarab. “The Impact of Contaminants on the Accuracy of Genome Skimming and the Effectiveness of Exclusion Read Filters.” Molecular Ecology Resources Vol. 20, no. 3 (2020): pp. 1755-0998.13135. doi:10.1111/1755-0998.13135.
-* Rachtman, E., Bafna, V., & Mirarab, S. (2021). **CONSULT**: accurate contamination removal using locality-sensitive hashing. NAR Genomics and Bioinformatics, 3(3), 10.1101/2021.03.18.436035. doi:10.1093/nargab/lqab071
 
 
 # Installations
@@ -254,7 +249,7 @@ nw_display backbone-fastme.tre
 echo "((((Saccharomyces_paradoxus,(Saccharomyces_jurei,Saccharomyces_mikatae)),Saccharomyces_kudriavzevii),Saccharomyces_arboricola),(Saccharomyces_eubayanus,Saccharomyces_uvarum));" > backbone.tre
 
 # Recompute branch lengths:
-fastme  -i ref-dist-mat.phy  -o backbone-fastme-2.tre -u backbone-fastme.tre
+fastme  -i ref-dist-mat.phy  -o backbone.tre -u backbone-fastme.tre
 nw_display backbone-fastme-2.tre
 ~~~
 
