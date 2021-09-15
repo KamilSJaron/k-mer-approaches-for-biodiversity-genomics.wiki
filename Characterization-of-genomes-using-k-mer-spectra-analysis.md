@@ -128,11 +128,15 @@ kat comp -t 8 -o "$OUTPUT_PREFIX" \
 exit
 ```
 
+We have a copy of this script in /cluster/projects/nn9458k/oh_know/teachers/kamil/data/kat_two_read_files.sh, so you can copy that one into your home directory :)
+
 And then submit the job with:
 
 ```
-sbatch kat_two_read_files.sh /YOUR/PATH/TO/tse-tse/Glossina_12_R1.fastq.gz /YOUR/PATH/TO/tse-tse/Glossina_12_R2.fastq.gz \
-/YOUR/PATH/TO/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz kat/ref_vs_12
+sbatch kat_two_read_files.sh /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_12_R1.fastq.gz \
+/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_12_R2.fastq.gz \
+/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz 
+kat/tse-tse-ref_vs_12
 ```
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
