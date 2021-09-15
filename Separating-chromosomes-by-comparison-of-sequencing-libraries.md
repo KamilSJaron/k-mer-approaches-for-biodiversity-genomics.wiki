@@ -35,12 +35,12 @@ group sample1        sample2
 3.    Glossina_14   Glossina_13
 4.    Glossina_15   Glossina_12
 5.    Glossina_16   Glossina_18
-8.    Glossina_17   Glossina_19
+6.    Glossina_17   Glossina_19
 7.    Glossina_18   Glossina_17
-6.    Glossina_19   Glossina_16
+8.    Glossina_19   Glossina_16
 ```
 
-First, every library should be subjected to k-mer spectra analysis - it's a very efficient way how to keep sane (more in TODO LINK). In this case we would also like to find out what are sexes of the samples sequenced, which is often apparent from the k-mer spectra as seen on the following example.
+First, every library should be subjected to k-mer spectra analysis - it's a very efficient way how to keep sane. In this case we would also like to find out what are sexes of the samples sequenced, which is often apparent from the k-mer spectra as seen on the following example.
 
 ![springtail_kmer_spectra](https://user-images.githubusercontent.com/8181573/132956804-1bd3dabe-2c0c-4511-b164-18d86a117ad6.png)
 
@@ -48,9 +48,15 @@ Here we are looking at the k-mer spectra of male and female globular springtail.
 
 Note that the genome size and heterozygsity estimates are erased in the male model because they are completelly meanlinless as the basic assumpation of the same ploidy of all chromosomes is violated.
 
-**plotting 1d k-mer spectra**
+### plotting 1d k-mer spectra
 
-For `sample1` assigned to your group create k-mer spectra and a k-mer dump (will be needed later). You [already know how to build a KMC database and extract the histogram](https://github.com/KamilSJaron/oh-know/wiki/Introduction-to-K-mer-spectra-analysis#1-generating-k-mer-spectra), you can extract the alphabetically sorted k-mer dump from the same database. You need to specify the coverage range by speficuing `-ci` and `-cm` parameters that denote are minimal and maximal coverages of k-mers extracted in the dump. Without seing the data, I would suggest to use `-ci5` (mostly error k-mers) and `-cm300` (we care mostly about monoploid or diploid k-mers anyway). Finally, to get alphabetically sorted dump, you need to specify parameter `-s`.
+**exercise**
+
+1. For `sample1` assigned to your group create k-mer spectra and a k-mer dump (will be needed later). You already know how to build a KMC database and extract the histogram, but if not, [here is reminder](https://github.com/KamilSJaron/oh-know/wiki/Introduction-to-K-mer-spectra-analysis#solution).
+
+2. Extract alphabetically sorted k-mer dump from the database from a "reasonable coverage" range.
+
+You can extract the dump from the same database as the histogram. You need to specify the coverage range (`-ci` and `-cm` parameters). Without seing the data, I would suggest to use `-ci5` (mostly error k-mers) and `-cm300` (we care mostly about monoploid or diploid k-mers anyway). Finally, to get the dump alphabetically sorted, you need to specify parameter `-s`.
 
 ```
 kmc_tools transform <kmcdb> -ci<min_cov> -cx<max_cov> dump -s <output_name.dump>
@@ -60,9 +66,43 @@ What do you think by looking at the kmer spectra, do you have a male or female? 
 
 Save the coreesponding dump to `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/dumps/Glossina_<sample>.dump`, where `<sample>` will be the corresponding sample number.
 
-**2d k-mer spectra**
+**solution**
+
+For `Glossina_12`
+
+```bash
+cd $USERWORK
+
+# create new working dir and some directories to keep it a bit tidy
+mkdir -p tse-tse/reads tse-tse/scripts tse-tse/kmer_db tse-tse/genomescope
+cd tse-tse/
+
+
+# copy (again) the scripts, and symlink your input files
+cp /cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/*sh scripts
+ln -s /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_12_R[1,2].fastq.gz reads
+
+# build kmer database (this will take a longer moment for this sized dataset)
+ls reads/Glossina_12_R[1,2].fastq.gz > reads/read_files
+sbatch ./scripts/build_KMC_db.sh reads/read_files kmer_db/Glossina_12
+
+# extract k-mer dump (we will need it later on). This step will take a moment, but next two steps (plotting 1d and 2d spectra) do not depend on it, so you can carry on
+sbatch ./scripts/create_kmer_dump_kmc.sh kmer_db/Glossina_12 5 300 kmer_db/Glossina_12_k21_L5_U300.dump
+
+# get histogram
+sbatch ./scripts/get_histogram.sh kmer_db/Glossina_12 genomescope/Glossina_12_k21.hist
+
+# fit genomescope model (default diploid will do for getting an idea)
+sbatch ./scripts/fit_genomescope.sh genomescope/Glossina_12_k21.hist genomescope Glossina_12 2
+```
+
+### plotting 2d k-mer spectra
 
 2d k-mer spectra is in principle the same thing as k-mer spectra. But instead of counting the k-mer coverage of a k-mer in one reads set, we calculate it in both sets of sequencing reads. Then the plot won't be a histogram, but a 2d density plot, where two axis are coverages in respective libraries and the intensity of colour indicate the frequency of k-mers for every combination of coverages.
+
+**exercise**
+
+3. plot 2d k-mer spectra of your Glossina samples (each group has two assigned, see table at the top)
 
 This plot can be made using [KAT](https://github.com/TGAC/KAT), which is a very handy tool for manipulating k-mers and we will use it several times over this workshop. To use KAT, you need to load module `module add KAT/2.4.2-foss-2019a-Python-3.7.2`. KAT has many functionalities, but comparing of two libraries done by `comp` module.
 
