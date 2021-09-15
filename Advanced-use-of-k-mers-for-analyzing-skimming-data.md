@@ -1,11 +1,66 @@
+#Intro
+
+This tutorial walks you through the use of RESPECT for computing k-mer spectra and repeat structure,  MISA for the phylogenetic placement of mixed samples (of two species).
+
+
+## Tools:
+
+Main tools:
+
+* [MISA](https://github.com/balabanmetin/misa)
+* [RESPECT](https://github.com/shahab-sarmashghi/RESPECT.git)
+
+
+Other tools we will use:
+
+* [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
+* [FastME](http://www.atgc-montpellier.fr/fastme/binaries.php)
+* [FastTree-II](http://www.microbesonline.org/fasttree)
+* [guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html)
+* [Newick utilities](https://github.com/tjunier/newick_utils/wiki)
+
+
+## Papers:
+* MISA:
+    * M. Balaban, and S. Mirarab. “Phylogenetic Double Placement of Mixed Samples.” Bioinformatics Vol. 36, no. Supplement_1 (2020): pp. i335–43. doi:10.1093/bioinformatics/btaa489.
+* Contamination
+    * E. Rachtman, M. Balaban, V. Bafna, and S. Mirarab. “The Impact of Contaminants on the Accuracy of Genome Skimming and the Effectiveness of Exclusion Read Filters.” Molecular Ecology Resources Vol. 20, no. 3 (2020): pp. 1755-0998.13135. doi:10.1111/1755-0998.13135.
+    * Rachtman, E., Bafna, V., & Mirarab, S. (2021). **CONSULT**: accurate contamination removal using locality-sensitive hashing. NAR Genomics and Bioinformatics, 3(3), 10.1101/2021.03.18.436035. doi:10.1093/nargab/lqab071
+
+
+
+## Compute node, 
+
+Before you start, create an interactive session on a node. 
+~~~bash
+## Make an interactive session
+srun --ntasks=1 --mem-per-cpu=30G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+~~~
 
 # 1. Using MISA for mixed genome skim analyses 
 
-**Installation:** We installed MISA in day one. Please refer back to those instructions. 
 
+### Installation 
+
+We installed MISA on day one. Please refer back to [those instructions](Introduction-to-k-mers-for-analyzing-skimming-data). We will simply re-activate our installed tools. 
+
+~~~bash
+## Activate Conda
+conda activate /cluster/projects/nn9458k/oh_know/.conda/skmer
+
+## Load modules
+
+### Load FastME
+module load FastME/2.1.6.2-GCC-10.2.0
+
+export PATH=$PATH:/cluster/projects/nn9458k/oh_know/teachers//bin
+~~~
+
+## Placement of mixed samples
 We will now place a mixed individual (a known hybrid called *Saccharomyces pastorianus*) onto the tree using a double-placement tool called MISA. 
 
 ~~~bash
+cd $USERWORK
 cd skmer-tutorial
 mkdir mix-query
 cp genomes/Saccharomyces_pastorianus/GCA_001515485.2_Saccharomyces_pastorianus_Weihenstephan_34_70_chromosomes_assembly_1.0_genomic.fna mix-query/Saccharomyces_pastorianus.fna
