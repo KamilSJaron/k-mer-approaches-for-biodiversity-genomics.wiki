@@ -42,7 +42,7 @@ On the saga.sigma2.no cluster, the tools are already installed.
 To activate, run:
 
 ~~~bash
-## Make an interactive session (JC)
+## Make an interactive session
 srun --ntasks=1 --mem-per-cpu=30G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
 
 ## Activate Conda
@@ -152,7 +152,7 @@ conda install -c bioconda/label/cf201901 newick_utils
 * We have pre-downloaded the datasets on the cluster. Just make a link:
 
 ~~~ bash
-### Move to userwork (JC)
+### Move to userwork
 cd $USERWORK
 
 ### make a directory
