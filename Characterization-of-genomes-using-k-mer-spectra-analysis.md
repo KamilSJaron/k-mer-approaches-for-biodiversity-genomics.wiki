@@ -87,7 +87,7 @@ The whole command is something like this:
 kat comp -t <n of threads> -o <output directory, e.g. tse-tse_reads_vs_assembly> <input1-readfile> <input2-genomeassembly>
 ```
 
-You could run it in an inteactive node, by typing first `srun --ntasks=8 --mem-per-cpu=12G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i`
+You could run it in an inteactive node, by typing first `srun --ntasks=8 --mem-per-cpu=24G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i`
 
 And then running it like this (using, for example, one of the read files):
 ```
