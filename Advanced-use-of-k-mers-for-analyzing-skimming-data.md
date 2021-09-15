@@ -252,12 +252,20 @@ Instruction for CONSULT (you can go straight to query):
 #### Installation
 
 CONSULT is available under `/cluster/projects/nn9458k/oh_know/teachers/bin/consult_search`.
+
 To install and compile search command on your machine:
 ~~~bash
 git clone https://github.com/noraracht/CONSULT.git
 cd CONSULT/
 g++ main_search.cpp -std=c++11 -fopenmp -O3 -o main_search
 ~~~
+
+But CONSULT requires >120GB of memory. You will have to stop your current interactive session and start a new one:
+
+~~~bash
+srun --ntasks=3 --mem-per-cpu=140G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+~~~
+
 
 #### Query
 To query sequence reads against reference database we ran
