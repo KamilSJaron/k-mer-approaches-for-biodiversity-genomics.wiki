@@ -100,7 +100,7 @@ This may take a while (~30', or you could ask for more resources when running sr
 
 To run it on a script with both your R1 and R2 reads, you can use something like:
 
-'''
+```
 #!/bin/bash
 
 #SBATCH --job-name=KATcomp
@@ -126,14 +126,14 @@ kat comp -t 8 -o "$OUTPUT_PREFIX" \
 "$R1 $R2" "$FILE_WITH_ASSEMBLY"
 
 exit
-'''
+```
 
 And then submit the job with:
 
-'''
+```
 sbatch kat_two_read_files.sh /YOUR/PATH/TO/tse-tse/Glossina_12_R1.fastq.gz /YOUR/PATH/TO/tse-tse/Glossina_12_R2.fastq.gz \
 /YOUR/PATH/TO/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz kat/ref_vs_12
-'''
+```
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
 
