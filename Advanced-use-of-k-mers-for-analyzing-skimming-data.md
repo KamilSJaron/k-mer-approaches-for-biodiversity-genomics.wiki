@@ -83,6 +83,8 @@ guppy tog pastorianus-single.jplace
 nw_display pastorianus-single.tog.tre
 ~~~
 
+Now, let's try the double-placement. This will take a minute. 
+
 ~~~bash
 # Run MISA for phylogenetic double placemet
 run_misa.py -d dist-saccharomyces_pastorianus.tsv -t backbone-fastme.tre -o mixed-output.jplace
@@ -93,10 +95,9 @@ guppy tog mixed-output.jplace
 cat genomes/Saccharomyces_pastorianus/things.txt
 nw_display mixed-output.tog.tre
 cd ..
-cd ..
 ~~~
 
-You will see the following beautiful result. 
+You will see the following beautiful result. As you can see, MISA correctly identified the two parent species of *Saccharomyces pastorianus*.
 
 ![](https://github.com/smirarab/tutorials/raw/master/pastorianus.png)
 * Top: the full reference tree before removing Saccharomyces cerevisiae. The Two blue branches are known constituents of *Saccharomyces pastorianus*. 
