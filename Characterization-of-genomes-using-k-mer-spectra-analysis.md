@@ -91,10 +91,12 @@ You could run it in an inteactive node, by typing first `srun --ntasks=8 --mem-p
 
 And then running it like this (using, for example, one of the read files):
 ```
-kat comp -t 8 -o tse-tse_reads_vs_assembly '/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_14_R1.fastq.gz' /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz
+kat comp -t 8 -o tse-tse_reads_vs_assembly \
+/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_14_R1.fastq.gz \
+/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ncbi-genomes-2021-09-12 \ /GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz
 ```
 
-This may take a while and because we wanted to make it a quick job, we also only selected one of the smallest read files, and therefore the coverage of our histograms is not very high. But now you know how to run in on your/other datasets!
+This may take a while and because we wanted to make it a quick job, we also only selected one of the smallest read files (Glossina_14_R1.fastq.gz), and therefore the coverage of our histograms is not very high. But now you know how to run in on your/other datasets!
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
 
