@@ -1,4 +1,4 @@
-#Intro
+# Intro
 
 This tutorial walks you through the use of RESPECT for computing k-mer spectra and repeat structure,  MISA for the phylogenetic placement of mixed samples (of two species).
 
@@ -64,12 +64,26 @@ cd $USERWORK
 cd skmer-tutorial
 mkdir mix-query
 cp genomes/Saccharomyces_pastorianus/GCA_001515485.2_Saccharomyces_pastorianus_Weihenstephan_34_70_chromosomes_assembly_1.0_genomic.fna mix-query/Saccharomyces_pastorianus.fna
+~~~
 
+Start by computing distances from the mixed query to the references. 
+
+~~~bash
 # Run Skmer
 skmer query -t mix-query/Saccharomyces_pastorianus.fna library/
 # Convert output to .tsv file
 convert_to_tsv.sh dist-saccharomyces_pastorianus.txt > dist-saccharomyces_pastorianus.tsv
+~~~
 
+Now, place the sample onto the tree, ignoring that it is a mixture. 
+
+~~~bash
+run_apples.py -t backbone-fastme.tre -d dist-saccharomyces_pastorianus.txt -o pastorianus-single.jplace
+guppy tog pastorianus-single.jplace
+nw_display pastorianus-single.tog.tre
+~~~
+
+~~~bash
 # Run MISA for phylogenetic double placemet
 run_misa.py -d dist-saccharomyces_pastorianus.tsv -t backbone-fastme.tre -o mixed-output.jplace
 
