@@ -96,7 +96,44 @@ kat comp -t 8 -o tse-tse_reads_vs_assembly \
 /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz
 ```
 
-This may take a while (~30', or you could ask for more resources when running srun) and because we wanted to make it a quick job, we also only selected one of the smallest read files (Glossina_14_R1.fastq.gz), and therefore the coverage of our histograms is not very high. But now you know how to run in on your/other datasets!
+This may take a while (~30', or you could ask for more resources when running srun) and because we wanted to make it a quick job, we also only selected one of the smallest read files (Glossina_14_R1.fastq.gz), and therefore the coverage of the histograms is not very high. But now you know how to run in on your/other datasets!
+
+To run it on a script with both your R1 and R2 reads, you can use something like:
+
+'''
+#!/bin/bash
+
+#SBATCH --job-name=KATcomp
+#SBATCH --account=NN9458K
+#SBATCH --time=00-04:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem-per-cpu=12G
+
+#to call the read files
+R1=$1
+R2=$2
+# to call the assembly file
+FILE_WITH_ASSEMBLY=$3
+# the prefix for the output
+OUTPUT_PREFIX=$4
+
+#setting up our environment
+module purge
+module add KAT/2.4.2-foss-2019a-Python-3.7.2 
+
+#running KAT comp
+kat comp -t 8 -o "$OUTPUT_PREFIX" \
+"$R1 $R2" "$FILE_WITH_ASSEMBLY"
+
+exit
+'''
+
+And then submit the job with:
+
+'''
+sbatch kat_two_read_files.sh /YOUR/PATH/TO/tse-tse/Glossina_12_R1.fastq.gz /YOUR/PATH/TO/tse-tse/Glossina_12_R2.fastq.gz \
+/YOUR/PATH/TO/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz kat/ref_vs_12
+'''
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
 
