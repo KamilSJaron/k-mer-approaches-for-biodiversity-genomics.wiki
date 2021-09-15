@@ -155,6 +155,9 @@ nw_display mixed-output-noconst.tog.tre
 
 # 2. Repeat Spectra and better coverage estimates
 
+We will now use [RESPECT](https://github.com/shahab-sarmashghi/RESPECT.git) to compute the repeat structure of the genomes. 
+
+
 ## Installation
 ~~~bash
 module load Jellyfish/2.3.0-GCC-9.3.0
@@ -173,10 +176,15 @@ cd ..
 
 ## Running RESPECT
 
+## Make sure you are under the `skmer-tutorial` directory.
+
 Prepare input
+
 ~~~bash 
 mkdir respect 
+cd respect
 mkdir inputs
+cd inputs
 ## link to both skims and genomes here
 ln -s ../../skims/nonhybrids/Saccharomyces_*fq ../../skmer-tutorial/nonhybrids/*fna .
 cd ..
