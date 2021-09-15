@@ -56,8 +56,8 @@ module load FastME/2.1.6.2-GCC-10.2.0
 export PATH=$PATH:/cluster/projects/nn9458k/oh_know/teachers//bin
 ~~~
 
-## Placement of mixed samples
-We will now place a mixed individual (a known hybrid called *Saccharomyces pastorianus*) onto the tree using a double-placement tool called MISA. 
+## Prepare the query and distances. 
+We will now place the mixed individual (a known hybrid called *Saccharomyces pastorianus*) onto the tree using a double-placement tool MISA. 
 
 ~~~bash
 cd $USERWORK
@@ -75,6 +75,10 @@ skmer query -t mix-query/Saccharomyces_pastorianus.fna library/
 convert_to_tsv.sh dist-saccharomyces_pastorianus.txt > dist-saccharomyces_pastorianus.tsv
 ~~~
 
+
+## Ignoring mixtures:
+
+
 Now, place the sample onto the tree, ignoring that it is a mixture. 
 
 ~~~bash
@@ -83,9 +87,41 @@ guppy tog pastorianus-single.jplace
 nw_display pastorianus-single.tog.tre
 ~~~
 
-Now, let's try the double-placement. This will take a minute. 
+
+
+## Placement of mixed samples with both constituents present
+
+Recall that yesterday, we used `-a` to add Saccharomyces cerevisiae to the reference set. 
+Let us first infer a backbone tree that includes Saccharomyces cerevisiae. 
 
 ~~~bash
+# Update the distance matrix to include the added species Saccharomyces cerevisiae
+skmer distance -t library/
+
+# Build the full tree with included
+tsv_to_phymat.sh ref-dist-mat.txt  ref-dist-mat-full.phy
+fastme -i ref-dist-mat-full.phy -o full.tre
+~~~
+
+~~~bash
+# Run MISA for phylogenetic double placemet
+run_misa.py -d dist-saccharomyces_pastorianus.tsv -t full.tre -o mixed-output-present.jplace
+
+
+# Check the output versus correct mixture:
+guppy tog mixed-output-present.jplace
+cat genomes/Saccharomyces_pastorianus/things.txt
+nw_display full.tre
+nw_display mixed-output-present.tog.tre
+~~~
+
+## Placement of mixed samples with one constituent missing
+
+Now, let's try the double-placement when one of the constituents is missing from the backbone. 
+
+~~~bash
+nw_display backbone-fastme.tre
+
 # Run MISA for phylogenetic double placemet
 run_misa.py -d dist-saccharomyces_pastorianus.tsv -t backbone-fastme.tre -o mixed-output.jplace
 
@@ -93,8 +129,8 @@ run_misa.py -d dist-saccharomyces_pastorianus.tsv -t backbone-fastme.tre -o mixe
 # Check the output versus correct mixture:
 guppy tog mixed-output.jplace
 cat genomes/Saccharomyces_pastorianus/things.txt
+nw_display backbone-fastme.tre
 nw_display mixed-output.tog.tre
-cd ..
 ~~~
 
 You will see the following beautiful result. As you can see, MISA correctly identified the two parent species of *Saccharomyces pastorianus*.
