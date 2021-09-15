@@ -51,7 +51,7 @@ genomescope.R -i data_for_genomescope/crayfish/P_virginalis_trimmed_turnicated_S
 # very high heteoryzogosity and VERY small genomes size, it is very likely that 1n peak has a low lower coverage
 
 # let's set a prior on the coverage to one third of previous fit 16x (quite often the real 1ns are 1/2 for diploid / tetraploid species and 1/3 for triploid species)
-genomescope.R -i data_for_genomescope/crayfish/P_virginalis_trimmed_turnicated_SRR5115143,SRR5115144,SRR5115145,SRR5115146,SRR5115147,SRR5115148_k17.hist -p 3 -k 2- -l 17 -o 01_crayfish/ -n P_virginalis_trimmed_turnicated_l20
+genomescope.R -i data_for_genomescope/crayfish/P_virginalis_trimmed_turnicated_SRR5115143,SRR5115144,SRR5115145,SRR5115146,SRR5115147,SRR5115148_k17.hist -p 3 -k 17 -l 17 -o 01_crayfish/ -n P_virginalis_trimmed_turnicated_l20
 # the genome size is still just 2.2G, which is a LOT less than what we would expect, let's see how counting all the kmers will help
 
 # this the same model, but fit to a histogram that contains 200000 more rows with high all the supererepetitive kmers (coverage >10000x)
