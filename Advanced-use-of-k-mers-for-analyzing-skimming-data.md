@@ -176,9 +176,10 @@ cd ..
 
 ## Running RESPECT
 
-## Make sure you are under the `skmer-tutorial` directory.
+### Prepare input
 
-Prepare input
+Make sure you are under the `skmer-tutorial` directory.
+
 
 ~~~bash 
 mkdir respect 
@@ -193,8 +194,14 @@ cd ..
 Now run the method:
 
 ~~~bash
+### There is some ugliness having to do with licenses gurobi. We cannot just run respect. I will discuss during the tutorial. 
+### /cluster/projects/nn9458k/oh
+_know/teachers/smirarab/respect/gurobi912/linux64/bin/grbgetkey
+### export GRB_LICENSE_FILE=`pwd`/gurobi.lic
 respect -d inputs/ -N 100
 ~~~
+
+This will take a minute or two. 
 
 Look at the summary of results and note the high level of accuracy comparing to genomes
 
@@ -218,7 +225,7 @@ There are two ways to remove contamination:
     * We typically use one of two tools: 
         * [CONSULT](https://github.com/noraracht/CONSULT)
         * [Kraken-II](https://github.com/DerrickWood/kraken2/wiki/Manual)
-    * Both are computationally intensive; so we will skip demo. 
+    * Both are computationally intensive.
 
 ## Exclusion filters
 We have bacterial/archaeal libraries available for both CONSULT and Kraken. 
@@ -256,7 +263,7 @@ g++ main_search.cpp -std=c++11 -fopenmp -O3 -o main_search
 To query sequence reads against reference database we ran
 
 ~~~bash
-./main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
+main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
 ~~~
 
 Here,  arguments are:
