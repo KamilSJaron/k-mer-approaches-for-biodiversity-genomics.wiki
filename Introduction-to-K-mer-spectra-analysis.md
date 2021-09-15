@@ -41,7 +41,8 @@ remember to write this in scripts for the cluster too.
 
 
 ***
-SOLUTION:  
+
+### Solution
 
 Here is an example using `build_KMC_db.sh` script we prepared for you:
 
