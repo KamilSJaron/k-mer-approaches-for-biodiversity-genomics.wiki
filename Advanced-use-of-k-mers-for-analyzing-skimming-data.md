@@ -250,10 +250,11 @@ cd CONSULT/
 g++ main_search.cpp -std=c++11 -fopenmp -O3 -o consult_search
 ~~~
 
-But CONSULT requires >120GB of memory. We will need to stop our interactive session and start a new one. 
+But CONSULT requires ~120GB of memory. 
+We will need to stop our interactive session and start a new one. 
 
 ~~~bash
-srun --ntasks=2 --mem-per-cpu=124G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+srun --ntasks=8 --mem-per-cpu=16G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
 ~~~
 
 #### Query
