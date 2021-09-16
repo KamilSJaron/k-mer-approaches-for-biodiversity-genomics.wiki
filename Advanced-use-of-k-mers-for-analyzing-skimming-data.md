@@ -265,19 +265,48 @@ cd CONSULT/
 g++ main_search.cpp -std=c++11 -fopenmp -O3 -o consult_search
 ~~~
 
-But CONSULT requires >120GB of memory. 
+But CONSULT requires >120GB of memory. We will need to stop our interactive session and start a new one. 
 
+~~~bash
+srun --ntasks=2 --mem-per-cpu=124G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+~~~
 
 #### Query
 To query sequence reads against reference database we ran
 
 ~~~bash
-main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
+mkdir consult
+cd consult/
+
+# Let's use as query a bunch of Drosophila genome skims (already on cluster) 
+ln -s /cluster/projects/nn9458k/oh_know/teachers/smirarab/Drosophila/ .
+
+# I have already copied the reference dataset; let's link to it
+ln -s /cluster/projects/nn9458k/oh_know/teachers/smirarab/all_nbrhood_kmers_k32_p3l2clmn7_K15-map2-171_gtdb/ .
+
+consult_search -i all_nbrhood_kmers_k32_p3l2clmn7_K15-map2-171_gtdb -c 1 -t 2 -q Drosophila/ 2>&1 |tee consult.log &
 ~~~
 
-Here, the arguments are:
+This runs for 5-10 minutes. While it runs, we can monitor it a bit:
 
+~~~bash
+top -u smirarab
+tail -f consult.log
+~~~
+
+After it finishes, now inspect the results. 
+
+~~~bash
+less consult.log
+
+wc -l ucseq_* Drosophila/*
+~~~
+
+Here are the arguments to CONSULT:
   * `-i` - the name of the reference database
   * `-c` - the lowest number of k-mers required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
   * `-t` - number of threads
-  * `-q` - the name of the folder where queries are located
+  * `-q` - the name of the **folder** where queries are located
+
+* CONSULT is a bit less of a professional-looking tool at the moment. 
+* We will improve it. 
