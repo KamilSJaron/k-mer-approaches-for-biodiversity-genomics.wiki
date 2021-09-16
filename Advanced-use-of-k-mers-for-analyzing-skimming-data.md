@@ -73,6 +73,18 @@ These are the real constituents of *Saccharomyces pastorianus*.
 cat genomes/Saccharomyces_pastorianus/things.txt
 ~~~
 
+Recall that yesterday, we used `-a` to add Saccharomyces cerevisiae to the reference set. 
+Let us first infer a backbone tree that includes Saccharomyces cerevisiae. 
+
+~~~bash
+# Update the distance matrix to include the added species Saccharomyces cerevisiae
+skmer distance -t library/
+
+# Build the full tree with included
+tsv_to_phymat.sh ref-dist-mat.txt  ref-dist-mat-full.phy
+fastme -i ref-dist-mat-full.phy -o full.tre
+~~~
+
 Start by computing distances from the mixed query to the references. 
 
 ~~~bash
@@ -89,7 +101,7 @@ convert_to_tsv.sh dist-saccharomyces_pastorianus.txt > dist-saccharomyces_pastor
 Now, place the sample onto the tree, ignoring that it is a mixture. 
 
 ~~~bash
-run_apples.py -t backbone-fastme.tre -d dist-saccharomyces_pastorianus.txt -o pastorianus-single.jplace
+run_apples.py -t backbone-fastme.tre -d dist-saccharomyces_pastorianus.tsv -o pastorianus-single.jplace
 guppy tog pastorianus-single.jplace
 nw_display pastorianus-single.tog.tre
 ~~~
@@ -98,17 +110,7 @@ nw_display pastorianus-single.tog.tre
 
 ## Placement of mixed samples with both constituents present
 
-Recall that yesterday, we used `-a` to add Saccharomyces cerevisiae to the reference set. 
-Let us first infer a backbone tree that includes Saccharomyces cerevisiae. 
-
-~~~bash
-# Update the distance matrix to include the added species Saccharomyces cerevisiae
-skmer distance -t library/
-
-# Build the full tree with included
-tsv_to_phymat.sh ref-dist-mat.txt  ref-dist-mat-full.phy
-fastme -i ref-dist-mat-full.phy -o full.tre
-~~~
+Let's jump to MISA runs. 
 
 ~~~bash
 # Run MISA for phylogenetic double placemet
@@ -254,7 +256,7 @@ But CONSULT requires ~120GB of memory.
 We will need to stop our interactive session and start a new one. 
 
 ~~~bash
-srun --ntasks=8 --mem-per-cpu=16G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+srun --ntasks=1 --cpus-per-task=8  --mem-per-cpu=16G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
 ~~~
 
 #### Query
