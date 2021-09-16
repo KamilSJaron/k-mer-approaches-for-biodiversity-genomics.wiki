@@ -10,6 +10,9 @@ Main tools:
 * [MISA](https://github.com/balabanmetin/misa)
 * [RESPECT](https://github.com/shahab-sarmashghi/RESPECT.git)
 
+and we touch on 
+
+* [CONSULT](https://github.com/noraracht/CONSULT)
 
 Other tools we will use:
 
@@ -215,12 +218,12 @@ cd ..
 ~~~
 
 
-# 4. Contamination filtering
+# Notes on Contamination Filtering
 
 There are two ways to remove contamination: 
 
 * inclusion filters when you know what you are looking for and you have a reference genome. 
-    * Here, you can use any tool, like blast, bowtie, etc. 
+    * Here, you can use any tool, like BLAST, bowtie, etc. 
 * exclusion filters when you do not know what to exactly look for but you know what you do not want (e.g., bacteria)
     * We typically use one of two tools: 
         * [CONSULT](https://github.com/noraracht/CONSULT)
@@ -257,14 +260,10 @@ To install and compile search command on your machine:
 ~~~bash
 git clone https://github.com/noraracht/CONSULT.git
 cd CONSULT/
-g++ main_search.cpp -std=c++11 -fopenmp -O3 -o main_search
+g++ main_search.cpp -std=c++11 -fopenmp -O3 -o consult_search
 ~~~
 
-But CONSULT requires >120GB of memory. You will have to stop your current interactive session and start a new one:
-
-~~~bash
-srun --ntasks=3 --mem-per-cpu=140G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
-~~~
+But CONSULT requires >120GB of memory. 
 
 
 #### Query
@@ -274,9 +273,9 @@ To query sequence reads against reference database we ran
 main_search -i DB_FOLDER_NAME -c 1 -t 24 -q QUERY_FOLDER_NAME
 ~~~
 
-Here,  arguments are:
+Here, the arguments are:
 
-  * `-i` - name of the reference database
-  * `-c` - the lowest number of k-mers that is required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
+  * `-i` - the name of the reference database
+  * `-c` - the lowest number of k-mers required to mark sequencing read as classified. For instance, if at least one k-mer match is enough to classify a read, "c" should be set to 1. If at least two k-mer matches are required to call read a match, "c" should be set to 2.
   * `-t` - number of threads
-  * `-q` - name of the folder where queries are located
+  * `-q` - the name of the folder where queries are located
