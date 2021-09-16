@@ -88,6 +88,7 @@ sbatch ./scripts/build_KMC_db.sh reads/read_files kmer_db/Glossina_12
 
 # extract k-mer dump (we will need it later on). This step will take a moment, but next two steps (plotting 1d and 2d spectra) do not depend on it, so you can carry on
 sbatch ./scripts/create_kmer_dump_kmc.sh kmer_db/Glossina_12 5 300 kmer_db/Glossina_12_k21_L5_U300.dump
+cp kmer_db/Glossina_12_k21_L5_U300.dump /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/dumps/Glossina_12.dump
 
 # get histogram
 sbatch ./scripts/get_histogram.sh kmer_db/Glossina_12 genomescope/Glossina_12_k21.hist
@@ -132,6 +133,19 @@ Can you tell which k-mers are which? What do you think, do tse-tse flies have Y 
 
 _pause for the disucssion_: Let's together fill sex of the samples in the following table: `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv`.
 
+**solution**
+
+again for `Glossina_12` and `Glossina_14`, assuming presence of the files from the last solutions.
+
+```bash
+# link also the other sample
+ln -s /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_14_R[1,2].fastq.gz reads
+mkdir kat
+
+# submit a script that execute kat comp -n ...
+sbatch ./scripts/kat_for_libraries.sh reads/Glossina_12 reads/Glossina_14 kat/Glossina_12_vs_14
+```
+
 ## 2. Extracting k-mers matching certain criteria
 
 Now, that we know how to make the 2d k-mer plot, let's find chromosome-specific k-mers. As no one has actually seen the tse-tse data, we can't write here what threshold we should use, that's something we will need to discuss together dependent on the results of the previous section.
@@ -165,6 +179,10 @@ _pause for the disucssion_: And let's write together  thresholds `/cluster/proje
 
 As far as I can tell, there is no native tool that would fish out the k-mers for us (though I would not be surprised if there was one, or if there will one implemented soon). However, we can work around it by merging k-mer dumps.
 
+**exercise**
+
+4. merge all k-mer dumps together into one file with sample coverages at solumns.
+
 Hopefully, we already have extracted dumps of kmers using [kmc](https://github.com/refresh-bio/KMC). We have [a bash script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/merge_dumps.sh) that reads the 8 dump files simultaneously and merges the coverage information in a format as follows
 
 ```
@@ -180,7 +198,7 @@ The syntax of the script is as follows
 merge_dumps.sh <path/to/1.dump> <path/to/2.dump> ... > tse-tse_merged_dumps.tsv'
 ```
 
-The script is using bash utility `join` for merging the files by the first row. It's nothing very sophisticated and therefore I will run it for all of us and generate a file `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_merged_dumps.tsv`.
+The script is using bash utility `join` for merging the files by the first row. It's nothing very sophisticated, I will try to run it once we will have all files, so you can use the file I am going to generate - `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_merged_dumps.tsv`.
 
 And now, using the thresholds we have decided on above, we generate kmer fasta files using [another python script](https://github.com/KamilSJaron/oh-know/blob/main/scripts/dump2kmers.py). This one is a bit tricky, normally I would write the coverage thresholds and sexes of samples right away in the script, but in this case, I knew nothing of it. Hence, I write a script `dump2fasta.py` takes the dump as one argument, but also the sample table `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv` with all the per-sample sexes and coverage thresholds. It is expected to be read from the table `<sample_table.tsv>`, which is just a tsv file, with `sample sex  monoploid_min  monoploid_max  diploid_min  diploid_max` columns and rows with the corresponding sample names as they appear in the dump files.
 
@@ -191,6 +209,33 @@ python3 dump2fasta.py <merged.dump> <sample_table.tsv> <output_pattern>
 I would like to disclaim that I am not sure how long it will take, as I was testing the script using only dummy files (and I don't think it is particularly efficiently written). I would also like to encourage you to play with the script - you can change the thresholds, or the selection criteria (I decided to pick a k-mer as assigned to a chromosome if it had the expected ploidy in at least 3 males and 3 females).
 
 Finally, for your own project, I heavily recommend exploring the data first before deciding on the selection criteria. Check how consistent are "Y-looking" or "X-looking" kmers in different male samples. You might discover a crucial piece of puzzle that will help you in figuring out what's going on.
+
+**solution**
+
+This was NOT tested, as I had no all the dumps at the disposition. However, it was tested with a dummy dataset, in principle it should work :-).
+
+```
+cd $USERWORK
+
+# this part will be easier in an interactive mode as nothing is paralelized or really very computationally heavy
+srun --ntasks=1 --mem-per-cpu=10G --time=01:00:00 --qos=devel --account=nn9458k --pty bash -i
+
+# get the dump files of other groups
+ln -s /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/dumps/ .
+ls dumps/*.dump | wc -w # is it 8? if it's not, we need to find the remaining file(s)
+# get the hopefully fille sample table
+cp /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/tse-tse_sample_table.tsv .
+
+# merge dumps into one
+merge_dumps.sh dumps/*dumps > dumps/tse-tse_merged_dumps.tsv'
+
+# make sure the sample table is filled right
+cat tse_sample_table.tsv
+# does it look like it's filled with values (the temple file had all samples with M/F	5	15	15	25 values)
+
+python3 dump2fasta.py dumps/tse-tse_merged_dumps.tsv tse_sample_table.tsv tse-tse-kmers-chr
+# should generate 3 files - _X.fa _A.fa and _Y.fa
+```
 
 ## 3. Matching k-mers to a genome
 
