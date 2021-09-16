@@ -1,7 +1,6 @@
 # Intro
 
-This tutorial walks you through the use of RESPECT for computing k-mer spectra and repeat structure,  MISA for the phylogenetic placement of mixed samples (of two species).
-
+This tutorial walks you through more advanced topics related to skimming. 
 
 ## Tools:
 
@@ -9,14 +8,11 @@ Main tools:
 
 * [MISA](https://github.com/balabanmetin/misa)
 * [RESPECT](https://github.com/shahab-sarmashghi/RESPECT.git)
-
-and we touch on 
-
 * [CONSULT](https://github.com/noraracht/CONSULT)
 
 Other tools we will use:
 
-* [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
+* [Kraken-II](https://github.com/DerrickWood/kraken2/wiki/Manual)
 * [FastME](http://www.atgc-montpellier.fr/fastme/binaries.php)
 * [FastTree-II](http://www.microbesonline.org/fasttree)
 * [guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html)
@@ -26,7 +22,7 @@ Other tools we will use:
 ## Papers:
 * MISA:
     * M. Balaban, and S. Mirarab. “Phylogenetic Double Placement of Mixed Samples.” Bioinformatics Vol. 36, no. Supplement_1 (2020): pp. i335–43. doi:10.1093/bioinformatics/btaa489.
-* Repeats:
+* RESPECT:
     * Sarmashghi, S., Balaban, M., Rachtman, E., Touri, B., Mirarab, S., & Bafna, V. (2021). Estimating repeat spectra and genome length from low-coverage genome skims with RESPECT. BioRxiv, 2021.01.28.428636. doi:10.1101/2021.01.28.428636
 * Contamination
     * E. Rachtman, M. Balaban, V. Bafna, and S. Mirarab. “The Impact of Contaminants on the Accuracy of Genome Skimming and the Effectiveness of Exclusion Read Filters.” Molecular Ecology Resources Vol. 20, no. 3 (2020): pp. 1755-0998.13135. doi:10.1111/1755-0998.13135.
