@@ -2,6 +2,8 @@
 
 This tutorial walks you through more advanced topics related to skimming. 
 
+**Slides:** Slides from the talk are [here](https://github.com/KamilSJaron/oh-know/blob/main/figures/Skimming-advanced.pdf)
+
 ## Tools:
 
 Main tools:
