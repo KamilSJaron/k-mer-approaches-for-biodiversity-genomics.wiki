@@ -51,3 +51,18 @@ Now you are done, so you can delete the downloaded repository
 ```
 cd .. && rm -rf genomescope2.0
 ```
+
+### verifying the installation
+
+Check all the tools run smoothly by printing their help pages
+
+```
+smudgeplot.py -h
+genomescope.R -h
+kat --help # note -h would drop a bit cryptic error "Throw in function Mode parseMode"
+kmc -h
+```
+
+### debugging
+
+If any of the tools do not work as expected (e.g. showing an error message instead of the `help` page), try to first google the error. If that does not work, contact you local computational support - it will be most likely a cluster/system specific error and they will be able to help you faster than anyone else. Then you can try to post on our slack if anyone had the same issue, and if not, you will be left with no other choice than contacting the developers of individual tools.
