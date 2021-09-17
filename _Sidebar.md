@@ -17,4 +17,5 @@
  - [[Advanced use of k-mers for analyzing skimming data]]
 
 ### others
+ - [[Installation of the kmer_tools conda evironment]]
  - [[Other k-mer resources]]
