@@ -5,6 +5,8 @@ K-mer spectra analysis is an alternative way to infer basic genomic properties d
 
 In this module, we will first understand the logic behind decomposing reads into kmers and explore the basic properties of the kmer spectra on a variety of genomes.  
 
+All the required software in this module can be installed via conda, we will call the environment `kmer_tools`, check [the installation instructions](Installation-of-the-kmer_tools-conda-evironment).
+
 ## 1. Generating k-mer spectra
 
 There are plenty of k-mer counters out there. You can pick your favourite to get your histograms (check the list of k-mer counters in [other k-mer resources](other-k-mer-resources#k-mer-counters) wikipage)... Here we will use [KMC](https://github.com/refresh-bio/KMC), a very well-established k-mer counter that is both very fast and quite versatile.
@@ -29,7 +31,7 @@ kmc_tools transform <data_base_name> histogram <name_of_my_histogram_k21.hist> -
 
 A working example of a slurm script for for extracting the histogram is located at `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/get_histogram.sh`.
 
-Now, let's try to generate the histogram for a range of `k` values for one of two ecoli datasets (`SRR1770413`, `SRR857279`) we downlaoded for you `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/ecoli`. Both `kmc` and `GenomeScope` are installed in a conda environment `/cluster/projects/nn9458k/oh_know/.conda/kmer_tools`, to access the environment you can execute
+Now, let's try to generate the histogram for a range of `k` values for one of two ecoli datasets (`SRR1770413`, `SRR857279`) we downlaoded for you `/cluster/projects/nn9458k/oh_know/teachers/kamil/data/genome_characterisation/ecoli`. Both `kmc` and `GenomeScope` are installed in a conda environment `/cluster/projects/nn9458k/oh_know/.conda/kmer_tools` ([installation instructions](Installation-of-the-kmer_tools-conda-evironment)), to access the environment you can execute
 
 ```
 module purge
