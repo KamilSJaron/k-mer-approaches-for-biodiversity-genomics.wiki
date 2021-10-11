@@ -1,7 +1,7 @@
 This tutorial walks you through the use of Skmer for computing distances between genome skims, FastME for phylogeny reconstruction using Skmer distances, and APPLES for phylogenetic placement.
 
-**Slides**: Slides from the talk are [here](https://github.com/KamilSJaron/oh-know/blob/main/figures/Skimming.pdf)
-**Viedo**: on [Youtube](https://youtu.be/jYt28lTkAvg)
+* **Slides**: Slides from the talk are [here](https://github.com/KamilSJaron/oh-know/blob/main/figures/Skimming.pdf)
+* **Viedo**: on [Youtube](https://youtu.be/jYt28lTkAvg)
 
 ## Tools:
 
