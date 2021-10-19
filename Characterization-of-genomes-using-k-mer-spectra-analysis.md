@@ -1,33 +1,26 @@
 ## 4. Fitting genomescope models
 
-Before we start
+This is a follow-up tutorial to the (Introduction to K-mer spectra analysis)[Introduction-to-K-mer-spectra-analysis]. This version is rproducible anywhere, the original version of the tutorial created for SAGA cluster can be found [here](Characterization-of-genomes-using-k-mer-spectra-analysis_SAGA).
 
-```
-# log to the cluster
-# ssh <your_name>@saga.sigma2.no
+**resources needed**
 
-# Go to your directory
-cd $USERWORK
+This tutorial expect following software to be installed:
+ - [GenomeScope 2.0](https://github.com/tbenavi1/genomescope2.0)
+ - [KAT](https://github.com/TGAC/KAT)
 
-# copy all the kmer histograms
-cp -r /cluster/projects/nn9458k/oh_know/teachers/kamil/data/data_for_genomescope .
+ If you use conda, you can follow this [tutorial how to make a conda environment](Installation-of-the-kmer_tools-conda-evironment) that includes all the software needed in this section.
+---
 
-# start interactive job we will use to fit several models
-srun --ntasks=1 --mem-per-cpu=5G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i
+**tutorial**
 
-# activate conda environment with genomescope (it will probably drop some warnings / errors, but should at the end load the conda env anyway)
-module --force purge
-module load Miniconda3/4.9.2
-conda init bash
-conda config --add channels defaults
-conda config --add channels conda-forge
-conda config --add channels bioconda
-source ~/.bashrc
+Probably the easiest way to get a feel for fitting genomescope models is to go through multiple k-mer histograms and fit those models. We have collected histograms of several species in a collection you can download from following url.
 
-conda activate /cluster/projects/nn9458k/oh_know/.conda/kmer_tools
+```bash
+wget https://github.com/KamilSJaron/oh-know/blob/main/data/data_for_genomescope.tar.gz
+tar -xzvf data_for_genomescope.tar.gz
 ```
 
-Now that we are on the cluster with activated env, we can finally fir all the genomescope models. If you are not sure how to fit a model, see the [crayfish example bellow](Characterization-of-genomes-using-k-mer-spectra-analysis#crayfish). If you managed to get everything done yesterday, you can either explore your own data, or there are a bunch of pretty messed up k-mer spectra of nematodes in the nematode direcotry.
+There histograms are showing various patterns and problems of wrongly fitted models, some of the common pitfalls are explained in the lecture introducing this section: [Using K-mers for genome characterization](https://youtu.be/Ugg0bE6bmEo?list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&t=113). Now, let's fit all the genomescope models. If you are not sure how to go about it, see the [crayfish example bellow](Characterization-of-genomes-using-k-mer-spectra-analysis#crayfish). If you manage to fit the models 1. - 8., check also the bunch of pretty messed up k-mer spectra of nematodes in the `funky_nematodes` direcotry.
 
 1. Begonia
 2. Bombina
@@ -37,13 +30,13 @@ Now that we are on the cluster with activated env, we can finally fir all the ge
 6. Springtails
 7. Stick insects
 8. Strawberry
-9. BONUS Nematodes
+9. BONUS Funky nematodes
 
 ### Crayfish example
 
-_Procambarus virginalis_., the marbled crayfish is an asexual triploid with a supererepetitive genome. This is the reason why if fit the model to truncated k-mer spectrum, the estimated genome size is more than 1GB below the expected genome size. The monoploid size is known to be somewhere between 3 - 3.5 Gbp. 
+_Procambarus virginalis_., the marbled crayfish is an asexual triploid with a supererepetitive genome. This is the reason why if fit the model to truncated k-mer spectrum, the estimated genome size is more than 1GB below the expected genome size. The monoploid size is known to be somewhere between 3 - 3.5 Gbp.
 
-```
+```bash
 mkdir -p 01_crayfish
 
 # naive fit of the turnicated data
@@ -63,9 +56,9 @@ genomescope.R -i data_for_genomescope/crayfish/P_virginalis_raw_SRR5115143,SRR51
 
 Finally, we also provede a histogram of the diploid sister species _P. fallax_. This sequencing library is unfortunately with very low coverage and therefore the model does not converge on the right monoploid coverage without setting a prior. One truly hidden developer's trick for genomes with poor coverage is to add parameter `--num_rounds=1` which somehow makes GenomeScope mimic GenomeScope v1, which works better on these low-coverge genomes. Check this [twitter thread](https://twitter.com/t_rhyker/status/1288863398374014979?s=20).
 
-```
+```bash
 genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -o 01_crayfish/ -n P_fallax --num_rounds=1
-# the model says the haploid size is 1.75Gbp, which is about half what we expected, let's also fit a model with smaller prior on coverage 
+# the model says the haploid size is 1.75Gbp, which is about half what we expected, let's also fit a model with smaller prior on coverage
 
 genomescope.R -i data_for_genomescope/crayfish/P_fallax_SRR5115152_k17_full.hist -p 2 -k 17 -l 15 -o 01_crayfish/ -n P_fallax_l15 --num_rounds=1
 # this is more like it
@@ -75,13 +68,13 @@ Now, get all the models to your computer and check the plots. It has been sugges
 
 ## 5. K-mer spectra as QC
 
+K-mer spectra analysis is a powerful technique to detect various problems with sequencing libraries. Check [this lecture](https://youtu.be/XJW-mgmkgk0) for examples where genome profiling revealed various issues.
+
 **KAT for genome assembly QC**
 
-For this bit we will be using the tse-tse genome assemby and reads in ` /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ `
+K-mer spectra can be even be used to assess genome assemblies. In the [last part of the lecture linked above](https://youtu.be/XJW-mgmkgk0?list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&t=761) we explain how the plot can be made and what can we learn from it.
 
-KAT is pre-installed on saga, so to load it we only have to type ` module add KAT/2.4.2-foss-2019a-Python-3.7.2 `. To make sure it has worked, now you can just call KAT by typing `kat` or `kat comp`, which is the tool we will be using within KAT.
-
-The whole command is something like this:
+For a tutorial we will use tse-tse genome assemby `TODO` and reads in `TODO`. The whole command is something like this:
 
 ```
 kat comp -t <n of threads> -o <output directory, e.g. tse-tse_reads_vs_assembly> <input1-readfile> <input2-genomeassembly>
@@ -100,39 +93,17 @@ This may take a while (~30', or you could ask for more resources when running sr
 
 To run it on a script with both your R1 and R2 reads, you can use something like:
 
-```
-#!/bin/bash
-
-#SBATCH --job-name=KATcomp
-#SBATCH --account=NN9458K
-#SBATCH --time=00-04:00:00
-#SBATCH --cpus-per-task=8
-#SBATCH --mem-per-cpu=12G
-
-#to call the read files
-R1=$1
-R2=$2
-# to call the assembly file
-FILE_WITH_ASSEMBLY=$3
-# the prefix for the output
-OUTPUT_PREFIX=$4
-
-#setting up our environment
-module purge
-module add KAT/2.4.2-foss-2019a-Python-3.7.2 
-
-#running KAT comp
-kat comp -t 8 -o "$OUTPUT_PREFIX" \
-"$R1 $R2" "$FILE_WITH_ASSEMBLY"
-
-exit
-```
-
 We have a copy of this script in /cluster/projects/nn9458k/oh_know/teachers/kamil/data/kat_two_read_files.sh, so you can copy that one into your home directory :)
 
 And then submit the job with:
 
 ```
+
+mkdir -p data/sacharomyces/
+
+wget TODO -O data/sacharomyces/TODO_R1.fastq.
+wget TODO
+
 sbatch kat_two_read_files.sh /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_12_R1.fastq.gz \
 /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/Glossina_12_R2.fastq.gz \
 /cluster/projects/nn9458k/oh_know/teachers/kamil/data/tse-tse/ncbi-genomes-2021-09-12/GCF_014805625.1_Yale_Gfus_2_genomic.fna.gz \
@@ -187,7 +158,7 @@ The next step is to extract genomic kmers using reasonable coverage thresholds. 
 ```
 L=$(smudgeplot.py cutoff scer_SRR3265401_k21.hist L)
 U=$(smudgeplot.py cutoff scer_SRR3265401_k21.hist U)
-echo $L $U 
+echo $L $U
 ```
 
 These need to be sane values, look at the histogram, do they cut out the errors while preserving as many genomic kmers as possible? In this case it should be fine.
@@ -230,4 +201,6 @@ smudge_pairs kmcdb_L"$L"_U"$U" kmcdb_L"$L"_U"$U"_coverages.tsv kmcdb_L"$L"_U"$U"
 ```
 
 
-## 8. Analysing your own data
+## Where to go next
+
+You can check our guest lecture: [allo or auto ploid? What do I expect my kmer spectra look like?](https://youtu.be/lk2bTe_zAtE) by Hannes Becher to see other approaches how to fit models to a k-mer spectrum.
