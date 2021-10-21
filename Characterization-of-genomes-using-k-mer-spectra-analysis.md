@@ -1,6 +1,6 @@
 ## 4. Fitting genomescope models
 
-This is a follow-up tutorial to the (Introduction to K-mer spectra analysis)[Introduction-to-K-mer-spectra-analysis]. This version is rproducible anywhere, the original version of the tutorial created for SAGA cluster can be found [here](Characterization-of-genomes-using-k-mer-spectra-analysis_SAGA).
+This is a follow-up tutorial to the [Introduction to K-mer spectra analysis](Introduction-to-K-mer-spectra-analysis). This version is reproducible anywhere, the original version of the tutorial created for SAGA cluster can be found [here](Characterization-of-genomes-using-k-mer-spectra-analysis_SAGA).
 
 **resources needed**
 
@@ -8,7 +8,8 @@ This tutorial expect following software to be installed:
  - [GenomeScope 2.0](https://github.com/tbenavi1/genomescope2.0)
  - [KAT](https://github.com/TGAC/KAT)
 
- If you use conda, you can follow this [tutorial how to make a conda environment](Installation-of-the-kmer_tools-conda-evironment) that includes all the software needed in this section.
+If you use conda, you can follow this [tutorial how to make a conda environment](Installation-of-the-kmer_tools-conda-evironment) that includes all the software needed in this section.
+
 ---
 
 **tutorial**
@@ -20,7 +21,11 @@ wget https://github.com/KamilSJaron/oh-know/blob/main/data/data_for_genomescope.
 tar -xzvf data_for_genomescope.tar.gz
 ```
 
-There histograms are showing various patterns and problems of wrongly fitted models, some of the common pitfalls are explained in the lecture introducing this section: [Using K-mers for genome characterization](https://youtu.be/Ugg0bE6bmEo?list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&t=113). Now, let's fit all the genomescope models. If you are not sure how to go about it, see the [crayfish example bellow](Characterization-of-genomes-using-k-mer-spectra-analysis#crayfish). If you manage to fit the models 1. - 8., check also the bunch of pretty messed up k-mer spectra of nematodes in the `funky_nematodes` direcotry.
+There histograms are showing various patterns and problems of wrongly fitted models, some of the common pitfalls are explained in the lecture introducing this section.
+
+- Lecture on YouTube: [Using K-mers for genome characterization](https://youtu.be/Ugg0bE6bmEo?list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&t=113)
+
+Now, let's fit all the genomescope models. If you are not sure how to go about it, see the [crayfish example bellow](Characterization-of-genomes-using-k-mer-spectra-analysis#crayfish). If you manage to fit the models 1. - 8., check also the bunch of pretty messed up k-mer spectra of nematodes in the `funky_nematodes` direcotry.
 
 1. Begonia
 2. Bombina
@@ -68,7 +73,11 @@ Now, get all the models to your computer and check the plots. It has been sugges
 
 ## 5. K-mer spectra as QC
 
-K-mer spectra analysis is a powerful technique to detect various problems with sequencing libraries. Check [this lecture](https://youtu.be/XJW-mgmkgk0) for examples where genome profiling revealed various issues.
+K-mer spectra analysis is a powerful technique to detect various problems with sequencing libraries. 
+
+- Lecture on YouTube: [K-mers for quality control of genomic libraries](https://www.youtube.com/watch?v=XJW-mgmkgk0&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=9)
+
+The lecture includes examples where genome profiling revealed various issues.
 
 **KAT for genome assembly QC**
 
@@ -80,7 +89,7 @@ For a tutorial we will use tse-tse genome assemby `TODO` and reads in `TODO`. Th
 kat comp -t <n of threads> -o <output directory, e.g. tse-tse_reads_vs_assembly> <input1-readfile> <input2-genomeassembly>
 ```
 
-You could run it in an inteactive node, by typing first `srun --ntasks=12 --mem-per-cpu=12G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i`
+You could run it in an interactive node, by typing first `srun --ntasks=12 --mem-per-cpu=12G --time=02:00:00 --qos=devel --account=nn9458k --pty bash -i`
 
 And then running it like this (using, for example, one of the read files):
 ```
@@ -111,6 +120,10 @@ tse-tse-ref_vs_reads
 ```
 
 ## 6. Ploidy estimation (k-mer spectra indications, smudgeplot)
+
+- Lecture on YouTube: [What's behind GenomeScope and Smudgeplot?](https://www.youtube.com/watch?v=nJ2HVMlfsRE&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=10)
+
+A short GenomeScope recap included within the introduction to Smudgeplot.
 
 **explanation**
 
