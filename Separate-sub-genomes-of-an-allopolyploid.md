@@ -1,8 +1,9 @@
 ## Let's separate some subgenomes!
 
-While my paper is in prep, here is some pertinent literature:
-[Genome evolution in the allotetraploid frog Xenopus laevis](https://www.nature.com/articles/nature19840), and 
-[Genome biology of the paleotetraploid perennial biomass crop Miscanthus](https://www.nature.com/articles/s41467-020-18923-6).
+- Lecture on YouTube: [Separating subgenomes in a allopolyploid genome assembly](https://www.youtube.com/watch?v=JKWCdnrkmdQ&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=6)
+- While the paper with this data is in prep, here is some pertinent literature:
+  - [Genome evolution in the allotetraploid frog Xenopus laevis](https://www.nature.com/articles/nature19840)
+  - [Genome biology of the paleotetraploid perennial biomass crop Miscanthus](https://www.nature.com/articles/s41467-020-18923-6)
 
 ## But first
 The whole pipeline would look like this:
