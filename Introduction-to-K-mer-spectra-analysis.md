@@ -1,9 +1,14 @@
-
-Most of the genomes sequenced are pandora boxes - completely undescribed genomes. While cytological techniques and flow-cytometry are the best way to generate some general insights about the genome and its structure, they are hard to scale, and unfortunately require additional expertise.
-
-K-mer spectra analysis is an alternative way to infer basic genomic properties directly from sequencing data. It provides us with an elegant way to estimate heterozygosity, genome size and repetitive fractions prior to genome assembly. Furthermore, kmer spectra analysis can be also used as a reliable QC of sequencing libraries.
+Most of the genomes sequenced are pandora boxes - completely undescribed genomes. While cytological techniques and flow-cytometry are the best way to generate some general insights about the genome and its structure, they are hard to scale, and unfortunately require additional expertise. K-mer spectra analysis is an alternative way to infer basic genomic properties directly from sequencing data. It provides us with an elegant way to estimate heterozygosity, genome size and repetitive fractions prior to genome assembly. Furthermore, kmer spectra analysis can be also used as a reliable QC of sequencing libraries.
 
 In this module, we will first understand the logic behind decomposing reads into kmers and explore the basic properties of the kmer spectra on a variety of genomes.  
+
+- Video on YouTube: [Introduction to K mer spectra analysis](https://www.youtube.com/watch?v=8w-CbyGV-pg&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=7)
+
+### Tools
+
+- [KMC](https://github.com/refresh-bio/KMC): a faster and versatile k-mer counter
+- [GenomeScope](https://github.com/tbenavi1/genomescope2.0) - a kmer spectra analysis tool suited for polyploids as well
+- R
 
 All the required software in this module can be installed via conda, we will call the environment `kmer_tools`, check [the installation instructions](Installation-of-the-kmer_tools-conda-evironment).
 
