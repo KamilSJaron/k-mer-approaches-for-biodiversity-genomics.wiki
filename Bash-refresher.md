@@ -231,9 +231,8 @@ To make a script use Vim to make the following script called `my_first_script.sh
 # here the script will return 'Hello world'
 echo "Hello world"
 
-exit
 ```
-Now make it executable with `chmod` and run
+Now exit vim and make it executable with `chmod` and run
 ```
 chmod +x my_first_script.sh
 ./my_first_script.sh
