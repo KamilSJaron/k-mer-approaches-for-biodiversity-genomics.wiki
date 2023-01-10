@@ -1,27 +1,42 @@
 Welcome to the oh-know wiki!
 
-Course materials are split up for each session of the course:
+Here are introductory materials to the world of k-mers in genomics. The series of tutorials is modual and allow the reader to jump in between them.
 
-
-### 2021 Workshop tutorials
-
-**Introduction**
- - [[Bash refresher]]
- - [[Flash talks]]
+### Tutorials
 
 **k-mer spectra analysis**
- - [[Introduction to K-mer spectra analysis ]]
+ - [[Introduction to K-mer spectra analysis]]
  - [[Characterization of genomes using k-mer spectra analysis]]
- - Guest lecture: [allo or auto ploid? What do I expect my kmer spectra look like? by Hannes Becher](https://youtu.be/lk2bTe_zAtE)
 
 **Separation of chromosomes**
  - [[Separate sub-genomes of an allopolyploid]]
  - [[Separating chromosomes by comparison of sequencing libraries]]
- - Guest lecture: [Origin of germline restricted chromosomes in fungus gnats by Christina Hodson](https://youtu.be/-TbF7d8KQ9A)
 
 **Analysis of skimming data**
  - [[Introduction to k-mers for analyzing skimming data]]
  - [[Advanced use of k-mers for analyzing skimming data]]
+
+# ARCHIVE
+
+Following pages are here to archive the content of previous versions of these tutorials (namely, the ttorials used in the 2021 OH-KNOW workshop).
+
+### 2021 Workshop tutorials
+
+**Introduction**
+ - [[Bash refresher|2021_Bash-refresher]]
+ - [[Flash talks|2021_Flash talks]]
+
+**k-mer spectra analysis**
+ - [[Introduction to K-mer spectra analysis|2021_Introduction to K-mer spectra analysis]]
+ - [[Characterization of genomes using k-mer spectra analysis|2021_Characterization-of-genomes-using-k-mer-spectra-analysis_SAGA]]
+
+**Separation of chromosomes**
+ - [[Separate sub-genomes of an allopolyploid|2021_Separate sub-genomes of an allopolyploid]]
+ - [[Separating chromosomes by comparison of sequencing libraries|2021_Separating chromosomes by comparison of sequencing libraries]]
+
+**Analysis of skimming data**
+ - [[Introduction to k-mers for analyzing skimming data|2021_Introduction to k-mers for analyzing skimming data]]
+ - [[Advanced use of k-mers for analyzing skimming data|2021_Advanced use of k-mers for analyzing skimming data]]
 
 ### others
  - [[Installation of the kmer_tools conda evironment]]
