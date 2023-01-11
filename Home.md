@@ -4,6 +4,10 @@ Here are introductory materials to the world of k-mers in genomics. The series o
 
 ### Tutorials
 
+**Introduction**
+
+ - [[Concept of k-mers]]
+
 **k-mer spectra analysis**
  - [[Introduction to K-mer spectra analysis]]
  - [[Characterization of genomes using k-mer spectra analysis]]
