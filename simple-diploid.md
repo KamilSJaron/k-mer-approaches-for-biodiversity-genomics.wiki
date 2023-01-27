@@ -40,4 +40,5 @@ The command line output should look like this:
 Indicating that the heterozygosity is roughly 0.6% with very little error and a genome length of 133,033,813bp. 
 In the output directory we have more information and plots. 
 
+![linear_plot](https://user-images.githubusercontent.com/43171649/215135182-a699381e-ee2b-404c-a1fa-986ff2c2e6f3.png)
 
