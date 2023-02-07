@@ -2,7 +2,7 @@ In the easiest case, the genome to be modeled is diploid, meaning it only contai
 
 This tutorial expects that you have the following installed:
 
-	- KMC 
+  - KMC 
 
 The first step assumes that you already have obtained the raw sequencing reads and determined that the species you are working with is diploid. One way to establish ploidy is through smudepairs (see: ). 
 
@@ -10,13 +10,15 @@ As an example, we can look at D. melanogaster. The original sequencing reads wer
 
 In order to get a kmer histogram of the sequencing data, we can run KMC:
 
-`SAMPLE=SRR9969842`
-`mkdir -p tmp`
+```
+SAMPLE=SRR9969842
+mkdir -p tmp
 
-`ls "$SAMPLE".fasta > FILES`
-`kmc -k21 -t24 -m96 -ci1 -cs1000000 -fa @FILES $SAMPLE.21.kmc tmp/`
+ls "$SAMPLE".fasta > FILES
+kmc -k21 -t24 -m96 -ci1 -cs1000000 -fa @FILES $SAMPLE.21.kmc tmp/
 
-`kmc_tools transform $SAMPLE.21.kmc histogram $SAMPLE.21.kmc.hist -cx1000000`
+kmc_tools transform $SAMPLE.21.kmc histogram $SAMPLE.21.kmc.hist -cx1000000
+```
 
 The output from the above commands should look like this: 
 
@@ -30,7 +32,9 @@ If you don't want to download the raw reads, you can download a copy of the kmer
 
 Next we can use genomescope to plot the histogram and help us model the genome. 
 
-`Rscript genomescope.R -i SRR9969842.21.kmc.hist -o SRR9969842_GS_OUT -k 21`
+```
+Rscript genomescope.R -i SRR9969842.21.kmc.hist -o SRR9969842_GS_OUT -k 21
+```
 
 Here, we use the default genomescope settings, and specify -k as 21 (since we used 21-mers for KMC as well). 
 
