@@ -1,0 +1,22 @@
+### 2021 Workshop tutorials
+
+**Introduction**
+ - [[Bash refresher|2021_Bash-refresher]]
+ - [[Flash talks|2021_Flash talks]]
+
+**k-mer spectra analysis**
+ - [[Introduction to K-mer spectra analysis|2021_Introduction to K-mer spectra analysis]]
+ - [[Characterization of genomes using k-mer spectra analysis|2021_Characterization-of-genomes-using-k-mer-spectra-analysis_SAGA]]
+
+**Separation of chromosomes**
+ - [[Separate sub-genomes of an allopolyploid|2021_Separate sub-genomes of an allopolyploid]]
+ - [[Separating chromosomes by comparison of sequencing libraries|2021_Separating chromosomes by comparison of sequencing libraries]]
+
+**Analysis of skimming data**
+ - [[Introduction to k-mers for analyzing skimming data|2021_Introduction to k-mers for analyzing skimming data]]
+ - [[Advanced use of k-mers for analyzing skimming data|2021_Advanced use of k-mers for analyzing skimming data]]
+
+### others
+ - [[Installation of the kmer_tools conda evironment]]
+ - [[Other k-mer resources]]
+ 
