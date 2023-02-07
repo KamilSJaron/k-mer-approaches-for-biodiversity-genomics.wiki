@@ -4,9 +4,9 @@ This excercise has one sole purpose - understanding the logic behind fitting gen
 
 K-mer spectra can have many forms and shapes dependent on both biology and the sequencing technique, but let's use an idealised case - a k-mer spectra, that does not have any sequencing errors, or repretitive DNA. It has been manually constructed from a k-mer spectra of _Timema cristinae_ (all the sequencing reads associated with [this biosample](https://www.ncbi.nlm.nih.gov/biosample/6311760)). We calculaded k-mer spectra (as in the last tutorial) and then manually trimmed both sides so it is close to the "ideal case". This is how the idealised k-mer spectra looks like:
 
-PLOT
+![simplified_linear_plot](https://user-images.githubusercontent.com/8181573/217258375-13116277-dcab-4487-be74-bdde167b03c1.png)
 
-Now, let's fit an analogous model ouserlves. 
+See? All the k-mers are unique, the error rate is 0. It can't get much better, so, let's fit an analogous model ouserlves. 
 
 1. Download the idelised k-mer spectra [here](https://drive.google.com/file/d/1J-BRqFkOtijR3iD9eB63Mzp5goeFVNIA/view?usp=share_link).
 2. open R, load the k-mer spectra and plot it
@@ -80,7 +80,7 @@ Does the model fit well the data? Ya, but there are so many annoying things abou
 
 We can express α and β using probability of a heterozygous nucleotide (r) and the k-mer length (k). Look at the cascade of following expressions
 
-PIC
+![Screenshot 2023-02-07 at 13 17 51](https://user-images.githubusercontent.com/8181573/217258225-a3927db7-e8e4-484a-9a03-b78f7be0110c.png)
 
 With this we could estimate the heterozygosity using `k` as a constant, while assuming that the heteorzygosity (probability of a nucleotidy being heterozygous) is the same for each nucleotide across the genome. Note there is a one less parameter too, instead of α and β (or `a` and `b`), there is just `r`, but there is one more consideration - while our previous model features large α and β coeficients, this model expects them to be relative proportions of the two peaks (the probability of heterozygous vs homozygous k-mers), which means we need to multiple the joint distribution by the genome length - this will be a one more added parameter to the equation, leading to the same total number as it was in the last case.
 
