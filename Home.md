@@ -2,7 +2,7 @@ Welcome to the oh-know wiki!
 
 Here are introductory materials to the world of k-mers in genomics. The series of tutorials is modual and allow the reader to jump in between them.
 
-### Tutorials
+### Table of content
 
 **Introduction**
 
@@ -35,6 +35,6 @@ Here are introductory materials to the world of k-mers in genomics. The series o
 
 # ARCHIVE
 
-The content of previous versions of these tutorials (namely, the ttorials used in the 2021 OH-KNOW workshop), are available in the [[_ARCHIVE|archive]]
+The content of previous versions of these tutorials (namely, the ttorials used in the 2021 OH-KNOW workshop), are available in the [[archive|_ARCHIVE]]
 
 
