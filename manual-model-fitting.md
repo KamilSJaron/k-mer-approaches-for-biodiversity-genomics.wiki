@@ -9,7 +9,7 @@ K-mer spectra can have many forms and shapes dependent on both biology and the s
 See? All the k-mers are unique, the error rate is 0. It can't get much better, so, let's fit an analogous model ouserlves. 
 
 1. Download the idelised k-mer spectra [here](https://drive.google.com/file/d/1J-BRqFkOtijR3iD9eB63Mzp5goeFVNIA/view?usp=share_link).
-2. open R, load the k-mer spectra and plot it
+2. open R, load the k-mer spectra and plot it. From now on, all the code is going to be in `R`.
 
 ```R
 ideal_kmer_spec <- read.table('Timema_cristinae_kmer_k21_simplified.hist', col.names = c('cov', 'freq'))
@@ -43,7 +43,7 @@ Probability ~ α NB(  kcov,   kcov / overdispersion) +
 
 There are a few more things to add, but this is a minimal viable product. So, we can attempt to fit this model using non-linear least squared method (`nls`). This is a process that is very similar to classical least square method, but instead of calculating the exact best fit, it iterates through a range of possible solutions and finds the best one among them. These techiques are powerful, for they can fit parameters to any kind of model really, but they are also very sensitive to the initial paremeters and the strategy of the parameter search.
 
-3. Fit the following model
+3. Fit and plot the following model
 
 ```R
 y <- ideal_kmer_spec$freq
@@ -78,6 +78,8 @@ lines(ideal_kmer_spec$cov, gm1_y, lty = 2, col = 'red')
 
 Does the model fit well the data? Ya, but there are so many annoying things about it... for instance, what is the genome size? Or what is the heterozygosity? Let's make a few last modification so the model will give us these estimates too.
 
+5. Fit a model that estimates heterozygosity
+
 We can express α and β using probability of a heterozygous nucleotide (r) and the k-mer length (k). Look at the cascade of following expressions
 
 ![Screenshot 2023-02-07 at 13 17 51](https://user-images.githubusercontent.com/8181573/217258225-a3927db7-e8e4-484a-9a03-b78f7be0110c.png)
@@ -90,11 +92,30 @@ gm2 <- nls(y ~ ((2*(1-(1-r)^k)) * dnbinom(x, size = kcov   / overdispersion, mu 
                 ((1-r)^k)        * dnbinom(x, size = kcov*2 / overdispersion, mu = kcov * 2)) * length,
            start = list(r = 0, kcov = 25, overdispersion = 0.5, length = 1000e6),
            control = list(minFactor=1e-12, maxiter=40))
+summary(gm2)
 ```
 
-TODO: discuss this model
-TODO: add the less-ideal spectra
-TODO: discuss singular gradient
+So, what do you think? The heterozygosity seems to be in the right ballpark (0.99% by GenomeScope vs 0.98% by our model), K-mer coverage is 27.6x in both models, and the genome size is also remarkably similar ~760Mbp.
+
+5. Fiddle around starting values
+
+Now, try to fit the same model, while changing the starting values (e.g. r = 0.02 or 0.2). Have the starting condition affected the model? 
+<details> 
+  <summary>What do you think singular gradient means? </summary>
+   That is when the least-square surface is flat around the initual values, which leads to impossibility to optimize the model, in other words, the initial guestimates need to be in the right ballpark. 
+</details>
+
+
+6. Fit a model to the full k-mer spectra and compare it 
+
+The unidelised version of the k-mer spectra is available [here](https://drive.google.com/file/d/1jw_kNRHO9VsLbe9hjTCGIIVXYFIc_ztK/view?usp=share_link). Load that k-mer spectra in R and 
+
+<details> 
+  <summary>Can you compare the models on your own? </summary>
+```R
+real_kmer_spec <- read.table('Timema_cristinae_kmer_k21.hist', col.names = c('cov', 'freq'))
+```
+</details>
 
 ### What's next
 
