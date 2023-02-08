@@ -112,10 +112,9 @@ Now, try to fit the same model, while changing the starting values (e.g. r = 0.0
    That is when the least-square surface is flat around the initual values, which leads to impossibility to optimize the model, in other words, the initial guestimates need to be in the right ballpark. 
 </details>
 
-
 Till now we had an idealised case - trimmed of all repetitions and errors. In truth, the unidelised version of the k-mer spectra still looks pretty good and is available [here](https://drive.google.com/file/d/1jw_kNRHO9VsLbe9hjTCGIIVXYFIc_ztK/view?usp=share_link). See check the genomescope model.
 
-FIG
+![real_linear_plot](https://user-images.githubusercontent.com/8181573/217610706-8a9c1cc1-3b93-408c-8bb7-11efa70123af.png)
 
 6. So what's the effect of the "unidelised version"? Is the fit still good? Which estimated values get affected the most?
 
