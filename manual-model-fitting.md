@@ -43,7 +43,7 @@ Probability ~ α NB(  kcov,   kcov / overdispersion) +
 
 There are a few more things to add, but this is a minimal viable product. So, we can attempt to fit this model using non-linear least squared method (`nls`). This is a process that is very similar to classical least square method, but instead of calculating the exact best fit, it iterates through a range of possible solutions and finds the best one among them. These techiques are powerful, for they can fit parameters to any kind of model really, but they are also very sensitive to the initial paremeters and the strategy of the parameter search.
 
-3. Fit and plot the following model
+3. **Fit and plot the following model**
 
 ```R
 y <- ideal_kmer_spec$freq
@@ -56,7 +56,12 @@ gm1 <- nls(y ~ a * dnbinom(x, size = kcov   / overdispersion, mu = kcov    ) +
 summary(gm1)
 ```
 
-Alright, we see that `a` (my `α`) is about 1/2 of `b` (`β`). That means there is about twice as much homozygous to heterozygous k-mers (the estimates are the estimates of how many exactly). We also see that the k-mer coverage is 27.6x. That is already quite some information, but nothing really 
+<details> 
+  <summary>Model interpretation </summary>
+
+    Alright, we see that `a` (my `α`) is about 1/2 of `b` (`β`). That means there is about twice as much homozygous to heterozygous k-mers (the estimates are the estimates of how many exactly). We also see that the k-mer coverage is 27.6x. That is already quite some information, but nothing really 
+</details>
+
 
 To plot the model, we need to get the values predicted within the range of our data. Let let's define the model as a function
 
@@ -78,7 +83,7 @@ lines(ideal_kmer_spec$cov, gm1_y, lty = 2, col = 'red')
 
 Does the model fit well the data? Ya, but there are so many annoying things about it... for instance, what is the genome size? Or what is the heterozygosity? Let's make a few last modification so the model will give us these estimates too.
 
-5. Fit a model that estimates heterozygosity
+5. **Fit a model that estimates heterozygosity**
 
 We can express α and β using probability of a heterozygous nucleotide (r) and the k-mer length (k). Look at the cascade of following expressions
 
@@ -89,7 +94,7 @@ With this we could estimate the heterozygosity using `k` as a constant, while as
 ```R
 k <- 21
 gm2 <- nls(y ~ ((2*(1-(1-r)^k)) * dnbinom(x, size = kcov   / overdispersion, mu = kcov    ) +
-                ((1-r)^k)        * dnbinom(x, size = kcov*2 / overdispersion, mu = kcov * 2)) * length,
+                ((1-r)^k)       * dnbinom(x, size = kcov*2 / overdispersion, mu = kcov * 2)) * length,
            start = list(r = 0, kcov = 25, overdispersion = 0.5, length = 1000e6),
            control = list(minFactor=1e-12, maxiter=40))
 summary(gm2)
@@ -97,26 +102,77 @@ summary(gm2)
 
 So, what do you think? The heterozygosity seems to be in the right ballpark (0.99% by GenomeScope vs 0.98% by our model), K-mer coverage is 27.6x in both models, and the genome size is also remarkably similar ~760Mbp.
 
-5. Fiddle around starting values
+5. **Fiddle around starting values**
 
 Now, try to fit the same model, while changing the starting values (e.g. r = 0.02 or 0.2). Have the starting condition affected the model? 
+
 <details> 
   <summary>What do you think singular gradient means? </summary>
+
    That is when the least-square surface is flat around the initual values, which leads to impossibility to optimize the model, in other words, the initial guestimates need to be in the right ballpark. 
 </details>
 
 
-6. Fit a model to the full k-mer spectra and compare it 
+Till now we had an idealised case - trimmed of all repetitions and errors. In truth, the unidelised version of the k-mer spectra still looks pretty good and is available [here](https://drive.google.com/file/d/1jw_kNRHO9VsLbe9hjTCGIIVXYFIc_ztK/view?usp=share_link). See check the genomescope model.
 
-The unidelised version of the k-mer spectra is available [here](https://drive.google.com/file/d/1jw_kNRHO9VsLbe9hjTCGIIVXYFIc_ztK/view?usp=share_link). Load that k-mer spectra in R and 
+FIG
+
+6. So what's the effect of the "unidelised version"? Is the fit still good? Which estimated values get affected the most?
 
 <details> 
-  <summary>Can you compare the models on your own? </summary>
+  <summary>Solution </summary>
+
+    The model explains the data very well in both cases, the 1n coverage and heteoryzogisty are practically the same, the error peak also seems "belivable" (mostly made of sequencing errors). Notice however, how the genome size has changed - that is for all the repetitive DNA that is not part of the k-mer spectra. We will cover later in a different tutorial (TODO link genome size estimate).
+</details>
+
+7. What happens if you fit your own model to the full k-mer spectra? Load that k-mer spectra and fit the model and compare it to the estimates by genomescope.
+
+<details> 
+  <summary>Solution </summary>
+
 ```R
 real_kmer_spec <- read.table('Timema_cristinae_kmer_k21.hist', col.names = c('cov', 'freq'))
+x <- real_kmer_spec$cov
+y <- real_kmer_spec$freq
+k <- 21 
+
+gm3 <- nls(y ~ ((2*(1-(1-r)^k)) * dnbinom(x, size = kcov   / overdispersion, mu = kcov    ) +
+                ((1-r)^k)       * dnbinom(x, size = kcov*2 / overdispersion, mu = kcov * 2)) * length,
+           start = list(r = 0, kcov = 25, overdispersion = 0.5, length = 1000e6),
+           control = list(minFactor=1e-12, maxiter=40))
+summary(gm3)
 ```
+
+So, we did not model the error peak, but the coverage and heterozygosity is moreless right. This is in part because there are not many duplications in the genome (no bumps around 3n and 4n coverages), but also the majority of this estimate does come from the unique portion of the genome. THe main difference is however the genome length. I don't think this comes as a surprise, given our model does not take into account anything repetitive.
+
+</details>
+
+8. Plot the real k-mer spectra with the model. Do you see peaks? If not, where do you think is the problem?
+
+<details> 
+  <summary>Solution </summary>
+
+    It happens that k-mers that are in the dataset once vastly dominate the dataset and totally rescale the y-axis. Furthermore, the full histogram can have thousands or even milion coverages represented which stretches the x-axis outside of the region of interest. So, those genomic peaks are still there, but just squased on both axes to a very new pixels. There are tons of ways around that, here is one
+
+    ```R
+xlim_range <- c(1, coef(gm3)['kcov'] * 5) # plotting only up to 5x estimated coverage
+ylim_range <- range(real_kmer_spec$freq[-c(1:5)]) # range of frequencing ommiting coverages 1 to 5
+
+plot(real_kmer_spec$cov, real_kmer_spec$freq, type = 'l', xlab = 'Coverage', ylab = 'Frequency', main = 'real', ylim = ylim_range, xlim = xlim_range)
+
+predict_second_model <- function(x, r, k, kcov, overdispersion, length){
+    ((2*(1-(1-r)^k)) * dnbinom(x, size = kcov   / overdispersion, mu = kcov    ) +
+     ((1-r)^k)       * dnbinom(x, size = kcov*2 / overdispersion, mu = kcov * 2)) * length
+}
+
+gm3_y <- predict_second_model(real_kmer_spec$cov, coef(gm3)['r'], k, coef(gm3)['kcov'], coef(gm3)['overdispersion'], coef(gm3)['length'])
+
+lines(real_kmer_spec$cov, gm3_y, lty = 2, col = 'red')
+    ```
 </details>
 
 ### What's next
 
 You hopefully understand the logic behind the combinatorics of genome modeling. To get a better appreciation of GenomeScope, we recommend reading the [supplementary materials of the original GenomeScope paper](https://academic.oup.com/bioinformatics/article/33/14/2202/3089939) that explains the model in full - e.g. how to exend the same logic to include also genomic duplications, estimating the error rate etc. These models were later extended to polyploids, where the combinatorics gets even wilder, [check for a polyploid versions of the model](https://www.nature.com/articles/s41467-020-14998-3).
+
+TODO link next section.
