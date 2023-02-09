@@ -9,22 +9,22 @@ Here are introductory materials to the world of k-mers in genomics. The series o
  - [[Concept of k-mers]]
 
 **k-mer spectra analysis**
- - [[Introduction to K-mer spectra analysis]]
-      * [[Generating k-mer spectra tutorial]]
- - [[Basics of genome modeling]]
-      * [[manual model fitting]] (for better understanding of the underlying model)
-      * [[Genome size of a repetitive genome]] (pitfall)
- - [[Characterization of diploid genomes using k mer spectra analysis]]
-      * [[simple diploid]]
-      * [[heterozygous diploid]]
-      * [[Wrongly-converged model]] (pitfall)
- - [[Characterization of polyploid genomes using k mer spectra analysis]]
-      * [[Wrong ploidy]] (pitfall)
-      * [[Autotetraploid]]
-      * [[Allotetraploid]]
- - [[Genome modeling as a quality control]]
-      * [[low coverage]] (pitfall)
-      * [[Contamination]] (pitfall)
+ - 📖 [[Introduction to K-mer spectra analysis]]
+      * ⚒ [[Generating k-mer spectra tutorial]]
+ - 📖 [[Basics of genome modeling]]
+      * ⚒ [[manual model fitting]] (for better understanding of the underlying model)
+      * ⚒ [[Genome size of a repetitive genome]] (pitfall)
+ - 📖 [[Characterization of diploid genomes using k mer spectra analysis]]
+      * ⚒ [[simple diploid]]
+      * ⚒ [[heterozygous diploid]]
+      * ⚒ [[Wrongly-converged model]] (pitfall)
+ - 📖 [[Characterization of polyploid genomes using k mer spectra analysis]]
+      * ⚒ [[Wrong ploidy]] (pitfall)
+      * ⚒ [[Autotetraploid]]
+      * ⚒ [[Allotetraploid]]
+ - 📖 [[Genome modeling as a quality control]]
+      * ⚒ [[low coverage]] (pitfall)
+      * ⚒ [[Contamination]] (pitfall)
 
 **Separation of chromosomes**
  - [[Separate sub-genomes of an allopolyploid]]
