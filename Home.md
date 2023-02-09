@@ -19,9 +19,10 @@ Here are introductory materials to the world of k-mers in genomics. The series o
       * ⚒ [[heterozygous diploid]]
       * ⚒ [[Wrongly-converged model]] (pitfall)
  - 📖 [[Characterization of polyploid genomes using k mer spectra analysis]]
-      * ⚒ [[Wrong ploidy]] (pitfall)
       * ⚒ [[Autotetraploid]]
       * ⚒ [[Allotetraploid]]
+      * ⚒ [[Wrong ploidy]] (pitfall)
+      * ⚒ [[Estimating ploidy]]
  - 📖 [[Genome modeling as a quality control]]
       * ⚒ [[low coverage]] (pitfall)
       * ⚒ [[Contamination]] (pitfall)
