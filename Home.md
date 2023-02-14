@@ -15,12 +15,11 @@ Here are introductory materials to the world of k-mers in genomics. The series o
       * ⚒ [[manual model fitting]] (for better understanding of the underlying model)
       * ⚒ [[simple diploid]]
  - 📖 [[Common difficulties in characterisation of diploid genomes using k mer spectra analysis]]
-      * ⚒ [[low coverage]] (pitfall) - te be merged
-      * ⚒ [[low coverage diploid]] - to be merged
+      * ⚒ [[low coverage]] (pitfall) - to be merged
       * ⚒ [[very homozygous diploid]]
       * ⚒ [[highly heterozygous diploid]]
       * ⚒ [[Genome size of a repetitive genome]] (pitfall)
-      * ⚒ [[Wrongly-converged model]] (pitfall) (to be decomissioned)
+      * ⚒ [[Wrongly-converged model]] (pitfall) (to be decommissioned)
  - 📖 [[Characterization of polyploid genomes using k mer spectra analysis]]
       * ⚒ [[Autotetraploid]]
       * ⚒ [[Allotetraploid]]
