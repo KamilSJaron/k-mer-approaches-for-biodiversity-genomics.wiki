@@ -1,6 +1,49 @@
 Models are not perfect and can wrongly converge under several circumstances. In this tutorial we'll go over a few different examples of a model wrongly converging and possible explanations. 
 
-First up, we have the sycamore maple tree (Acer pseudoplantanus), [sequenced as part of the Darwin tree of life project](https://tolqc.cog.sanger.ac.uk/darwin/dicots/Acer_pseudoplatanus/#spectra). You can take a look at the default GenomeScope model from the linked tolqc webpage:
+### Bumblebee
+
+First up, the Garden Bumblebee (_Bombus hortorum_) [sequenced by the Darwin Tree of Life project](https://tolqc.cog.sanger.ac.uk/darwin/insects/Bombus_hortorum/) shows us one very common problem of model convergence when fit to a very homozygous kmer spectra. 
+
+The default genomescope run on the bumblebee sample
+
+```
+genomescope.R -i iyBomHort1.hist.txt -o bumble_default
+```
+
+generates this model.
+
+![iyBomHort1 k31_linear_plot](https://user-images.githubusercontent.com/43171649/215811818-e10026b1-4ae7-4d78-bdb1-15f1562ddf01.png)
+
+<details> 
+  <summary>1. What do you think is wrong with this model? </summary>
+
+When there is very little heterozyosity, the model is not able to differentiate between the homozygous or heterozygous peaks. In this case, the genomescope model predicted 14.6% heterozygosity, which is an unlikely for any organism, specially given it's a hymenopteran genome. Whatever genome we analyse, it's always very useful to have expectations.
+
+</details>
+
+We can adjust the parameters to treat this main peak as the homozygous peak, rather than the heterozygous peak, and are able to see that this is in fact a highly inbred sample. 
+
+2. Download [this k-mer spectrum](https://drive.google.com/file/d/1hCXgvEgFCEIRwGm0k9Kf5op3JYs7D1BC/view?usp=share_link) and fit a model.
+
+<details> 
+  <summary>Can you specify a coverage prior to the model so it converges right? Coverage prior is specified by the parameter `-l`? </summary>
+
+```
+genomescope.R -i iyBomHort1.hist.txt -l 40 -o bumble_l40
+```
+</details>
+
+TODO add the other figure
+
+### Mercurialis
+
+The second example is Mercurialis ...
+
+
+
+### Acer pseudoplantanus
+
+The final, and the most complex example is the sycamore maple tree (Acer pseudoplantanus), also [sequenced as part of the Darwin tree of life project](https://tolqc.cog.sanger.ac.uk/darwin/dicots/Acer_pseudoplatanus/#spectra). You can take a look at the default GenomeScope model from the linked tolqc webpage:
 
 ![drAcePsed1 k31_transformed_linear_plot](https://user-images.githubusercontent.com/43171649/215811915-df3e2bfd-d1cb-4cfb-aab6-3ae99d9907e2.png)
 
@@ -33,18 +76,21 @@ In a majority of cases it works. It did not this time.
 
 While, the model did converge on the right coverage, by default it excludes some of the low, coverage k-mers that caused that the errors are overestimate in expense of underestimated heteoryzogisity.
 
+```
+genomescope.R -i drAcePsed1.k31.hist.txt -o drAcePsed1_genomescope_l10_round1 -l 10 --num_rounds=1 -n drAcePsed1
+```
+
+This model looks virually a lot better, but... That's not really the ploidy of tetraploid we would expect.
+
+```
+genomescope.R -i drAcePsed1.k31.hist.txt -o drAcePsed1_genomescope_l10_round1_p4 -l 10 --num_rounds=1 -p 4 -n drAcePsed1
+```
+
+
+
 </details>
  
 
 TODO: Katie, please check you can reproduce this.
-TODO: add there solution with less rounds that would actually fit it well
 
 
-Additionally, this spectra of the Garden Bumblebee (Bombus hortorum) from the Darwin Tree of Life project (https://tolqc.cog.sanger.ac.uk/darwin/insects/Bombus_hortorum/) shows us one of the common problems with kmer spectra. When there is very little heterozyosity, the model is not able to differentiate between the homozygous or heterozygous peaks. In this case, the genomescope model predicted 14.6% heterozygosity, which is an unlikely high rate of heterozygosity. 
-
-![iyBomHort1 k31_linear_plot](https://user-images.githubusercontent.com/43171649/215811818-e10026b1-4ae7-4d78-bdb1-15f1562ddf01.png)
-
-
-However, we can adjust the parameters to treat this main peak as the homozygous peak, rather than the heterozygous peak, and are able to see that this is in fact a highly inbreed sample. 
-
-TODO: Find the actual spectra. 
