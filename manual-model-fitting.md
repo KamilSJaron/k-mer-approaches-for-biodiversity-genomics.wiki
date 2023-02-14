@@ -59,7 +59,7 @@ summary(gm1)
 <details> 
   <summary>Model interpretation </summary>
 
-    Alright, we see that `a` (my `α`) is about 1/2 of `b` (`β`). That means there is about twice as much homozygous to heterozygous k-mers (the estimates are the estimates of how many exactly). We also see that the k-mer coverage is 27.6x. That is already quite some information, but nothing really 
+Alright, we see that `a` (my `α`) is about 1/2 of `b` (`β`). That means there is about twice as much homozygous to heterozygous k-mers (the estimates are the estimates of how many exactly). We also see that the k-mer coverage is 27.6x. That is already quite some information, but nothing really 
 </details>
 
 
