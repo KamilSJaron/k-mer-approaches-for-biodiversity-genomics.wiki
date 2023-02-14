@@ -17,7 +17,7 @@ generates this model.
 <details> 
   <summary>1. What do you think is wrong with this model? </summary>
 
-When there is very little heterozyosity, the model is not able to differentiate between the homozygous or heterozygous peaks. In this case, the genomescope model predicted 14.6% heterozygosity, which is an unlikely for any organism, specially given it's a hymenopteran genome. Whatever genome we analyse, it's always very useful to have expectations.
+When there is very little heterozyosity, the model is not able to differentiate between the homozygous or heterozygous peaks. In this case, the genomescope model predicted 14.6% heterozygosity, which is an unlikely for any organism, especially given it is a hymenopteran genome. Second, this would be an extremely large bumblebee genome, unexpected genome size estimates are also a red flag. Whatever genome we analyse, it's always very useful to have expectations.
 
 </details>
 
@@ -26,20 +26,32 @@ We can adjust the parameters to treat this main peak as the homozygous peak, rat
 2. Download [this k-mer spectrum](https://drive.google.com/file/d/1hCXgvEgFCEIRwGm0k9Kf5op3JYs7D1BC/view?usp=share_link) and fit a model.
 
 <details> 
-  <summary>Can you specify a coverage prior to the model so it converges right? Coverage prior is specified by the parameter `-l`? </summary>
+  <summary>Can you specify a coverage prior to the model so it converges right? Coverage prior is specified by the parameter `-l`. </summary>
 
 ```
 genomescope.R -i iyBomHort1.hist.txt -l 40 -o bumble_l40
 ```
 </details>
 
-TODO add the other figure
+![linear_plot](https://user-images.githubusercontent.com/8181573/218783469-b7ffbcc9-8dcb-491a-9d3d-a87dbefb9d5c.png)
+
+This is more like it.
 
 ### Mercurialis
 
-The second example is Mercurialis ...
+The second example is _Mercurialis_, a nice plant from the spurge family with the monoploid genome size expected to be around 600Mbp. When the genome was [originally published](https://academic.oup.com/genetics/article/214/4/1121/5930543), it contained the default GenomeScope run as follow
+
+![mecurialis_linear_plot](https://user-images.githubusercontent.com/8181573/218790297-b3f72fb1-c7f6-4f0a-b3e8-8fb5a314a3de.png)
 
 
+<details> 
+  <summary>1. What do you think is wrong with this model? </summary>
+
+What happened here is a different story to the bumblebee - the models struggles to converge, because the error, heterozygous and homozygous peaks are blended.
+
+</details>
+ 
+TODO: add later
 
 ### Acer pseudoplantanus
 
