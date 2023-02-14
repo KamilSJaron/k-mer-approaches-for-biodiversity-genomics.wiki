@@ -151,7 +151,8 @@ So, we did not model the error peak, but the coverage and heterozygosity is more
 
 <details> 
   <summary>Solution </summary>
-    It happens that k-mers that are in the dataset once vastly dominate the dataset and totally rescale the y-axis. Furthermore, the full histogram can have thousands or even millions of coverages represented which stretches the x-axis outside of the region of interest. So, those genomic peaks are still there, but just squashed on both axes to a very new pixels. There are tons of ways around that, here is one
+
+It happens that k-mers that are in the dataset once vastly dominate the dataset and totally rescale the y-axis. Furthermore, the full histogram can have thousands or even millions of coverages represented which stretches the x-axis outside of the region of interest. So, those genomic peaks are still there, but just squashed on both axes to a very new pixels. There are tons of ways around that, here is one
 
 ```R
 xlim_range <- c(1, coef(gm3)['kcov'] * 5) # plotting only up to 5x estimated coverage
