@@ -92,12 +92,16 @@ While, the model did converge on the right coverage, by default it excludes some
 genomescope.R -i drAcePsed1.k31.hist.txt -o drAcePsed1_genomescope_l10_round1 -l 10 --num_rounds=1 -n drAcePsed1
 ```
 
+![drAcePsed1_linear_plot](https://user-images.githubusercontent.com/8181573/218800959-5a52b717-fc0f-41f6-913a-d36a9e23dbfc.png)
+
+
 This model looks virually a lot better, but... That's not really the ploidy of tetraploid we would expect.
 
 ```
 genomescope.R -i drAcePsed1.k31.hist.txt -o drAcePsed1_genomescope_l10_round1_p4 -l 10 --num_rounds=1 -p 4 -n drAcePsed1
 ```
 
+![drAcePsed1_linear_plot](https://user-images.githubusercontent.com/8181573/218801000-7ded6b52-7c1b-4c21-9718-767e5d04a3fb.png)
 
 
 </details>
