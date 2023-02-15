@@ -2,8 +2,6 @@ This type of kmer analysis is based on the number of times different k-mers occu
 
 As a general rule, about 15x coverage of the haploid genome is sufficient. 
 
-
-
 ### Mercurialis
 
 The second example is _Mercurialis_, a nice plant from the spurge family with the monoploid genome size expected to be around 600Mbp. When the genome was [originally published](https://academic.oup.com/genetics/article/214/4/1121/5930543), it contained the default GenomeScope run as follow
@@ -14,12 +12,43 @@ The second example is _Mercurialis_, a nice plant from the spurge family with th
 <details> 
   <summary>1. What do you think is wrong with this model? </summary>
 
-What happened here is a different story to the bumblebee - the models struggles to converge, because the error, heterozygous and homozygous peaks are blended.
+What happened here is that the model struggled to converge, because the error, heterozygous and homozygous peaks are blended. If you see a model fit to this-looking k-mer spectra, you should keep in mind it there might be a convergence problem and the best guide is the genome size - which in this particular case is 1/2 of the expectation.
 
 </details>
  
-TODO: add later
+Now that we see GenomeScope probably missed the heterozygosity peak, we would like to help the model to converge. That we can do by specifying a prior for 1n coverage (GenomeScope calls this parameter lambda).
 
+<details> 
+  <summary>2. Download [mecurialis k-mer spectra](https://drive.google.com/file/d/1OI_-3MocrVHghAFH5vPXduZZitaWcgii/view?usp=share_link) and fit there genomescope model with an appropriate coverage prior. </summary>
+
+The coverage prior is specified by parameter `-l`. So the genomescope run will be...
+
+```
+genomescope.R -i fastq_countsM1_31.histo -o mecurialis_genomescope_l9 -l 9
+```
+
+![linear_plot](https://user-images.githubusercontent.com/8181573/218971052-1d3f71dc-052f-49f9-9840-5fcdbba47fb8.png)
+
+</details>
+
+So, first, this model is a lot closer to the expected genome size, I do think we are getting close. But there is one issue here. By default, GenomeScope discards the several low-coverage bins for the purpose of better convergence. That however makes sometimes estimates problematic in cases when those coverages contain lots of true genomic k-mers, like in this case.
+
+To overwrite GenomeScope behavior and get this model to estimate the hetrozygosity from the low coverages too, we need to add `--num_rounds 1` flag. 
+
+<details> 
+  <summary>3. Fit the model so it includes low coverages too. </summary>
+
+```
+genomescope.R -i fastq_countsM1_31.histo -o mecurialis_genomescope_l9_r1/ -l9 --num_rounds 1
+```
+
+![linear_plot](https://user-images.githubusercontent.com/8181573/218974346-7a204d53-fd3c-4ce7-8062-d3aecdfd0637.png)
+
+</details>
+
+Finally, this looks like a model I can get onboard with. As a matter of fact, this (kind of) model was published as a [correction of the original analysis](https://academic.oup.com/genetics/article/214/4/1121/5930543
+). For the record, the analysis back then used a bit different flags because back then the software was still under development.
+ 
 ### Beetle
 
 Here we have an example from the Darwin Tree of Life database, of the Agriotes lineatus beetle (https://tolqc.cog.sanger.ac.uk/darwin/insects/Agriotes_lineatus/). When we initially look at the kmer spectra it appears we have the recommended 15x coverage. However, the model is clearly not fitted properly and we cannot distinuish any peaks. 
