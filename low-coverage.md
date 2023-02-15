@@ -4,7 +4,7 @@ As a general rule, about 15x coverage of the haploid genome is sufficient.
 
 ### Mercurialis
 
-The second example is _Mercurialis_, a nice plant from the spurge family with the monoploid genome size expected to be around 600Mbp. When the genome was [originally published](https://academic.oup.com/genetics/article/214/4/1121/5930543), it contained the default GenomeScope run as follow
+The second example is _Mercurialis_, a nice plant from the spurge family with the monoploid genome size expected to be around 640Mbp [[Obbard et al. 2006](http://www.jstor.org/stable/20443250)]. When the genome was originally published[[Veltsos et al. 2019](https://academic.oup.com/genetics/article/214/4/1121/5930543)], it contained the default GenomeScope run as follow
 
 ![mecurialis_linear_plot](https://user-images.githubusercontent.com/8181573/218790297-b3f72fb1-c7f6-4f0a-b3e8-8fb5a314a3de.png)
 
