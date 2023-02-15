@@ -176,7 +176,8 @@ lines(real_kmer_spec$cov, gm3_y, lty = 2, col = 'red')
 
 You hopefully understand the logic behind the combinatorics of genome modelling. To get a better appreciation of GenomeScope, we recommend reading the [supplementary materials of the original GenomeScope paper](https://academic.oup.com/bioinformatics/article/33/14/2202/3089939) that explains the model in full - e.g. how to extend the same logic to include also genomic duplications, estimating the error rate etc. These models were later extended to polyploids, where the combinatorics gets even wilder, [check for a polyploid versions of the model](https://www.nature.com/articles/s41467-020-14998-3).
 
-☛ ⚒ Fit some [[simple diploid]] (but real) genome models of notorious organisms.
-👉 (lecture) 
-👆☝︎ Go back to Table of Content
-☞ 📖 Read about [[common difficulties in characterisation of diploid genomes using k-mer spectra analysis]]
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 ⚒ Fit some [[simple diploid]] (but real) genome models of notorious organisms.
+
+👉 📖 Read about [[common difficulties in characterisation of diploid genomes using k-mer spectra analysis]]
