@@ -23,14 +23,6 @@ In the output directory we have more information and plots.
 
 ![linear_plot](https://user-images.githubusercontent.com/43171649/215135182-a699381e-ee2b-404c-a1fa-986ff2c2e6f3.png)
 
-```
-histo=$SAMPLE.21.kmc.hist
-output= $SAMPLE_gs_out
-Rscript genomescope.R -i "$histo" -o "$output" -k 21
-```
-
-![linear_plot](https://user-images.githubusercontent.com/43171649/220204145-be92c0fd-7c89-4deb-9aad-87cbc2261aa4.png)
-
 Later tutorials will go into more detail about how to interpret this plot and also how to build it by hand. But for now, you can observe that there is an estimated genome size, estimated heterozygosity, estimated error, etc. 
 
 There are a few parameters in the above example that I'll highlight as especially important. First of all, the -k parameter (in this case set to 21) is the length of k used by KMC. Picking a perfect value of k is not within the scope of this tutorial, but thankfully this theoretically shouldn't matter too much when modeling the genome. That's why we provide the model with the length of k when we run genomescope. On a practical note, the value of k does slightly change the results, but you can think about why that is on your own time. To show how changing k can slightly alter the estimates we can re-run the same test as above, but this time with k=16, and then again with k=31. 
