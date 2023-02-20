@@ -20,6 +20,12 @@ The output from the above commands should look like this:
 
 <img width="667" alt="Screen Shot 2023-01-27 at 10 57 22" src="https://user-images.githubusercontent.com/43171649/215130686-bfbfa553-89df-42c6-ba1d-e71c4bcc0bfe.png">
 
+We can look at the histogram file that was generated with the KMC transform command: 
+
+![Screen Shot 2023-02-20 at 17 30 07](https://user-images.githubusercontent.com/43171649/220207468-8b00028a-f7b0-4162-8487-43e40c1bd7d3.png)
+
+The first column is the coverage, that is how many times a kmer is seen in the set of reads. The second column is the number of kmers that occur that many times. In this case, there are 10693844 kmers that only occur once. As we'll get into later, this is probably because these kmers overlap an error. But for now, just know that this *.hist format should contain two columns, with the coverage in the first column and the frequency in the second. 
+
 This isn't terribly exciting output, however, when we run it through genomescope to build a genome model we can build this more informative plot. This will be discussed in the "simple diploid" example, and is where things start to really get fun! 
 
 To be clear, there are other kmer counting sofwares availble, such as jellyfish. The main point is to obtain the kmer counts and the resulting histogram. It is this histogram that is used for genome modeling. 
