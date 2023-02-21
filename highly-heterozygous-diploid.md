@@ -15,7 +15,9 @@ In both cases the estimated heterozygosity is over 1%.
 Checking the smudgeplots, we see that this is likely a diploid species. 
 <img width="1011" alt="Screen Shot 2023-02-14 at 10 43 17" src="https://user-images.githubusercontent.com/43171649/218786867-a7034ecd-20ce-41a0-947e-a8f3ecc464e4.png">
 
-Since we have two specimens from the same species, can we merge the data together to get more coverage and thus potentially a better model?? 
+
+<details> 
+  <summary>1. Since we have two specimens from the same species, can we merge the data together to get more coverage and thus potentially a better model?? </summary>
 
 No. Or at least, it isn't likely that this would improve the model. It is much more likely that this would result in a hard if not impossible to interpret histogram. This is because the two individuals here have different coverages and different levels of heterozygosity and error. As a fun at-home exercise, you can try merging the reads then re-running kmc and genomescope. 
 
