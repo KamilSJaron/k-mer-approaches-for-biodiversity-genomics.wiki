@@ -2,10 +2,8 @@ In the easiest case, the genome to be modeled is diploid, meaning it only contai
 
 ### Fruit fly
 
-TODO: add this histogram to google dive and link it
-
 Now that we have our kmer histogram in this file SRR9969842.21.kmc.hist we can start modeling! 
-If you don't want to download the raw reads, you can download a copy of the kmer histogram here: TODO
+If you don't want to download the raw reads, you can download a copy of the kmer histogram here: https://drive.google.com/file/d/1ZCJdiBDpuXtJkNM-qBWIEUeWwarCYvYW/view?usp=sharing
 
 Next we can use genomescope to plot the histogram and help us model the genome. 
 
