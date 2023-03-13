@@ -1,7 +1,14 @@
-Choice of a k-mer counter is somewhat arbitrary, but there might be a good reason to chose one over the other. 
+Choice of a k-mer counter is somewhat arbitrary, but there might be a good reason to chose one over the other. Some of them are easy to use, some are very very fast, some allow more detailed investigation of repetitiveness and some created a good compromise between speed and purposeful k-mer spectrum.
 
-https://kamilsjaron.github.io/posts/2021/12/2021-12-14-testing-fastk-on-a-difficult-genome/
+If you want to know details about speed of individual k-mer counters, check this [benchmarking blogpost](https://kamilsjaron.github.io/posts/2021/12/2021-12-14-testing-fastk-on-a-difficult-genome/
+), but in general, FastK and KMC are very fast, but a bit harder to use. Jellyfish is in comparison to them a bit slow, but very much plug nad play. Both FastK and KMC are a lot more powerful and if you have more specific k-mer tasks, you might want to use one of the more advanced tools.
 
+```
+FastK -v -t1 -k17 -M120 -T4 data/Pvir1/raw_reads/* -Ndata/Pvir1/FastK_Table
+Histex -G data/Pvir1/FastK_Table | GeneScopeFK -o data/Pvir1/GenomeScopeFK/ -k 17
+```
+
+### FastK
 
 ### KMC 
 
