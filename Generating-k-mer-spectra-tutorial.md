@@ -1,3 +1,8 @@
+Choice of a k-mer counter is somewhat arbitrary, but there might be a good reason to chose one over the other. 
+
+https://kamilsjaron.github.io/posts/2021/12/2021-12-14-testing-fastk-on-a-difficult-genome/
+
+
 ### KMC 
 
 The first step assumes that you already have obtained the raw sequencing reads  
@@ -30,8 +35,13 @@ This isn't terribly exciting output, however, when we run it through genomescope
 
 To be clear, there are other kmer counting sofwares availble, such as jellyfish. The main point is to obtain the kmer counts and the resulting histogram. It is this histogram that is used for genome modeling. 
 
-Should contain all major software choices:
- https://kamilsjaron.github.io/posts/2021/12/2021-12-14-testing-fastk-on-a-difficult-genome/
+### Jellyfish
+
+```
+jellyfish count -C -m 21 -s 1000000000 -t 8 *.fastq -o kmer_counts.jf
+jellyfish histo kmer_counts.jf > kmer_k21.hist
+```
+
 
 
 💡 You can reduce the size of k-mer histogram files if you remove all the lines with 0 frequency. That can be easily done with basic bash commands
