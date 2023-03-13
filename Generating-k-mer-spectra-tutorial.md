@@ -32,3 +32,10 @@ To be clear, there are other kmer counting sofwares availble, such as jellyfish.
 
 Should contain all major software choices:
  https://kamilsjaron.github.io/posts/2021/12/2021-12-14-testing-fastk-on-a-difficult-genome/
+
+
+💡 You can reduce the size of k-mer histogram files if you remove all the lines with 0 frequency. That can be easily done with basic bash commands
+
+```
+awk '{ if ($2 != '0') { print $0}  }' kmer_k21.hist > kmer_k21_reduced.hist
+```
