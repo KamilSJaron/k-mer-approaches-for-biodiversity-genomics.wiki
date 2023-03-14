@@ -36,6 +36,12 @@ Here are introductory materials to the world of k-mers in genomics. The series o
  - [[Introduction to k-mers for analyzing skimming data]]
  - [[Advanced use of k-mers for analyzing skimming data]]
 
+
+
+ - [[Installation of the kmer_tools conda evironment]]
+ - [[Other k-mer resources]]
+
+
 # ARCHIVE
 
 The content of previous versions of these tutorials (namely, the ttorials used in the 2021 OH-KNOW workshop), are available in the [[archive|_ARCHIVE]]
