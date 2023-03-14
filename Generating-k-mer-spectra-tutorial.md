@@ -44,11 +44,20 @@ To be clear, there are other kmer counting sofwares availble, such as jellyfish.
 
 ### Jellyfish
 
+Jellyfish is probably the easiest k-mer to set up and use. It is fairly old, but the performance is not bad, if you have only a few small genomes and if you know that all you want is a k-mer histogram, it might be just the right tool for you. Just like other tools, Jellyfish is available via conda
+
+```
+conda install -c bioconda jellyfish # or mamba
+```
+
+You create a jellyfish database of k-mers. You want canonical k-mers (`-C`) and you need to specify the lenght of `k` (parameter `-m`). For jellyfish you need to specify the initial hash size to a large number (`-s`) and the number of threads (`-t`). The rest are all the reads for the database and the output database name (`-o`). The k-mer histogram part is then fairly intuitive.
+
 ```
 jellyfish count -C -m 21 -s 1000000000 -t 8 *.fastq -o kmer_counts.jf
 jellyfish histo kmer_counts.jf > kmer_k21.hist
 ```
 
+---
 
 
 💡 You can reduce the size of k-mer histogram files if you remove all the lines with 0 frequency. That can be easily done with basic bash commands
