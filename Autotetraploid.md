@@ -31,7 +31,7 @@ kmc_tools transform kmer_counts histogram kmer_k21.hist -cx10000
 genomescope.R -i kmer_k21.hist -k 21 -p 4 -o . -n Scer_genomescope
 ```
 
-![strange_genomescope](https://user-images.githubusercontent.com/8181573/82441921-a0193580-9a96-11ea-8719-a891a35ac230.png)
+![reannotated_smudgeplot](https://user-images.githubusercontent.com/8181573/82443054-bf18c700-9a98-11ea-8d6b-e23cb700510f.png)
 
 </details>
 
@@ -39,8 +39,7 @@ TODO: double check generation
 TODO: add interpretation
 
 
-
-There is [an open issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid saccharomyces [[Knaus et al 2018]](https://www.frontiersin.org/articles/10.3389/fgene.2018.00123/full).
+This strain in particular gave people a bit of a headache, there was [an open issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid saccharomyces [[Knaus et al 2018]](https://www.frontiersin.org/articles/10.3389/fgene.2018.00123/full).
 
 ![strange_smudgeplot](https://user-images.githubusercontent.com/5849554/81441461-ad453480-9126-11ea-8b27-bc1bd70b9069.png)
 
@@ -79,6 +78,6 @@ smudgeplot.py plot -o saccharomyces_L15_n17 -n 17 -t "yeast" kmer_pairs_coverage
 
 and there you go...
 
-![reannotated_smudgeplot](https://user-images.githubusercontent.com/8181573/82443054-bf18c700-9a98-11ea-8d6b-e23cb700510f.png)
+
 
 we get a tetraploid smudgeplot.
