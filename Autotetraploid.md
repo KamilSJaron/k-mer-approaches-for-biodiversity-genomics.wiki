@@ -2,11 +2,9 @@
 
 Autotetraploids are polyploids that originated via whole genome duplication event, assuming this is happening for a few generations, but not too many, the four haplotypes are more or less just a random selection of alleles on each haplotype, meaning there won't be any structure to them. This is of course a bit simplistic, because in nature polyploids, regardless of their origin, re-diplodise over time and eventually evolve a structure to their perfectly 4-way-symmetrical genome.
 
-One of the very nice polyploids are yeast - those come in all sorts ploidies with all sorts of origins.
-
 ### Autotetraploid yeast
 
-Analysing a yeast has one more advantage. The genome is so small that it's not much computation to do everything on your own. So here we show even generating the k-mer spectra using KMC, alternatively you can download the k-mer spectra from [Google Drive](https://drive.google.com/file/d/19WTvI5XdrPS98jTPfqBHnNZUgqeX5XwS/view?usp=share_link). If you want to practice. Start by getting the data
+Let's start with a supposedly tetraploid strain of saccharomyces [[Knaus et al 2018]](https://www.frontiersin.org/articles/10.3389/fgene.2018.00123/full). Yeast are amazing for studying ploidy - those come in all sorts ploidies with all sorts of origins and have one more advantage... The genome is so small that it's not much computation to do everything on your own. We show even generating the k-mer spectra using KMC. Start by getting the data
 
 ```
 wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/001/SRR3265401/SRR3265401_1.fastq.gz
@@ -24,6 +22,8 @@ kmc_tools transform kmer_counts histogram kmer_k21.hist -cx10000
 ```
 </details>
 
+Alternatively you can download the k-mer spectra from [Google Drive](https://drive.google.com/file/d/19WTvI5XdrPS98jTPfqBHnNZUgqeX5XwS/view?usp=share_link).
+
 <details> 
   <summary>Now, let's fit a default tetraploid GenomeScope model and see what happens. </summary>
 
@@ -31,15 +31,19 @@ kmc_tools transform kmer_counts histogram kmer_k21.hist -cx10000
 genomescope.R -i kmer_k21.hist -k 21 -p 4 -o . -n Scer_genomescope
 ```
 
-![reannotated_smudgeplot](https://user-images.githubusercontent.com/8181573/82443054-bf18c700-9a98-11ea-8d6b-e23cb700510f.png)
+![strange_genomescope2](https://user-images.githubusercontent.com/8181573/82442622-ee7b0400-9a97-11ea-8a22-c1990e7348ce.png)
 
 </details>
 
-TODO: double check generation
+TODO: double check generation, might need coverage prior
 TODO: add interpretation
 
+-
+-
 
-This strain in particular gave people a bit of a headache, there was [an open issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid saccharomyces [[Knaus et al 2018]](https://www.frontiersin.org/articles/10.3389/fgene.2018.00123/full).
+Here we took a shortcut. We knew this is an autotetraploid and we right away fit the right model. But what if don't know all that? The two peaks on the left of the main peak are a bit puzzling, are both of the part of the genome? How do we know?
+
+[analysed](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647)
 
 ![strange_smudgeplot](https://user-images.githubusercontent.com/5849554/81441461-ad453480-9126-11ea-8b27-bc1bd70b9069.png)
 
@@ -78,6 +82,6 @@ smudgeplot.py plot -o saccharomyces_L15_n17 -n 17 -t "yeast" kmer_pairs_coverage
 
 and there you go...
 
-
+![reannotated_smudgeplot](https://user-images.githubusercontent.com/8181573/82443054-bf18c700-9a98-11ea-8d6b-e23cb700510f.png)
 
 we get a tetraploid smudgeplot.
