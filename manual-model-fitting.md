@@ -25,7 +25,7 @@ frequency ~ 1n peak +
             2n peak
 ```
 
-We could chose from various distributions to model the two peaks, but it just happens, that negative binomial, fits sequencing coverage very well. Negative bionomial has usually two parameters stopping parameter and the success probability, however, that is not a convinient notion for us, we will therefore use a reparametrised version of negative binomial with _mean_ 'mu', and 'size', the _dispersion parameter_. So in our model, we will fit mean, and the _dispersion parameter_ and the model can look like this
+We could choose from various distributions to model the two peaks, but it just happens, that negative binomial, fits sequencing coverage very well. Negative bionomial has usually two parameters stopping parameter and the success probability, however, that is not a convinient notion for us, we will therefore use a reparametrised version of negative binomial with _mean_ 'mu', and 'size', the _dispersion parameter_. So in our model, we will fit mean, and the _dispersion parameter_ and the model can look like this
 
 ```
 Probability ~ α NB(  kcov, dispersion) +
