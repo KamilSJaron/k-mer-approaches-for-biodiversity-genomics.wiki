@@ -48,10 +48,14 @@ NCBI fasta files are 'interleaved' - simply put, the sequence comes in multiple 
 awk '{if(NR==1) {print $0} else {if($0 ~ /^>/) {print "\n"$0} else {printf $0}}}' scalesia.fna > scalesia.deinterleaved.fna
 ```
 Now, we obtain a index of the chromosomes, and we modify the names.
-
 ```
 grep "chr" scalesia.deinterleaved.fna | \
 sed "s/.*chr/chr/; s/,.*/_/" > ../01_separating_genome/chromosome.ids.tsv
+```
+
+I will also replace the "," by "_" from the headers so we operate with easier characters.
+```
+sed -i "s/,/_/g" scalesia.deinterleaved.fna
 ```
 
 Look into the file.
@@ -70,7 +74,7 @@ Now I will make a while loop, which will work on the genome file (scalesia.deint
 ```
 while read chr; do \
 echo "Working on $chr" ; \
-grep --no-group-separator -A 1 "$chr" scalesia.deinterleaved.fna > ../01_separating_genome/${chr$}.fa; \
+grep --no-group-separator -A 1 "$chr" scalesia.deinterleaved.fna > ../01_separating_genome/${chr}.fa; \
 done < ../01_separating_genome/chromosome.ids.tsv
 ```
 
