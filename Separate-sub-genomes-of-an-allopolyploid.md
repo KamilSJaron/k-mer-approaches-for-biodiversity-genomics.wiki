@@ -225,4 +225,4 @@ hclust_avg <- hclust(dist_transversed_squeaky_cleaned_df)
 plot(hclust_avg, main="13bp kmers at least 100x per chromossome, no missing data; scalesia")
 ```
 ![Subgenomes](https://github.com/KamilSJaron/oh-know/assets/20044964/96220520-574d-4a98-95ec-3bbd8c2ea850)
-You see the two separate groupings? They're your subgenomes.
+You see the two separate groupings: (c20, c12, c11), (c19, c1, c5)? They're your subgenomes!
