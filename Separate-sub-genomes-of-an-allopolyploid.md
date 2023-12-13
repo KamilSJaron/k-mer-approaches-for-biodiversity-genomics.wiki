@@ -106,7 +106,9 @@ done
 What we are doing now is to retrieve human-readable (also R-readable) data from jellyfish using its "dump" function.
 Here, again, you could tweet some of the parameters. I am using a column format (-c), and only _k-mers_ present >100 times. Since the point of subgenome separation is to retrieve transposable elements, we are looking for regions of the genome that have high counts.
 
+```
 for i in 02_jellyfish_counts/*jf; do \
 echo $i; \
 jellyfish dump -c -L 100 $i > 03_jellyfish_dumps/${i#*/}.dumps.larger100.col; \
 done
+```
