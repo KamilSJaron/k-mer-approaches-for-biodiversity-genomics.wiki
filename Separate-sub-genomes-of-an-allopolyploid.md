@@ -9,13 +9,28 @@
 
 
 # TEORY
-YOUTUBE LINK
+[Youtube](https://www.youtube.com/watch?v=JKWCdnrkmdQ&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=7)
 
-# Practical exercise
+Polyploid chromosome-resolved genome assemblies have (finally!) become a reality in biology research. A polyploid genome contains two (or more) 'subgenomes', each comprising a set of chromosomes. It's crucial to distinguish between two types of polyploids: autopolyploids, which arise from a single species doubling its chromosome number, and allopolyploids, which emerge from the hybridization of two distinct species. This tutorial will focus exclusively on allopolyploids.
 
-## Before you start.
+We can represent the evolutionary history of an allopolyploid lineage as follows:
 
-What do you need a priori - we need to know homeologs. This can be done with synteny. List the homeologs here.
+![Representation of the evolutionary history of an allopolyploid lineage](https://github.com/KamilSJaron/oh-know/assets/20044964/b51c3bc5-3939-48cc-8f11-782b6c179ea0)
+
+Note the period of divergence between the allopolyploid lineages (ancestral lineages A and B) and consider the accumulation of transposable elements (TEs; consider this before reading the spoilers just below ;) ).
+
+Spoilers: During the initial phase, TE accumulation will be similar for A and B. During the second phase, distinct TEs will accumulate on the genomes of lineages A and B, as they are separate lineages. During the third phase, both subgenomes will possess common TEs once more.
+
+In this tutorial, we will retrieve the subgenomes from A and B by identifying "fossil transposable elements" – ancestral transposable elements that accumulated separately in subgenomes (ancestral lineages) A and B. We will do so by fishing out _k-mers_ with two properties:
+* Highly represented (some TEs tend to have repeats that are highly represented when decomposed in _k-mers_)
+* Distinct between homeolog pairs (i.e. groups - pairs, trios - of chromosomes in the same species that originated by speciation and were brought back together in the same genome by allopolyploidization
+
+Before embarking on this analysis, you need to determine the homeolog pairings. For instance, if you have six chromosomes and a allopolyploid with two subgenomes, you need to identify the three pairs. This can be accomplished using UCEs (ultra-conserved elements), COS (conserved ortholog sequences), or synteny/circos. Consult [Cerca et al](https://www.nature.com/articles/s41467-022-31280-w) for detailed instructions and literature.
+
+
+
+
+# Practical part
 
 ## 1. First, we organize our working area.
 ```
