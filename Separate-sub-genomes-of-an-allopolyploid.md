@@ -116,3 +116,113 @@ echo $i; \
 jellyfish dump -c -L 100 $i > 03_jellyfish_dumps/${i#*/}.dumps.larger100.col; \
 done
 ```
+
+Before we move onto R, we will clean the files, by adding headers and replacing spaces " " with tabs "\t".
+```
+touch header; echo "information" >> header
+for i in *col; do echo $i; cat header $i > tmp; mv tmp $i; sed -i "s/ /\t/; s/information/kmer\tfrequency/" $i; done
+```
+
+This is how the files should look like:
+```
+kmer    frequency
+AAAAAAAAAAAAA   2253
+AAAAAAAAAAAAC   504
+AAAAAAAAAAAAG   237
+AAAAAAAAAAAAT   214
+AAAAAAAAAAACA   338
+```
+
+## 6. Sixth, we move on to R to do a hierarchical clustering and a plot.
+
+Setting up your environment. We only need to install tidyverse, which is an excellent package.
+```
+getwd()
+setwd("/Users/josecer/OneDrive - Universitetet i Oslo/tmp/tutorial") # Navigate to the folder where you have the col data.
+library(tidyverse) # Load up your library
+```
+
+
+I will explain one pair.
+The code below will create an object a variable called s12 and s25 based on the files (ScDrF4C_12.jf.dumps.larger100.col)). We specify it is separated by tabs , and header is true. The weird symbol (%>%) is a pipe (|) provided by tidyverse, and then we rename the column
+```
+c12<-read.table("./chr_12_.jf.dumps.larger100.col",sep="\t", header=T) %>%
+  rename(c12=frequency)
+c19<-read.table("./chr_19_.jf.dumps.larger100.col",sep="\t",header=T)  %>%
+  rename(c19=frequency)
+```
+
+We merge both datasets on an object called pair01
+```
+pair01<-full_join(c12, c19, by="kmer")
+```
+
+We now filter for _k-mers_ that are either twice-represented on a member of the pair. E.g.:
+where c12 = 101, and c19 = 300 (keep)
+where c12 = 1000, and c19 = 1900 (remove)
+where c12 = 500, and c25 = 201 (keep)
+where c12 = 600, and c25 = 1004 (remove)
+
+```
+filtered_pair01<- pair01 %>% filter(c12 > 2*c19 | c19 > 2*c12)
+nrow(filtered_pair01)
+```
+
+I will repeat the code for two other pairs. I will not do the whole genome here for the interest of the tutorial not becoming too big :-)
+
+```
+11-5
+
+
+c20<-read.table("./chr_20_.jf.dumps.larger100.col",sep="\t", header=T) %>%
+  rename(c20=frequency)
+c1<-read.table("./chr_1_.jf.dumps.larger100.col",sep="\t",header=T)  %>%
+  rename(c1=frequency)
+pair02<-full_join(c20, c1, by="kmer")
+filtered_pair02<- pair02 %>% filter(c20 > 2*c1 | c1 > 2*c20)
+nrow(filtered_pair02)
+
+
+c11<-read.table("./chr_11_.jf.dumps.larger100.col",sep="\t", header=T) %>%
+  rename(c11=frequency)
+c5<-read.table("./chr_5_.jf.dumps.larger100.col",sep="\t",header=T)  %>%
+  rename(c5=frequency)
+pair03<-full_join(c11, c5, by="kmer")
+filtered_pair03<- pair03 %>% filter(c11 > 2*c5 | c5 > 2*c11)
+nrow(filtered_pair03)
+```
+
+We make a merged dataframe.
+```
+df<-full_join(filtered_pair01, filtered_pair02, by="kmer") %>%
+  full_join(filtered_pair03, by="kmer")
+```
+
+Prepare ourselves for plotting
+par(mfrow=c(1,1))
+
+It is my experience that it is best to remove missing data. You may need to play here with your data (i.e. skip or keep this).
+```
+cleaned_df<-df[complete.cases(df), ]
+```
+
+We add names to the rownames, and clean the last column
+```
+rownames(cleaned_df)<-cleaned_df$kmer
+squeaky_cleaned_df<-cleaned_df[,-1]
+```
+
+We transverse it so we can do a hierarchical clustering)
+```
+transversed_squeaky_cleaned_df<-t(squeaky_cleaned_df)
+```
+
+We calculate distances between variables, make a hierarchical clustering, and plot it.
+
+```
+dist_transversed_squeaky_cleaned_df <- dist(transversed_squeaky_cleaned_df)
+hclust_avg <- hclust(dist_transversed_squeaky_cleaned_df)
+plot(hclust_avg, main="13bp kmers at least 100x per chromossome, no missing data; scalesia")
+```
+![Subgenomes](https://github.com/KamilSJaron/oh-know/assets/20044964/96220520-574d-4a98-95ec-3bbd8c2ea850)
+You see the two separate groupings? They're your subgenomes.
