@@ -1,5 +1,5 @@
-# TEORY
-[Youtube](https://www.youtube.com/watch?v=JKWCdnrkmdQ&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=7)
+# Teory
+[Youtube explanation](https://www.youtube.com/watch?v=JKWCdnrkmdQ&list=PL-_gg7O4EMWbFLTdqr501tjNJ1xq43BqA&index=7)
 
 Polyploid chromosome-resolved genome assemblies have (finally!) become a reality in biology research. A polyploid genome contains two (or more) 'subgenomes', each comprising a set of chromosomes. It's crucial to distinguish between two types of polyploids: autopolyploids, which arise from a single species doubling its chromosome number, and allopolyploids, which emerge from the hybridization of two distinct species. This tutorial will focus exclusively on allopolyploids.
 
