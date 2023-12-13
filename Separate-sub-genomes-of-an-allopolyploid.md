@@ -85,3 +85,20 @@ chr_11_.fa
 chr_12_.fa
 ...
 chr_34_.fa
+
+## 4. Forth, now we do K-mer counting.
+Remember that for your own genomes you may want to try different _k-mer_ sizes. I used 13 since there was a lot of divergence in the _Scalesia atractyloides_ subgenomes, and _k-mer_ 25 gave me no results.
+
+For this step we need [Jellyfish](https://github.com/gmarcais/Jellyfish). I used version 2.2.10, but novel versions may be faster.
+Here, you may want to play with the parameters. I am using 20 cpus (-t 20), a _k-mer_ size of 13 (-m 13)
+Also, notice I used unix to create a new name for the files ("newname"). In essence chr_24_.fa creates chr_24_.jf
+
+```
+for i in 01_separating_genome/*fa; do \
+echo $i; newname=$(echo ${i#*/} | sed "s/\.fa/.jf/"); \
+jellyfish count -m 13 -s 100M -o 02_jellyfish_counts/$newname -t 20 $i; \
+done
+
+```
+
+The output of jellyfish will be _k-mer_ counts.
