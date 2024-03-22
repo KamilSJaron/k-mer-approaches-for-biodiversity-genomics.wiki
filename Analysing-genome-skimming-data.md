@@ -4,9 +4,23 @@ This section is presenting you a suite of methods developed for work with genome
 
 The theory for the five tutorials is split in two lectures. The ⚒ [[Phylogenetic placement of samples (Skmer)]] and ⚒ [[Estimating genomic distance (APPLES)]] are covered in [the first lecture]((https://youtu.be/jYt28lTkAvg)) (and corresponding [slides](https://github.com/KamilSJaron/oh-know/blob/main/figures/Skimming.pdf)). The ⚒ [[Double phylogenetic placement of mixed samples (MISA)]], ⚒ [[Genome size estimation of skimming data (RESPECT)]], and ⚒ [[Contamination in skimming data (CONSULT)]] are covered in [the second lecture](https://youtu.be/exoaK_D0mnc) (corresponding [slides](https://github.com/KamilSJaron/oh-know/blob/main/figures/Skimming-advanced.pdf)).
 
+## Install tools
+
 Here are the instructions for 🖥️[[Installation of tools to work with skimming data]].
 
-## Papers:
+## Download data for the tutorials
+
+~~~bash
+### Obtain yeast genomes as test case
+wget https://github.com/balabanmetin/yeast-genomes/raw/master/yeast-genomes.tar.bz2
+tar xvfj yeast-genomes.tar.bz2
+
+du -sm genomes/*/*
+
+head genomes/Saccharomyces_kudriavzevii/GCA_900682665.1_SKCA111_genomic.fna
+~~~
+
+## Papers
 * Skmer:
     * S. Sarmashghi, K. Bohmann, M. T. P Gilbert, V. Bafna, and S. Mirarab. “**Skmer**: Assembly-Free and Alignment-Free Sample Identification Using Genome Skims.” Genome Biology Vol. 20, no. 1 (2019): pp. 34. doi:10.1186/s13059-019-1632-4.
 * APPLES:
