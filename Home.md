@@ -35,8 +35,10 @@ Here are introductory materials to the world of k-mers in genomics. The series o
       * 🖥️ [[Installation of tools to work with skimming data]]
 
 **Separation of chromosomes**
- - [[Separate sub-genomes of an allopolyploid]]
- - [[Separating chromosomes by comparison of sequencing libraries]]
+ - 📖[[Separate sub-genomes of an allopolyploid]]
+ - 📖[[Separating chromosomes by comparison of sequencing libraries]]
+      * ⚒ [[Sex chromosomes]]
+      * ⚒ [[Germ-line restricted chromosomes]]
 
 **Others**
 
