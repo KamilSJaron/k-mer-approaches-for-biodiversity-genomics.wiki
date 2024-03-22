@@ -30,9 +30,9 @@ Here are introductory materials to the world of k-mers in genomics. The series o
  - 📖 [[Analysing genome skimming data]]
       * ⚒ [[Phylogenetic placement of samples (Skmer)]]
       * ⚒ [[Estimating genomic distance (APPLES)]]
-      * ⚒ [[Double phylogenetic placement of mixed samples]]
-      * ⚒ [[Genome size estimation of skimming data]]
-      * ⚒ [[Contamination in skimming data]]
+      * ⚒ [[Double phylogenetic placement of mixed samples (MISA)]]
+      * ⚒ [[Genome size estimation of skimming data (RESPECT)]]
+      * ⚒ [[Contamination in skimming data (CONSULT)]]
       * 🖥️ [[Installation of tools to work with skimming data]]
 
 **Separation of chromosomes**
