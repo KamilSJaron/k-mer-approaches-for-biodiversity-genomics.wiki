@@ -3,6 +3,22 @@
 The following steps show how to install the tools.
 * If you are unable to follow some of the steps, a lot of the outputs (all the smaller files) are provided here as a zip file you can download: [Skmer+APPLES+tutorial-smallfiles.zip](https://github.com/KamilSJaron/oh-know/blob/main/data/Skmer%2BAPPLES%2Btutorial-smallfiles.zip)
 
+Main tools:
+
+* [Skmer](https://github.com/shahab-sarmashghi/Skmer)
+* [APPLES](https://github.com/balabanmetin/apples)
+* [MISA](https://github.com/balabanmetin/misa)
+* [RESPECT](https://github.com/shahab-sarmashghi/RESPECT.git)
+* [CONSULT](https://github.com/noraracht/CONSULT)
+
+Other tools we will use:
+
+* [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
+* [Kraken-II](https://github.com/DerrickWood/kraken2/wiki/Manual)
+* [FastME](http://www.atgc-montpellier.fr/fastme/binaries.php)
+* [FastTree-II](http://www.microbesonline.org/fasttree)
+* [guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html)
+* [Newick utilities](https://github.com/tjunier/newick_utils/wiki)
 
 ## Install on a new machine or locally
 * Instructions shown below work on Linux. Some changes are needed for MAC and Windows. See comments.
