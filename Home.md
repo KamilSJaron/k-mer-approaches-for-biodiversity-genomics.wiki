@@ -37,8 +37,11 @@ Here are introductory materials to the world of k-mers in genomics. The series o
 **Separation of chromosomes**
  - 📖[[Separate sub-genomes of an allopolyploid]]
  - 📖[[Separating chromosomes by comparison of sequencing libraries]]
-      * ⚒ [[Sex chromosomes]]
-      * ⚒ [[Germ-line restricted chromosomes]]
+      * ⚒ [[Extracting sex chromosome k-mers from a male and female sample]]
+      * ⚒ [[Extract k-mers specific to germ-line restricted chromosomes]]
+      * ⚒ [[Comparing k-mer content of multiple individuals]]
+      * ⚒ [[Matching k-mers to a reference]]
+      * ⚒ [[Matching k-mers to sequencing reads]]
 
 **Others**
 
