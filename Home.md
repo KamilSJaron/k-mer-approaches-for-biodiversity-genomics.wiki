@@ -27,15 +27,17 @@ Here are introductory materials to the world of k-mers in genomics. The series o
  - 📖 [[Genome modeling as a quality control]]
       * ⚒ [[Contamination]] (pitfall)
       * ⚒ [[k-mers in an assembly]] (Mercury/KAT)
+ - 📖 [[Analysing genome skimming data]]
+      * ⚒ [[Phylogenetic placement of samples (Skmer)]]
+      * ⚒ [[Estimating genomic distance (APPLES)]]
+      * ⚒ [[Double phylogenetic placement of mixed samples]]
+      * ⚒ [[Genome size estimation of skimming data]]
+      * ⚒ [[Contamination in skimming data]]
+      * 🖥️ [[Installation of tools to work with skimming data]]
 
 **Separation of chromosomes**
  - [[Separate sub-genomes of an allopolyploid]]
  - [[Separating chromosomes by comparison of sequencing libraries]]
-
-**Analysis of skimming data**
- - [[Introduction to k-mers for analyzing skimming data]]
- - [[Advanced use of k-mers for analyzing skimming data]]
-
 
 **Others**
 
