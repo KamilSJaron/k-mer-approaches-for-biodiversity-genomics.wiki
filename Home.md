@@ -28,8 +28,7 @@ Here are introductory materials to the world of k-mers in genomics. The series o
       * ⚒ [[Contamination]] (pitfall)
       * ⚒ [[k-mers in an assembly]] (Mercury/KAT)
  - 📖 [[Analysing genome skimming data]]
-      * ⚒ [[Phylogenetic placement of samples (Skmer)]]
-      * ⚒ [[Estimating genomic distance (APPLES)]]
+      * ⚒ [[Phylogenetic placement of samples (Skmer) & estimating genomic distance (APPLES)]]
       * ⚒ [[Double phylogenetic placement of mixed samples (MISA)]]
       * ⚒ [[Genome size estimation of skimming data (RESPECT)]]
       * ⚒ [[Contamination in skimming data (CONSULT)]]
