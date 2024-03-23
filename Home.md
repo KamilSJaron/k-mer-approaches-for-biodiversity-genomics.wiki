@@ -23,7 +23,7 @@ Here are introductory materials to the world of k-mers in genomics. The series o
  - 📖 [[Characterization of polyploid genomes using k mer spectra analysis]]
       * ⚒ [[Autotetraploid]]
       * ⚒ [[Allotetraploid]]
-      * ⚒ [[Estimating ploidy]]
+      * ⚒ [[Estimating ploidy]] (smudgeplot)
  - 📖 [[Genome modeling as a quality control]]
       * ⚒ [[Contamination]] (pitfall)
       * ⚒ [[k-mers in an assembly]] (Mercury/KAT)
@@ -39,8 +39,8 @@ Here are introductory materials to the world of k-mers in genomics. The series o
  - 📖[[Separating chromosomes by comparison of sequencing libraries]]
       * ⚒ [[Extracting sex chromosome k-mers from a male and female sample|Extracting-sex-chromosome-k‐mers-from-a-male-and-female-sample]]
       * ⚒ [[Extract k-mers specific to germ-line restricted chromosomes|Extract-k‐mers-specific-to-germ‐line-restricted-chromosomes]]
-      * ⚒ [[Matching k-mers to a reference|Matching-k‐mers-to-a-reference]]
-      * ⚒ [[Matching k-mers to sequencing reads|Matching-k‐mers-to-sequencing-reads]]
+      * ⚒ [[Matching k-mers to a reference|Matching-k‐mers-to-a-reference]] (bwa-mem)
+      * ⚒ [[Matching k-mers to sequencing reads|Matching-k‐mers-to-sequencing-reads]] (cookiecutter)
 
 **Others**
 
