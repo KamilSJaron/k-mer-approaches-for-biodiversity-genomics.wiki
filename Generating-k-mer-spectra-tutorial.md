@@ -65,3 +65,9 @@ jellyfish histo kmer_counts.jf > kmer_k21.hist
 ```
 awk '{ if ($2 != '0') { print $0}  }' kmer_k21.hist > kmer_k21_reduced.hist
 ```
+
+### What's next
+
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 📖 Read about modeling with k-mer spectra here [[Basics of genome modeling]]
