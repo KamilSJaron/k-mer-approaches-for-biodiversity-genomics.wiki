@@ -39,7 +39,7 @@ Let's keep looking at other examples...
 
 👆 Go back to [[Table of Content|home#table-of-content]]
 
-👉 ⚒ Fit some [[Highly heterozygous diploid]] genome models of notorious organisms.
+👉 ⚒ Fit some [[highly heterozygous diploid]] genome models of notorious organisms.
 
 👉 📖 Read about [[Characterization of polyploid genomes using k mer spectra analysis]]
 
