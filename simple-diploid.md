@@ -3,7 +3,7 @@ In the easiest case, the genome to be modeled is diploid, meaning it only contai
 ### Fruit fly
 
 Now that we have our kmer histogram in this file SRR9969842.21.kmc.hist we can start modeling! 
-If you don't want to download the raw reads, you can download a copy of the kmer histogram here: https://drive.google.com/file/d/1ZCJdiBDpuXtJkNM-qBWIEUeWwarCYvYW/view?usp=sharing
+If you don't want to download the raw reads, you can download a copy of the kmer histogram [here] (https://drive.google.com/file/d/1ZCJdiBDpuXtJkNM-qBWIEUeWwarCYvYW/view?usp=sharing).
 
 Next we can use genomescope to plot the histogram and help us model the genome. 
 
@@ -59,7 +59,7 @@ Why would you ever want to truncate the .hist file?? Because it makes the file s
 
 ### Human
 
-To see an example of this in a human cell line, Figure 8a contains a genomescope plot for CHM13 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7484160/). CHM13 is a haploid human cell line used to complete the first Telomere-to-Telomere human reference. The Miga et al. paper from 2020 used GenomeScope 1.0 on 10x Genomics reads from the CHM13 cell line. As expected in an entirely haploid cell line, there was virtually no estimated heterozygosity. 
+To see an example of this in a human cell line, Figure 8a contains a genomescope plot for CHM13 (from [Miga et al., 2020] (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7484160/)). CHM13 is a haploid human cell line used to complete the first Telomere-to-Telomere human reference. The Miga et al. paper from 2020 used GenomeScope 1.0 on 10x Genomics reads from the CHM13 cell line. As expected in an entirely haploid cell line, there was virtually no estimated heterozygosity. 
 
 ### What's next
 Now that you have got an idea of how model fitting works and have seen a few examples, let's look into trickier genomes in the next sections, where will provide examples of genomes with very different characteristics.
