@@ -19,7 +19,7 @@ What happened here is that the model struggled to converge, because the error, h
 Now that we see GenomeScope probably missed the heterozygosity peak, we would like to help the model to converge. That we can do by specifying a prior for 1n coverage (GenomeScope calls this parameter lambda).
 
 <details> 
-  <summary>2. Download [mecurialis k-mer spectra](https://drive.google.com/file/d/1OI_-3MocrVHghAFH5vPXduZZitaWcgii/view?usp=share_link) and fit there genomescope model with an appropriate coverage prior. </summary>
+  <summary>2. Download the [mecurialis 31-mer spectra](https://drive.google.com/file/d/1OI_-3MocrVHghAFH5vPXduZZitaWcgii/view?usp=share_link) and fit there genomescope model with an appropriate coverage prior. </summary>
 
 The coverage prior is specified by parameter `-l`. So the genomescope run will be...
 
