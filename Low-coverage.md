@@ -61,3 +61,12 @@ By examining the transformed plot, where the y-axis is frequency*coverage rather
 
 The first defined peak occurs at ~7x coverage, which is likely not enough to clearly distinguish the heterozygous and homozygous kmer peaks. 
 
+
+### What's next
+Let's look into a different example, now a very homozygous diploid genome
+
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 ⚒ Adjust the model for a highly homozygous (diploid) genome [here](https://github.com/KamilSJaron/oh-know/wiki/very-homozygous-diploid).
+
+👉 📖 Read about [[Characterization of polyploid genomes using k mer spectra analysis]]
