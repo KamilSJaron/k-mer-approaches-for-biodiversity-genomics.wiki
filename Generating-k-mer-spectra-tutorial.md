@@ -3,12 +3,12 @@ Choice of a k-mer counter is somewhat arbitrary, but there might be a good reaso
 If you want to know details about speed of individual k-mer counters, check this [benchmarking blogpost](https://kamilsjaron.github.io/posts/2021/12/2021-12-14-testing-fastk-on-a-difficult-genome/
 ), but in general, FastK and KMC are very fast, but a bit harder to use. Jellyfish is in comparison to them a bit slow, but very much plug nad play. Both FastK and KMC are a lot more powerful and if you have more specific k-mer tasks, you might want to use one of the more advanced tools.
 
+### FastK
+
 ```
 FastK -v -t1 -k17 -M120 -T4 data/Pvir1/raw_reads/* -Ndata/Pvir1/FastK_Table
 Histex -G data/Pvir1/FastK_Table | GeneScopeFK -o data/Pvir1/GenomeScopeFK/ -k 17
 ```
-
-### FastK
 
 ### KMC 
 
@@ -67,6 +67,7 @@ awk '{ if ($2 != '0') { print $0}  }' kmer_k21.hist > kmer_k21_reduced.hist
 ```
 
 ### What's next
+Now that we know how to build histograms with a bunch of tools, let's try to interpret them and extract as much information about our genomes as we can from them. We can do that by fitting genome models into our datasets in the next sections.
 
 👆 Go back to [[Table of Content|home#table-of-content]]
 
