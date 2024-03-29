@@ -18,5 +18,4 @@ Even just a visual inspection of k-mer spectra is valuable in understanding a se
 
 👉 ⚒ Try making and analyzing a real k-mer spectra in [[Generating k-mer spectra tutorial]].
 
-👉 📖 Read about 
-
+👉 📖 Read about modeling with k-mer spectra here 
