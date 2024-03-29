@@ -51,7 +51,7 @@ Finally, this looks like a model I can get onboard with. As a matter of fact, th
  
 ### Beetle
 
-Here we have an example from the Darwin Tree of Life database, of the Agriotes lineatus beetle (https://tolqc.cog.sanger.ac.uk/darwin/insects/Agriotes_lineatus/). When we initially look at the kmer spectra it appears we have the recommended 15x coverage. However, the model is clearly not fitted properly and we cannot distinuish any peaks. 
+Here we have an example from the Darwin Tree of Life database, of the [Agriotes lineatus beetle](https://tolqc.cog.sanger.ac.uk/darwin/insects/Agriotes_lineatus/). When we initially look at the kmer spectra it appears we have the recommended 15x coverage. However, the model is clearly not fitted properly and we cannot distinuish any peaks. 
 
 ![icAgrLine1 k31_linear_plot](https://user-images.githubusercontent.com/43171649/215805445-ef37e9bd-6a61-444c-893f-71f0b27f9ba8.png)
 
