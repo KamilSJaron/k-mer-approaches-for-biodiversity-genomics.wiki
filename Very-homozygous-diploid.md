@@ -1,4 +1,4 @@
-Models are not perfect and can wrongly converge under several circumstances. One of them is when there is only one prominent peak. The Garden Bumblebee (_Bombus hortorum_) [sequenced by the Darwin Tree of Life project](https://tolqc.cog.sanger.ac.uk/darwin/insects/Bombus_hortorum/) demonstrates nicely this very common problem of model convergence when fit to a very homozygous kmer spectra. 
+Models are not perfect and sometimes can wrongly converge under several circumstances. One of them is when there is only one prominent peak. The Garden Bumblebee (_Bombus hortorum_) [sequenced by the Darwin Tree of Life project](https://tolqc.cog.sanger.ac.uk/darwin/insects/Bombus_hortorum/) demonstrates nicely this very common problem of model convergence when fit to a very homozygous kmer spectra. 
 
 The default genomescope run on the bumblebee sample
 
