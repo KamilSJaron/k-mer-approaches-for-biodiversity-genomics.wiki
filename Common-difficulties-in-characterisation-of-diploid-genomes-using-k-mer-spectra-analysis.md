@@ -6,7 +6,7 @@ When the 1n coverage is not fit right, none of the estimated values will carry a
 
 In the next steps we will be going through some real examples to better explain the importance of a good model fit. 
 
-👆 Go back to [[Table of Content|home#table-of-content]]
-
 👉 ⚒ Let's start with identifying a low-sequencing coverage (depth) dataset [here](https://github.com/KamilSJaron/oh-know/wiki/low-coverage).
+
+👆 Go back to [[Table of Content|home#table-of-content]]
 
