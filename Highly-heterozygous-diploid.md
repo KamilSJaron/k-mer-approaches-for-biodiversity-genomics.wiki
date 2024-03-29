@@ -28,6 +28,6 @@ We hope these examples are providing a useful overview of what you can find when
 
 👆 Go back to [[Table of Content|home#table-of-content]]
 
-👉 ⚒ Let's try to figure out the [genome size of a repetitive genome].
+👉 ⚒ Let's try to figure out the [genome size of a repetitive genome](https://github.com/KamilSJaron/oh-know/wiki/Genome-size-of-a-repetitive-genome).
 
 👉 📖 Read about [[Characterization of polyploid genomes using k mer spectra analysis]]
