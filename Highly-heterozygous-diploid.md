@@ -21,6 +21,8 @@ Checking the smudgeplots, we see that this is likely a diploid species.
 
 No. Or at least, it isn't likely that this would improve the model. It is much more likely that this would result in a hard if not impossible to interpret histogram. This is because the two individuals here have different coverages and different levels of heterozygosity and error. As a fun at-home exercise, you can try merging the reads then re-running kmc and genomescope. 
 
+<details> 
+
 ### What's next
 We hope these examples are providing a useful overview of what you can find when fitting your genome models depending on the genome characteristics of your organism of interest. However there is still a lot to explore, for example genome repetitiveness and plody levels.
 
