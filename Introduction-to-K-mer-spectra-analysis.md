@@ -12,4 +12,11 @@ k-mer spectrum or k-mer histogram is a histogram of coverages of all the k-mers 
 
 Even just a visual inspection of k-mer spectra is valuable in understanding a sequencing library. A high quality sequencing dataset features well separated peaks and their position indicates sequencing coverage. We can also develop intuition about the variation of sequencing depth and our capacity to discriminate between sequences that are homozygous and heterozygous in the genome. Furthermore, visual inspection can reveal issues of the sequencing run. 
 
-- [[Generating k-mer spectra tutorial]]
+### What's next
+
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 ⚒ Try making and analyzing a real k-mer spectra in [[Generating k-mer spectra tutorial]].
+
+👉 📖 Read about 
+
