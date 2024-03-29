@@ -1,12 +1,12 @@
 Models are not perfect and sometimes can wrongly converge under several circumstances. One of them is when there is only one prominent peak. The Garden Bumblebee (_Bombus hortorum_) [sequenced by the Darwin Tree of Life project](https://tolqc.cog.sanger.ac.uk/darwin/insects/Bombus_hortorum/) demonstrates nicely this very common problem of model convergence when fit to a very homozygous kmer spectra. 
 
-The default genomescope run on the bumblebee sample
+Let's do a default genomescope run on the bumblebee sample:
 
 ```
 genomescope.R -i iyBomHort1.hist.txt -o bumble_default
 ```
 
-generates this model.
+It will generate the following model:
 
 ![iyBomHort1 k31_linear_plot](https://user-images.githubusercontent.com/43171649/215811818-e10026b1-4ae7-4d78-bdb1-15f1562ddf01.png)
 
@@ -31,4 +31,16 @@ genomescope.R -i iyBomHort1.hist.txt -l 40 -o bumble_l40
 
 ![linear_plot](https://user-images.githubusercontent.com/8181573/218783469-b7ffbcc9-8dcb-491a-9d3d-a87dbefb9d5c.png)
 
-This is more like it.
+This is more like it, right? 
+
+### What's next
+
+Let's keep looking at other examples...
+
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 ⚒ Fit some [[Highly heterozygous diploid]] genome models of notorious organisms.
+
+👉 📖 Read about [[Characterization of polyploid genomes using k mer spectra analysis]]
+
+
