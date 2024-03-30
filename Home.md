@@ -45,7 +45,7 @@ Here are introductory materials to the world of k-mers in genomics. The series o
 **Species assignment using short k-mers**
 
  - 📖[[Identifying haplotypes within targeted amplicon sequencing datasets]]
-      * ⚒ [[Using short k-mers to quantify similarity between samples from targeted amplicon sequencing data]]
+      * ⚒ [[Performing species assignment from targeted amplicon sequencing data]]
 
 **Others**
 
