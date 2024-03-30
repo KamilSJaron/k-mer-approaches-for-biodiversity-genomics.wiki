@@ -42,6 +42,10 @@ Here are introductory materials to the world of k-mers in genomics. The series o
       * ⚒ [[Matching k-mers to a reference|Matching-k‐mers-to-a-reference]] (bwa-mem)
       * ⚒ [[Matching k-mers to sequencing reads|Matching-k‐mers-to-sequencing-reads]] (cookiecutter)
 
+**Species assignment using short k-mers**
+- 📖[[Identifying haplotypes within targeted amplicon sequencing datasets]]
+      * ⚒ [[Using short k-mers to quantify similarity between samples from targeted amplicon sequencing data]]
+
 **Others**
 
  - 🖥️ [[Installation of the kmer_tools conda evironment]]
