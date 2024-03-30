@@ -44,6 +44,7 @@ genomescope.R -i data_for_genomescope/crayfish/P_virginalis_raw_SRR5115143,SRR51
 ```
 ![P_virginalis_raw_transformed_linear_plot](https://github.com/KamilSJaron/oh-know/assets/28604909/798b08cd-99a9-436e-94f8-88ee53ac1962)
 
+What differences do you see between the two previous plots? Did you notice the "clean" reads have a narrower error peak? this allows better separation between "error" k-mers and true ones, and therefore give a better model fit.
 
 Finally, we also provide a histogram of the diploid sister species _P. fallax_. This sequencing library is unfortunately with very low coverage and therefore the model does not converge on the right monoploid coverage without setting a prior. One truly hidden developer's trick for genomes with poor coverage is to add parameter `--num_rounds=1` which somehow makes GenomeScope mimic GenomeScope v1, which works better on these low-coverge genomes. Check this [twitter thread](https://twitter.com/t_rhyker/status/1288863398374014979?s=20).
 
