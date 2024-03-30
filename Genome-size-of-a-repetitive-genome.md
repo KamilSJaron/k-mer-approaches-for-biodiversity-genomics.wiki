@@ -31,6 +31,7 @@ This would be the same model, but fit to a histogram that contains 200000 more r
 ```bash
 genomescope.R -i data_for_genomescope/crayfish/P_virginalis_trimmed_SRR5115143,SRR5115144,SRR5115145,SRR5115146,SRR5115147,SRR5115148_k17.hist -p 3 -k 17 -l 17 -o 01_crayfish/ -n P_virginalis_trimmed
 ```
+![P_virginalis_trimmed]()
 
 See the difference in the genome size estimation? this is because now the model is including all those high-coverage kmers from the highly repetitive regions. 
 
