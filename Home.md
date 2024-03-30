@@ -46,6 +46,9 @@ Here are introductory materials to the world of k-mers in genomics. The series o
 - 📖[[Identifying haplotypes within targeted amplicon sequencing datasets]]
       * ⚒ [[Using short k-mers to quantify similarity between samples from targeted amplicon sequencing data]]
 
+ - 📖[[Identifying haplotypes within targeted amplicon sequencing datasets]]
+      * ⚒ [[Using short k-mers to quantify similarity between samples from targeted amplicon sequencing data]]
+
 **Others**
 
  - 🖥️ [[Installation of the kmer_tools conda evironment]]
