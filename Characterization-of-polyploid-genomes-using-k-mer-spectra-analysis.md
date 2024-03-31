@@ -16,3 +16,10 @@ Sometimes, k-mer spectra is hard to read, figuring out which peak is which can b
 
 ![smudgeplot_diagram](https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41467-020-14998-3/MediaObjects/41467_2020_14998_Fig7_HTML.png?as=webp)
 
+### What's next
+
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 ⚒ Check out an example with an autotetraploid! [[Autotetraploid]].
+
+👉 📖 Read about modeling with k-mer spectra here [[Genome modeling as a quality control]]
