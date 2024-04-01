@@ -41,7 +41,7 @@
 **Species assignment using short k-mers**
 
  - 📖[[Identifying haplotypes within targeted amplicon sequencing datasets]]
-      * ⚒ [[[Performing species assigment from targeted amplicon sequencing data](https://github.com/KamilSJaron/oh-know/wiki/Using-short-k-mers-to-quantify-similarity-between-samples-from-targeted-amplicon-sequencing-data)]]
+      * ⚒ [Performing species assigment from targeted amplicon sequencing data](https://github.com/KamilSJaron/oh-know/wiki/Using-short-k-mers-to-quantify-similarity-between-samples-from-targeted-amplicon-sequencing-data)
 
 **Others**
 
