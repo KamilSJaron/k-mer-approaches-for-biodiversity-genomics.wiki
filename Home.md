@@ -2,6 +2,8 @@ Welcome to the oh-know wiki!
 
 Here are introductory materials to the world of k-mers in genomics. The series of tutorials is modual and allow the reader to jump in between them.
 
+If anything breaks, or you the input files are no where to be found. Please, opens us a an [issue](https://github.com/KamilSJaron/oh-know/issues/new).
+
 ### Table of content
 
 **Introduction**
