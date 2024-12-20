@@ -62,10 +62,11 @@ Why would you ever want to truncate the .hist file?? Because it makes the file s
 To see an example of this in a human cell line, Figure 8a contains a genomescope plot for CHM13 (from [Miga et al., 2020](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7484160/)). CHM13 is a haploid human cell line used to complete the first Telomere-to-Telomere human reference. The Miga et al. paper from 2020 used GenomeScope 1.0 on 10x Genomics reads from the CHM13 cell line. As expected in an entirely haploid cell line, there was virtually no estimated heterozygosity. 
 
 ### What's next
-Now that you have got an idea of how model fitting works and have seen a few examples, let's look into trickier genomes in the next sections, where will provide examples of genomes with very different characteristics.
+
+Now that you have got an idea of how model fitting works and have seen a few examples, you can either work on more solid understanding underlying principles of k-mer coverage and sequencing errors or look into trickier genomes in the next sections, where will provide examples of genomes with very different characteristics.
 
 👆 Go back to [[Table of Content|home#table-of-content]]
 
-👉 ⚒ In case you missed it, check out an example of how to manually model! [[manual model fitting]].
+👉 ⚒ For deeper understanding of how coverage works in genome profiling, check this tutorial [[demonstrating the effect of sequencing error rate on k mer coverage]].
 
 👉 📖 Read about some of the challenges faced when modeling diploid genomes [[Common difficulties in characterisation of diploid genomes using k mer spectra analysis]]
