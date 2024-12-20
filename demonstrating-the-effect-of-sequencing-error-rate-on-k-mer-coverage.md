@@ -4,9 +4,9 @@
 - samtools (wgsim)
 - FastK
 - R and GenomeScope
-- (helpful) k-mer manuscript after the first round of revisions (so you can match equations in this script to the manuscript)
+- (helpful) supplementary materials of "k-mer approaches for biodiversity genomics" manuscript, so you can match equations in this script to the manuscript
 
-## Download a dummy reference, simuate reads, and calculate k-mer histograms
+## Download a dummy reference, simulate reads, and calculate k-mer histograms
 
 I will simulate some some reads using these [5 scaffolds](https://github.com/KamilSJaron/generic_genomics/raw/refs/heads/master/test/data/five_scaffolds.fa.gz) as a reference. They are 4917567 bp (~5Mbp) in total and it makes is very easy to calculate the expected coverage given number of reads.
 
@@ -82,3 +82,13 @@ rm 20x*
 rm FastK*
 rm .FastK*
 ```
+
+### What's next
+
+The next step is look into common patterns one can observe while genome profiling shown in the next sections, we display a diversity of genomes with very different characteristics.
+
+👆 Go back to [[Table of Content|home#table-of-content]]
+
+👉 ⚒ In case you missed it, check out an example of how to manually model! [[manual model fitting]].
+
+👉 📖 Read about some of the challenges faced when modeling diploid genomes [[Common difficulties in characterisation of diploid genomes using k mer spectra analysis]]
