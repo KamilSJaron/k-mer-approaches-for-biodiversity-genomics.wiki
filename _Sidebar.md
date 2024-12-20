@@ -10,6 +10,7 @@
  - 📖 [[Basics of genome modeling]]
       * ⚒ [[manual model fitting]] (for better understanding of the underlying model)
       * ⚒ [[simple diploid]]
+      * ⚒ [[demonstrating the effect of sequencing error rate on k-mer coverage]]
  - 📖 [[Common difficulties in characterisation of diploid genomes using k mer spectra analysis]]
       * ⚒ [[low coverage]] (pitfall) - to be merged
       * ⚒ [[very homozygous diploid]]
