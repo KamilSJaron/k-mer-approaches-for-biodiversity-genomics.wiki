@@ -57,6 +57,6 @@ If anything breaks, or you the input files are no where to be found. Please, ope
 
 # ARCHIVE
 
-The content of previous versions of these tutorials (namely, the ttorials used in the 2021 OH-KNOW workshop), are available in the [[archive|_ARCHIVE]]
+The content of previous versions of these tutorials (namely, the tutorials used in the 2021 OH-KNOW workshop), are available in the [[archive|_ARCHIVE]]
 
 
