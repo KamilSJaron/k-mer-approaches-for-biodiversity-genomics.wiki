@@ -5,10 +5,44 @@ If you want to know details about speed of individual k-mer counters, check this
 
 ### FastK
 
+Either download the dataset, or use the pre-downloaded dataset in the gitpod.
+
 ```
-FastK -v -t1 -k17 -M120 -T4 data/Pvir1/raw_reads/* -Ndata/Pvir1/FastK_Table
-Histex -G data/Pvir1/FastK_Table | GeneScopeFK -o data/Pvir1/GenomeScopeFK/ -k 17
+mkdir -p data/Scer && wget -P data/Scer https://sk13.cog.sanger.ac.uk/SRR3265401_{1,2}.fastq.gz
 ```
+
+This is a short read dataset of a yeast. It should be ~800MB of data. You can check how big are the files and if the content of files looks alright...
+
+```
+ls -lh data/Scer/
+zcat data/Scer/SRR3265401_1.fastq.gz | head -8
+```
+
+Alright, if all looks good. You can calculate a k-mer database
+
+```
+FastK -v -t1 -k31 -M120 -T4 data/Scer/SRR3265401_[12].fastq.gz -Ndata/Scer/FastK_Table
+```
+
+Look what files were generated
+
+```
+ls -lh data/Scer/
+```
+
+You should see `FastK_Table.hist`, `FastK_Table.ktab` and several dotted files (which store the actual k-mer database). You will need to use various commands from the FastK suite to work with it. One of the functionalities is to extract the k-mer histogram as follows. Notice the histogram is streamed to `stdout`, to get it into a file, you need to redirect the stream using `>` (which is not anything specific to k-mers).
+
+```
+Histex -G data/Scer/FastK_Table > data/Scer/SRR3265401_k21.hist
+```
+
+Congratulations, you made your first k-mer histogram. You can take a look how it looks like
+
+```
+head data/Scer/SRR3265401_k21.hist
+```
+
+You should see two column tab-delimited file. The first column is the coverage, and the second is the number of distinct k-mers in the dataset that have that coverage. This second column is often referred to as frequency.
 
 ### KMC 
 
@@ -36,7 +70,7 @@ We can look at the histogram file that was generated with the KMC transform comm
 
 ![Screen Shot 2023-02-20 at 17 30 07](https://user-images.githubusercontent.com/43171649/220207468-8b00028a-f7b0-4162-8487-43e40c1bd7d3.png)
 
-The first column is the coverage, that is how many times a kmer is seen in the set of reads. The second column is the number of kmers that occur that many times. In this case, there are 10693844 kmers that only occur once. As we'll get into later, this is probably because these kmers overlap an error. But for now, just know that this *.hist format should contain two columns, with the coverage in the first column and the frequency in the second. 
+The first column is the coverage, that is how many times a kmer is seen in the set of reads. The second column is the number of k-mers that occur that many times. In this case, there are 10693844 kmers that only occur once. As we'll get into later, this is probably because these kmers overlap an error. But for now, just know that this *.hist format should contain two columns, with the coverage in the first column and the frequency in the second. 
 
 This isn't terribly exciting output, however, when we run it through genomescope to build a genome model we can build this more informative plot. This will be discussed in the "simple diploid" example, and is where things start to really get fun! 
 
