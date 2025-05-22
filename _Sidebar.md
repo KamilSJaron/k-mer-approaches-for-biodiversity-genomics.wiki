@@ -47,4 +47,5 @@
 **Others**
 
  - 🖥️ [[Installation of the kmer_tools conda evironment]]
+ - 🖥️☁️ [[Running k-mer tools in GitPod]] (a cloud environment with limited free use)
  - 📖 [[Other k-mer resources]]
