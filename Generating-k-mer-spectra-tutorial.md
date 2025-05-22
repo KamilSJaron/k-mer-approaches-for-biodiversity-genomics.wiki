@@ -5,7 +5,7 @@ If you want to know details about speed of individual k-mer counters, check this
 
 ### FastK
 
-Either download the dataset, or use the pre-downloaded dataset in the gitpod.
+Either download the dataset, or use the pre-downloaded dataset in the [GitPod](https://gitpod.io/new/#https://github.com/KamilSJaron/kmerpod).
 
 ```
 mkdir -p data/Scer && wget -P data/Scer https://sk13.cog.sanger.ac.uk/SRR3265401_{1,2}.fastq.gz
